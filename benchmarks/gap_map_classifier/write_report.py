@@ -66,14 +66,29 @@ def main():
         "position rule is least certain): %d." % (r3["whole_exon_rule_banded"], len(r3["in_last_junction_window"])),
         "",
         "## Checks",
-        "- Controls, a planted defect that must fail, a synthetic table, inclusion-mode tests and transcript parity passed "
-        "before counts were printed (the run refuses otherwise).",
+        "- Controls, a planted defect that must fail, a synthetic table, inclusion-mode tests and transcript parity: %s "
+        "(the run refuses to print counts otherwise)." % ("passed" if r3.get("controls_passed") else "NOT RECORDED IN THIS RESULTS FILE"),
         "- Transcript-coordinate check on canonical splice changes, by transcript version in the ClinVar title: %s. "
-        "Records titled under NM_000492.3 (%d included) had no canonical splice SNVs to test, so equivalence of the two "
-        "versions' numbering is **not verified**." % (
+        "Unreliable flag (over 1%% mismatches) by version: %s. %s" % (
             "; ".join("%s tested %d, mismatches %d" % (k, v["tested"], v["mismatches"]) for k, v in bc.items()),
-            r3["transcript_versions_in_titles"].get("NM_000492.3", 0)),
+            r3.get("splice_boundary_unreliable_by_version"),
+            ("Versions in the included records: %s. Versions with no tested record are **not verified**: %s." % (
+                r3["transcript_versions_in_titles"],
+                [k for k in r3["transcript_versions_in_titles"] if k not in bc] or "none"))),
+        "- Review statuses among the %d included records: %s." % (a["total"], r3.get("review_status_counts_included")),
+        "- Remaining unparsable notations (%d), by pattern: %s. Records containing `delins`: %s." % (
+            a["unclassified_by_reason"].get("unparsable c. change", 0), r3.get("unparsable_patterns"),
+            r3.get("delins_records_included")),
+        "- Excluded by object type: Microsatellite records (repeat notation, for example `c.1516ATC[1]`, which is how ClinVar "
+        "writes I507del) by classification: %s. Some are real in-frame or frameshift changes, so bands A and C leave out a "
+        "known class of P/LP records; this follows the frozen inclusion rule." % r3.get("microsatellite_records_by_classification"),
         "- Named alleles: " + "; ".join(named(k) for k in ("W1282X", "G542X", "R553X", "G551D", "F508del", "I507del")) + ".",
+        "",
+        "## Known gaps, not fixed (each would change counts and so needs a new, labelled look; recorded in `failures.jsonl`)",
+        "- The whole-exon rule needs both range ends intronic; a deletion that ends in the 5' or 3' UTR is not banded by notation.",
+        "- The intron rule reads only the start offset of a range.",
+        "- `whole_exon_deletion` does not check that an intronic offset sits on an exon boundary, and the tests use `c.53-100` style anchors that are not valid HGVS.",
+        "- The terms rule ignores unmapped terms when another band applies (done.md rule 5 is last in the order).",
         "",
         "## Not done / not claimed",
         "- Mass comparison: **could_not_test** (no gnomAD extract; `gnomad` is manual access).",

@@ -12,7 +12,7 @@
   },
   "script_sha256": {
     "band_classifier.py": "bba6a193a0196f052df9ff9f9502834c08de024e1d937530cfc6186e9f37f4f0",
-    "run_classification.py": "1f22649384fefce0e265b184e8cd5e1c1b2c7f8441957d1bfcc3ae79757f0440",
+    "run_classification.py": "f696f9ebc5b400ba11211abb3f2a9cc1858365a9e4071d4fec5dff569d378d82",
     "test_band_classifier.py": "e83a128e46cf6589ebb469d6e198c40c6c8f6d0c9d4864dac949a6595dbf2f79"
   },
   "records_fetched": 2322,
@@ -71,7 +71,44 @@
       "examples": []
     }
   },
+  "splice_boundary_unreliable_by_version": {
+    "NM_000492.4": false
+  },
   "splice_boundary_unreliable": false,
+  "controls_passed": true,
+  "review_status_counts_included": {
+    "criteria provided, single submitter": 638,
+    "criteria provided, multiple submitters, no conflicts": 438,
+    "reviewed by expert panel": 338,
+    "no assertion criteria provided": 55,
+    "practice guideline": 22
+  },
+  "unparsable_patterns": {
+    "c.N-?_N+?del": 5,
+    "c.(N+N_N-N)_(N+N_N-N)dup": 4,
+    "c.(?_-N)_(*N_?)del": 3,
+    "c.(N+N_N-N)_(*N_?)del": 2,
+    "c.N-?_N+?dup": 2,
+    "c.(N+N_N-N)_(N)del": 2,
+    "c.-NA=": 1,
+    "c.(?_N)_(N+N_N-N)del": 1,
+    "c.(N+N_N-N)_(N+N_N-N)del(N+N_N-N)_(N+N_N-N)del": 1,
+    "c.N-NT[N]": 1,
+    "c.NC>R": 1,
+    "c.(N+N_N-N)_(N_+N_N-N)del(N+N_N-N)_(N+N_N-N)del": 1,
+    "c.(N)_(N+N_N-N)del": 1,
+    "c.(N+N_N-N)_(N+N_N-N)delinsN": 1
+  },
+  "microsatellite_records_by_classification": {
+    "Pathogenic": 25,
+    "Pathogenic/Likely pathogenic": 5,
+    "Likely pathogenic": 3,
+    "Benign/Likely benign": 1,
+    "Uncertain significance": 1,
+    "not provided": 1,
+    "Conflicting classifications of pathogenicity": 1
+  },
+  "delins_records_included": 60,
   "same_transcript_codon_consistency": {
     "tested": 580,
     "mismatches": 0
@@ -124,6 +161,10 @@
         [
           "NM_000492.3(CFTR):c.1521_1523del (p.Phe508del)",
           "C"
+        ],
+        [
+          "NM_000492.4(CFTR):c.1522_1524del (p.Phe508del)",
+          "C"
         ]
       ],
       "any_record_with_this_change_or_name": [
@@ -154,12 +195,21 @@
         [
           "NM_000492.4(CFTR):c.3846G>A (p.Trp1282Ter)",
           "A"
+        ],
+        [
+          "NM_000492.4(CFTR):c.3845G>A (p.Trp1282Ter)",
+          "A"
         ]
       ],
       "any_record_with_this_change_or_name": [
         [
           "NM_000492.4(CFTR):c.3846G>A (p.Trp1282Ter)",
           "Pathogenic",
+          "single nucleotide variant"
+        ],
+        [
+          "NM_000492.4(CFTR):c.3845G>A (p.Trp1282Ter)",
+          "Likely pathogenic",
           "single nucleotide variant"
         ]
       ]

@@ -21,9 +21,18 @@ Excluded before banding (831): classification not P/LP: Conflicting classificati
 Whole-exon deletion rule banded 50 records. Records in the last-junction window (c.4193 onward, where the position rule is least certain): 40.
 
 ## Checks
-- Controls, a planted defect that must fail, a synthetic table, inclusion-mode tests and transcript parity passed before counts were printed (the run refuses otherwise).
-- Transcript-coordinate check on canonical splice changes, by transcript version in the ClinVar title: NM_000492.4 tested 161, mismatches 0. Records titled under NM_000492.3 (51 included) had no canonical splice SNVs to test, so equivalence of the two versions' numbering is **not verified**.
+- Controls, a planted defect that must fail, a synthetic table, inclusion-mode tests and transcript parity: passed (the run refuses to print counts otherwise).
+- Transcript-coordinate check on canonical splice changes, by transcript version in the ClinVar title: NM_000492.4 tested 161, mismatches 0. Unreliable flag (over 1% mismatches) by version: {'NM_000492.4': False}. Versions in the included records: {'NM_000492.3': 51, 'NM_000492.4': 1440}. Versions with no tested record are **not verified**: ['NM_000492.3'].
+- Review statuses among the 1491 included records: {'criteria provided, single submitter': 638, 'criteria provided, multiple submitters, no conflicts': 438, 'reviewed by expert panel': 338, 'no assertion criteria provided': 55, 'practice guideline': 22}.
+- Remaining unparsable notations (26), by pattern: {'c.N-?_N+?del': 5, 'c.(N+N_N-N)_(N+N_N-N)dup': 4, 'c.(?_-N)_(*N_?)del': 3, 'c.(N+N_N-N)_(*N_?)del': 2, 'c.N-?_N+?dup': 2, 'c.(N+N_N-N)_(N)del': 2, 'c.-NA=': 1, 'c.(?_N)_(N+N_N-N)del': 1, 'c.(N+N_N-N)_(N+N_N-N)del(N+N_N-N)_(N+N_N-N)del': 1, 'c.N-NT[N]': 1, 'c.NC>R': 1, 'c.(N+N_N-N)_(N_+N_N-N)del(N+N_N-N)_(N+N_N-N)del': 1, 'c.(N)_(N+N_N-N)del': 1, 'c.(N+N_N-N)_(N+N_N-N)delinsN': 1}. Records containing `delins`: 60.
+- Excluded by object type: Microsatellite records (repeat notation, for example `c.1516ATC[1]`, which is how ClinVar writes I507del) by classification: {'Pathogenic': 25, 'Pathogenic/Likely pathogenic': 5, 'Likely pathogenic': 3, 'Benign/Likely benign': 1, 'Uncertain significance': 1, 'not provided': 1, 'Conflicting classifications of pathogenicity': 1}. Some are real in-frame or frameshift changes, so bands A and C leave out a known class of P/LP records; this follows the frozen inclusion rule.
 - Named alleles: W1282X: included, band A (NM_000492.4(CFTR):c.3846G>A (p.Trp1282Ter)); G542X: included, band A (NM_000492.4(CFTR):c.1624G>T (p.Gly542Ter)); R553X: included, band A (NM_000492.4(CFTR):c.1657C>T (p.Arg553Ter)); G551D: included, band C (NM_000492.4(CFTR):c.1652G>A (p.Gly551Asp)); F508del: included, band C (NM_000492.3(CFTR):c.1521_1523del (p.Phe508del)); I507del: in the fetch but not included (NM_000492.4(CFTR):c.1516ATC[1] (p.Ile507del); Pathogenic; Microsatellite).
+
+## Known gaps, not fixed (each would change counts and so needs a new, labelled look; recorded in `failures.jsonl`)
+- The whole-exon rule needs both range ends intronic; a deletion that ends in the 5' or 3' UTR is not banded by notation.
+- The intron rule reads only the start offset of a range.
+- `whole_exon_deletion` does not check that an intronic offset sits on an exon boundary, and the tests use `c.53-100` style anchors that are not valid HGVS.
+- The terms rule ignores unmapped terms when another band applies (done.md rule 5 is last in the order).
 
 ## Not done / not claimed
 - Mass comparison: **could_not_test** (no gnomAD extract; `gnomad` is manual access).

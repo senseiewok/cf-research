@@ -20,8 +20,9 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(HERE, "out")
 MODE = "v2" if "--inclusion-v2" in sys.argv else "v1"
 RUN = sys.argv[sys.argv.index("--run") + 1] if "--run" in sys.argv else "1"
-NAMED = {"F508del": "c.1521_1523del", "I507del": "c.1519_1521del", "W1282X": "c.3846G>A",
-         "G542X": "c.1624G>T", "R553X": "c.1657C>T", "G551D": "c.1652G>A"}
+NAMED = {"F508del": ("c.1521_1523del", "Phe508del"), "I507del": ("c.1519_1521del", "Ile507del"),
+         "W1282X": ("c.3846G>A", "Trp1282Ter"), "G542X": ("c.1624G>T", "Gly542Ter"),
+         "R553X": ("c.1657C>T", "Arg553Ter"), "G551D": ("c.1652G>A", "Gly551Asp")}
 
 
 def run_tests(extra=()):
@@ -83,13 +84,19 @@ def main():
     unreliable = bool(tot_t and tot_b / tot_t > 0.01)
 
     named = {}
-    for label, c in NAMED.items():
+    for label, (c, prot) in NAMED.items():
+        hit = lambda t, cd="": (c == cd) or (prot in (t or ""))  # noqa: E731
         named[label] = {
-            "included": [(x["title"], x["band"]) for x in rows if x["cdna"] == c],
+            "included": [(x["title"], x["band"]) for x in rows if hit(x["title"], x["cdna"])],
             "any_record_with_this_change_or_name": [
-                (rec["title"], rec["germline_classification"]["description"], rec.get("obj_type"))
-                for rec in records.values() if c in rec["title"] or ("p." + label.replace("X", "Ter")) in rec["title"]
-                or ({"F508del": "Phe508del", "I507del": "Ile507del"}.get(label, "~~") in rec["title"])][:4]}
+                (rec.get("title"), (rec.get("germline_classification") or {}).get("description"), rec.get("obj_type"))
+                for rec in records.values() if hit(rec.get("title"))][:4]}
+
+    status = Counter(records[x["uid"]]["germline_classification"].get("review_status") for x in rows)
+    unparsable = Counter(re.sub(r"\d+", "N", x["cdna"]) for x in rows if x["band"] == bc.U and x["why"] == "unparsable c. change")
+    micro = Counter(r.get("germline_classification", {}).get("description") for r in records.values()
+                    if (r.get("obj_type") or "").lower() == "microsatellite")
+    unrel_by_ver = {k: bool(d["tested"] and d["mismatches"] / d["tested"] > 0.01) for k, d in by_ver.items()}
 
     res = {
         "run": RUN, "inclusion_mode": MODE,
@@ -105,7 +112,13 @@ def main():
         "whole_exon_rule_banded": sum(1 for x in rows if "whole-exon" in x["why"]),
         "transcript_versions_in_titles": dict(Counter(x["version"] for x in rows)),
         "splice_boundary_check_by_title_version": by_ver,
+        "splice_boundary_unreliable_by_version": unrel_by_ver,
         "splice_boundary_unreliable": unreliable,
+        "controls_passed": True,
+        "review_status_counts_included": dict(status.most_common()),
+        "unparsable_patterns": dict(unparsable.most_common()),
+        "microsatellite_records_by_classification": dict(micro.most_common()),
+        "delins_records_included": sum(1 for x in rows if "delins" in x["cdna"]),
         "same_transcript_codon_consistency": {"tested": tested, "mismatches": bad},
         "in_last_junction_window": sorted(x["cdna"] for x in rows if x["in_window"]),
         "named_alleles": named,
