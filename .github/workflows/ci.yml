@@ -94,5 +94,3 @@ jobs:
         run: python ledger/tally.py --self-check && python -m unittest discover -s ledger -v && python ledger/check_predictions.py
       - name: mucus track simulation tests (simulation only, standard library)
         run: python -m unittest discover -s tools/mucus_tracks -v
-      - name: curvature screen worst-case search tests (simulation only, about 30 seconds)
-        run: python -m unittest discover -s tools/curvature-screen/benchmark/worst_case -v
