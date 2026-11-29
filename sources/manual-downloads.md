@@ -2,7 +2,7 @@
 
 Generated from sources/catalog.yaml by tools/sources/make_manual_downloads.py. Do not edit by hand.
 
-306 to download by hand, 1 to ask for, 3 not to download.
+307 to download by hand, 1 to ask for, 3 not to download.
 
 ## How this works
 
@@ -1498,6 +1498,12 @@ Generated from sources/catalog.yaml by tools/sources/make_manual_downloads.py. D
 | ID | What | Open | Save as | Notes |
 | --- | --- | --- | --- | --- |
 | gaspard-2004-jstatphys-time-reversed-entropy | Time-Reversed Dynamical Entropy and Irreversibility in Markovian Random Processes | [page](https://doi.org/10.1007/s10955-004-3455-1) | link only | Theory paper, not CF literature. |
+
+### Springer Nature (Nature Genetics)
+
+| ID | What | Open | Save as | Notes |
+| --- | --- | --- | --- | --- |
+| toledano-2024-readthrough-supp | Supplementary Tables of Toledano, Supek and Lehner 2024 (readthrough measurements) | [page](https://www.nature.com/articles/s41588-024-01878-5) | link only | Workbook 41588_2024_1878_MOESM4_ESM.xlsx, 10,227,370 bytes, lab-computed SHA-256 83b4661d839e7450abb3a4266a0dc7e94260fd100f9a6efcc6e2bd77683a5b64, downloaded 2… |
 
 ### St Helena Government
 
