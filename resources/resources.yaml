@@ -1263,7 +1263,7 @@ resources:
     audience: [everyone]
     category: [newly_diagnosed_basics, daily_life, find_care_team, community_peer]
     summary: "Uruguayan national patient association providing diagnostic orientation, national treatment coverage guidance, and community support for people with CF."
-    summary_es: "Asociación nacional uruguaya que brinda orientación diagnóstica, asesoramiento sobre cobertura de tratamiento y acompañamiento comunitario a familias con fibrosis quística."
+    summary_es: "Asociación nacional uruguaya que brinda orientación diagnóstica, asesoría sobre cobertura de tratamiento y acompañamiento comunitario a familias con fibrosis quística."
     who_for: not_checked
     format: online
     lang: es-UY
