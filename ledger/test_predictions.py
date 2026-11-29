@@ -921,8 +921,11 @@ class TestRedTeamHardening(unittest.TestCase):
 
     def test_h_repo_wording_amendments_present_and_change_nothing_else(self) -> None:
         lines = [json.loads(x) for x in _repo_raw_lines()]
+        # Lines 38 to 42 are the five note-only wording amendments. Rows and amendments appended after them
+        # (a new prediction, a later amendment) are not this test's business, so it must not look past line 42.
+        self.assertGreaterEqual(len(lines), 42)
         notes_only = {}
-        for r in lines[37:]:
+        for r in lines[37:42]:
             self.assertEqual(set(r), {"amendment_of", "amendment_date", "amendment_note"})
             notes_only[r["amendment_of"]] = r["amendment_note"]
         self.assertEqual(set(notes_only), {"PRED-0010", "PRED-0011", "PRED-0012", "PRED-0013", "PRED-0016"})

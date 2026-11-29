@@ -23,8 +23,9 @@ Enforces the Discovery Protocol (docs/lab-focus-2026-11-14.md) and T-0910 schema
 Validator v2 (T-0962), who checked, what data was reused, an interval on every gating statistic:
 4. v2 rules, one per line of evidence:
    - A 'supported' entry needs reader_kind in {model_same_family, model_cross_family, human_outside}.
-   - checked_by_outside_reader may be true only with reader_kind 'human_outside' AND a named
-     reader_locator (a name, or an external DOI / issue / URL).
+   - checked_by_outside_reader may be true only with reader_kind 'human_outside' AND a
+     reader_locator that is an external http(s) URL, DOI or issue reference (a bare name is rejected).
+     The maintainer is not an outside reader: an outside reader is a person outside the lab.
    - An entry that reuses an evaluation set (shared evaluation_set_id, the same 'N-variant' split named
      in the prediction text, or a prediction that cites an earlier PRED id) needs data_family (string)
      and look_count (integer >= 1).

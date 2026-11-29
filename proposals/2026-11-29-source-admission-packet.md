@@ -1,6 +1,6 @@
 # Proposal: Source Admission Packet for the Readthrough Atlas, LNPDB and LNP Atlas (with the CFTR Deep Scan Sign-off Status)
 
-Status: proposed (written 2026-11-28 for board item T-0965; paperwork only, nothing admitted; awaiting human maintainer decision)
+Status: partly decided (written 2026-11-28 for board item T-0965; section 8 records the maintainer's decisions of 2026-11-28 and what is still open; the readthrough atlas and LNPDB are not admitted)
 
 ## Summary
 
@@ -120,7 +120,7 @@ Scite `verify_papers` result for every DOI cited as a paper: all verified, none 
 - **API or bulk file:** Zenodo CSV (manual download; Zenodo has a REST API). The web site mentions an "Upload" link for contributions; the Zenodo copy is said to stay unchanged. No site API stated.
 - **Host terms on automated access and redistribution:** the web site states none (only "All rights reserved"). Zenodo terms (read 2026-11-28): "Users of content ("Users") shall respect applicable license conditions." and "Unless specified otherwise, Zenodo metadata may be freely reused under the CC0 waiver."
 - **Risks (licence problems):**
-  0. **Recommendation: do not admit this source, and do not move the draft row into `sources/catalog.yaml`, until the Zenodo record's licence field has been read and the conflict below is settled.**
+  0. **Superseded 2026-11-28 (see section 8).** The Zenodo record's licence field was read in a browser and says "Creative Commons Attribution 4.0 International"; the maintainer then admitted the Zenodo CSV as access manual, claim_label unverified. The text in items 1 to 4 below records what was known before that read.
   1. The paper's own licence is **non-commercial, no-derivatives** (CC BY-NC-ND 4.0); its dataset sentence says CC BY 4.0. A paper licence and a dataset licence are different works and can differ, so the question is open: a person must read the Zenodo record's licence field.
   2. The web site says "All rights reserved" with no data licence.
   3. If the Zenodo licence is read as non-commercial or no-derivatives, the maintainer chooses between: no use; read-only comparison with no derived table published and no result tables published on a public site; or asking the authors. This packet does not choose. A non-commercial term can also reach published results, not only files.
@@ -200,3 +200,20 @@ Tick each line only after reading the named text yourself; an agent never flips 
 | `10.1101/2022.10.14.512300` | verified | Elucidation of Global Trends in the Effects of VX-661 and VX-445 on the Expression of Clinical CFTR Variants (2022; preprint of McKee 2023) |
 | `10.7554/elife.107180` | verified | General trends in the calnexin-dependent expression and pharmacological rescue of clinical CFTR variants (2025) |
 | `10.1016/j.chembiol.2023.05.001` | verified | General trends in the effects of VX-661 and VX-445 on the plasma membrane expression of clinical CFTR variants (2023) |
+
+---
+
+## 8. Decisions recorded on 2026-11-28 (maintainer, in chat, after a Fable decision seat and a local Gemma second-family check)
+
+Nothing below was read by a person outside the agent loop. The agent (the Claude session working for the maintainer) read the pages named here in a browser on 2026-11-28; that is one reader and a browser.
+
+| Source | Decision | What was read or checked | What is still open |
+|-|-|-|-|
+| LNP Atlas (Zenodo 17243733) | **Admitted as `access: manual`, `claim_label: unverified`**, one file only | The Zenodo record's own licence field: "Creative Commons Attribution 4.0 International". One file `LNP_Atlas_DB_202509_v1.csv`, 1,785,032 bytes; the lab's download matched the published md5 `f77ec01fe88e16f558c09c41bcc10610`; SHA-256 `624ba8424cc89855251ff20d8a3edf81f36e87a89b0f8c789c375860bbe83cb0`. Catalog row `lnp-atlas-seo-2025` added. | Whether the authors' CC BY reaches third-party content compiled from many papers (a legal judgement nobody here made). Limits set: held-out LNP model test only; publish aggregates and numeric derived tables with attribution and a link to the licence; no free-text columns published; no redistribution of the CSV (link the DOI); never the website copy or the article's tables or figures. |
+| LNPDB (lnpdb.molcube.com) | **Held** | Home, Downloads, Overview and Reference pages read in a browser: none states a licence or terms; every footer reads "(c) 2026 MolCube, Inc." The paper is CC BY 4.0 and the code repository is MIT; neither is a data licence. | A stated data licence or written terms from the owner. Until then the held-out LNP test uses LNP Atlas only, or waits. |
+| Readthrough atlas (Toledano 2024) | **Not yet admitted; the maintainer downloads the workbook** | Paper page read in a browser: "Open Access ... Creative Commons Attribution 4.0 International License"; no separate licence line for the supplementary files. The measured values are in Supplementary Tables 3 and 11, both in one workbook `41588_2024_1878_MOESM4_ESM.xlsx` (10,227,370 bytes by a header request, not downloaded). The 24 Figshare files (about 11 GB) are model predictions, not measurements, and are not needed. | Whether Table 3 has CFTR rows (the page names CFTR only as a gene targeted in trials). The test is `could_not_test` if it does not. |
+| McKee 2023 (Elsevier tables) | **Skip the Elsevier tables; link only** | The catalog row stays manual and unverified. Tedman's comparison file `AGM ALT Library Comparison.xlsx` has 103 rows (SHA-256 matches the catalog: `6673ab2a...`), counted by an agent from the sheet XML, not re-counted by a person. | Those 103 rows are numbers with an index and paired values; the sheet names no variants, so whether they map to named variants in Tedman's Master Tables is not shown. The count is verified, the mapping is not. |
+| MaveDB dump (Zenodo 18511521) | **Keep as is** (manual, CC0); record as a negative result | Earlier audit recorded in the catalog row `mavedb-dump-zenodo` (2026-11-23): zero CFTR score sets. | Nothing. |
+| Tedman 2025 (Mendeley) | **Keep admitted, manual** | Seven Excel files already staged locally from the CC BY zip. | Mendeley's terms before any scripted re-fetch. |
+
+Fable's recommendation to use the Figshare predictions as the readthrough test data is withdrawn: they are model output, and a prediction cannot be tested against predictions.
