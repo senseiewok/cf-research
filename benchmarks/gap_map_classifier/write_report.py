@@ -93,7 +93,7 @@ def main():
         "## Not done / not claimed",
         "- Mass comparison: **could_not_test** (no gnomAD extract; `gnomad` is manual access).",
         "- No prediction row. Nothing about people, eligibility, treatment, or what a band means for response.",
-        "- Not yet: a person's read; a second-round review of the Addendum 2 code by a different model family; a hand check "
+        "- Not yet: a person's read; a review by a non-Anthropic model family (a local gemma4 attempt hit its output-token limit and produced nothing; two rounds were done by one Opus-family seat); a hand check "
         "of the window positions and of the remaining unparsable notations; a check of NM_000492.3 numbering on records that "
         "can test it.",
         "",
