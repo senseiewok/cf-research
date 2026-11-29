@@ -33,7 +33,7 @@ def mass_section():
         "| Band | Count share, F508del removed (%d records) | Mass share, F508del removed | Count share, F508del included (%d) | Mass share, F508del included |" % (
             m["F508del_removed_primary"]["n"], m["F508del_included"]["n"]),
         "|-|-|-|-|-|"]
-    for b, lab in (("A", "A, predicted no protein"), ("B", "B, overlap"), ("C", "C, makes protein"), ("unclassified", "Unclassified")):
+    for b, lab in (("A", "A, predicted no protein"), ("B", "B, overlap"), ("C", "C, makes protein by consequence"), ("unclassified", "Unclassified")):
         out.append("| %s | %s | %s | %s | %s |" % (lab, f(cp[b]), f(mp[b]), f(ci[b]), f(mi[b])))
     top = "; ".join("%s %s AF %.5f (AC %d of AN %d)" % (t["band"], (t["title"] or "").split(":", 1)[-1][:44], t["AF"], t["AC"], t["AN"])
                     for t in m["top10"])
@@ -47,12 +47,13 @@ def mass_section():
         cap_txt = "The unclassified-mass cap is not exceeded (%.1f%%, cap 15%%)." % m["unclassified_mass_share_primary_joint_filter_pass_only"]
     out += ["", cap_txt,
             "Scope: the cap and the coverage figure refer to variants inside the export window that pass the joint filter. "
-            "Records excluded by the frozen object-type rule (for example I507del, which ClinVar writes in repeat notation) are on neither side of the table. The c.1210-12T[5] record is **included** (ClinVar classification on the fetched record: Pathogenic/Likely pathogenic) and is unclassified by the rules.",
+            "Records excluded by the frozen object-type rule (those ClinVar types as Microsatellite, for example I507del) are on neither side of the table. The c.1210-12T[5] record is **included** (ClinVar classification on the fetched record: Pathogenic/Likely pathogenic) and is unclassified by the rules.",
             "Largest mass contributors (F508del removed): %s." % top,
             "D (count share minus mass share, Band A, F508del removed) = %.1f points; leave-one-out for the top 5: %s; with the top k removed (k=1,3,5): %s. "
-            "Carried by named alleles (removing any single one of %d records puts D on the other side of the value 15; the cap rule, not this check, is what withheld the reading): %s." % (
+            "Carried by named alleles (does removing any one of %d records alone move D below 15?): %s; the smallest D after one removal is %.1f. Removing the top 3 together does move D below 15 (see the k values above)." % (
                 m["D_primary"], {k: round(v, 1) for k, v in m["D_leave_one_out_top5"].items()},
-                {k: round(v, 1) for k, v in m["D_top_k_removed"].items()}, m["carried_checked_records"], m["carried_by_named_alleles"]),
+                {k: round(v, 1) for k, v in m["D_top_k_removed"].items()}, m["carried_checked_records"],
+                "yes" if m["carried_by_named_alleles"] else "no", min(m["D_leave_one_out_top5"].values())),
             "Reading rule (top 5 plus F508del removed from both sides, n=%d): Band A count share %.1f%%, mass share %.1f%%, gap %.1f points. %s" % (
                 rr["n"], rr["A_count_share"], rr["A_mass_share"], rr["abs_gap_points"],
                 ("Verdict: " + rr["verdict"] + "." if interpreted else "No verdict (%s)." % rr["verdict"])),
@@ -82,16 +83,17 @@ def finding_lines(r3):
            "- These are counts of ClinVar **records**, not people: they say what laboratories submitted, not how common any variant is, and they do not say that most "
            "people with CF carry a variant that makes no protein. Of the %d ClinVar CFTR records that were classed pathogenic or likely pathogenic and included by the "
            "rules (%d fetched; the rest were excluded, see below), the rules sort %.0f%% into Band A (predicted no protein), %.0f%% into Band B (overlap, uncertain), "
-           "%.0f%% into Band C (makes protein by consequence) and could not class %.0f%%. Records written in repeat notation (for example I507del) are excluded, so "
+           "%.0f%% into Band C (makes protein by consequence) and could not class %.0f%%. Records that ClinVar types as Microsatellite (for example I507del, written as a repeat) are excluded, so "
            "Bands A and C leave out a known class of pathogenic records." % (a["total"], r3["records_fetched"], cs["A"], cs["B"], cs["C"], cs["unclassified"])]
     if os.path.exists(p):
         m = json.load(open(p, encoding="utf8"))
         if m.get("status") == "ran":
             t = m["top10"][0]
-            out.append("- Weighted by gnomAD allele frequency (gnomAD v4.1.2, mostly people not selected for CF), one record, %s (band %s, AF %.3f), carries %.0f%% "
-                       "of the F508del-removed mass. In our fetch it is an ordinary Pathogenic/Likely pathogenic record that the rules could not classify. A web snippet we have "
+            out.append("- Weighted by gnomAD allele frequency (gnomAD v4.1.2, mostly people not selected for CF), one record, %s (band %s, AF %.3f), carries %.1f%% "
+                       "of the F508del-removed mass (the whole unclassified group carries %.1f%%). In our fetch it is an ordinary Pathogenic/Likely pathogenic record whose notation the rules could not parse. A web snippet we have "
                        "**not checked** describes it as the 5T poly-T tract variant, listed by ClinVar as a pathogenic susceptibility variant with variable penetrance. "
                        "The pre-registered 15%% cap on unclassified mass was therefore exceeded, and by the rule the mass shares are reported, **not interpreted**." % ((t["title"] or "").split(":", 1)[-1], t["band"], t["AF"],
+                                                                         100.0 * t["AF"] / m["F508del_removed_primary"]["total_mass"],
                                                                          m["unclassified_mass_share_primary_joint_filter_pass_only"]))
     out += ["- What this means: this approach cannot give a people-level figure. That needs genotype counts from people with CF (for example CFTR2 or a registry), "
             "which the lab may read and cite but, per the `cftr2` catalog entry (terms read 2026-10-05), may not copy or re-host without written permission; asking is a decision for the maintainer.",
@@ -146,7 +148,7 @@ def main():
         row("Unclassified", r3, "unclassified"),
         row("Total", r3, "total"),
         "",
-        "Unclassified, all P/LP (all %d unclassified records): %s (%.1f%% of included records)." % (a["unclassified"], un, 100.0 * a["unclassified"] / a["total"]),
+        "Unclassified, all P/LP: %d records in all (%.1f%% of included records), of which: %s." % (a["unclassified"], 100.0 * a["unclassified"] / a["total"], un),
         "Excluded before banding (%d): %s." % (r3["excluded_total"], ex),
         "Whole-exon deletion rule banded %d records. Records in the last-junction window (c.4193 onward, where the "
         "position rule is least certain): %d." % (r3["whole_exon_rule_banded"], len(r3["in_last_junction_window"])),
