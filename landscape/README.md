@@ -23,6 +23,7 @@ This directory holds two groups of Markdown notes:
 - [`discovery-sort-lnp-aerosol-matrix.md`](discovery-sort-lnp-aerosol-matrix.md)
 - [`discovery-suppressor-trna-ptc-kinetics.md`](discovery-suppressor-trna-ptc-kinetics.md)
 - [`frontier-discovery-2026-10-18.md`](frontier-discovery-2026-10-18.md)
+- [`label-expansion-2026-check.md`](label-expansion-2026-check.md)
 - [`medical-ai-landscape.md`](medical-ai-landscape.md)
 - [`modulator-eligibility-denominators-2026.md`](modulator-eligibility-denominators-2026.md)
 - [`multi-registry-eligibility-2026.md`](multi-registry-eligibility-2026.md)
