@@ -1,18 +1,26 @@
 """Band classifier for CFTR ClinVar records (standard library only).
 
-Implements benchmarks/gap_map_classifier/done.md. Counts are of ClinVar records,
-never people and never allele frequency.
+Implements benchmarks/gap_map_classifier/done.md and its addenda. Counts are of ClinVar
+records, never people and never allele frequency.
 
-Implementation notes (before any count was produced):
-- A deletion whose two ends are both intronic and that removes whole exons is
-  banded from the c. notation (done.md rule 2 bullet 3 and rule 3 bullet 4), before the
-  consequence terms are read, because ClinVar's terms for large deletions are unreliable.
-- Terms that map to no band are ignored when at least one term maps; when no term
-  maps, the record is unclassified and counted by its terms.
+Rule order follows done.md literally: the multi-term check on terms first; then the A rules
+(term-based or whole-exon-notation), then B, then C. First band present in that order wins.
+Terms that map to no band are ignored when another term or the notation maps (done.md rule 5
+is last in the order, so a mapped rule wins before it is reached).
 """
 import re
 
 LAST_WINDOW_NT = 50
+OK_CLASS = {"Pathogenic", "Likely pathogenic", "Pathogenic/Likely pathogenic"}
+OK_TYPES = {"single nucleotide variant", "deletion", "duplication", "insertion", "indel"}
+# Addendum 2: explicit allow-list (the substring "criteria provided" also matched
+# "no assertion criteria provided" and missed expert-panel and guideline statuses).
+REVIEWED_STATUSES = {
+    "criteria provided, single submitter",
+    "criteria provided, multiple submitters, no conflicts",
+    "reviewed by expert panel",
+    "practice guideline",
+}
 
 # ---------------------------------------------------------------- transcript
 
@@ -30,13 +38,13 @@ def parse_genbank_exons(text):
 class Transcript:
     def __init__(self, cds_start, cds_end, exons):
         self.cds_start, self.cds_end, self.exons = cds_start, cds_end, exons
-        # c. numbering: c.1 is transcript position cds_start
-        self.offset = cds_start - 1
-        self.last_junction_c = exons[-2][1] - self.offset  # last base of penultimate exon, c.
+        self.offset = cds_start - 1  # c.1 is transcript position cds_start
+        self.last_junction_c = exons[-2][1] - self.offset
         self.window_start_c = self.last_junction_c - LAST_WINDOW_NT + 1
+        self.exon_last_c = {b - self.offset for _, b in exons[:-1]}   # last base of each exon but the last
+        self.exon_first_c = {a - self.offset for a, _ in exons[1:]}   # first base of each exon but the first
 
     def check_parity(self):
-        """Stop the run if the transcript is not the expected NM_000492.4 shape."""
         problems = []
         if len(self.exons) != 27:
             problems.append("exon count %d != 27" % len(self.exons))
@@ -51,36 +59,44 @@ class Transcript:
 
 _POS = r"(\*?-?\d+)([+-]\d+)?"
 _RE_SIMPLE = re.compile(r"^c\.%s([ACGT]>[ACGT])$" % _POS)
-_RE_RANGE = re.compile(r"^c\.%s_%s(del|dup|ins|delins|inv)" % (_POS, _POS))
-_RE_SINGLE_EVENT = re.compile(r"^c\.%s(del|dup|ins|delins)" % _POS)
+_EVENTS = r"(delins|del|dup|ins|inv)"          # delins before del (addendum 2)
+_RE_RANGE = re.compile(r"^c\.%s_%s%s" % (_POS, _POS, _EVENTS))
+_RE_SINGLE_EVENT = re.compile(r"^c\.%s%s" % (_POS, _EVENTS))
+# uncertain-endpoint deletion, e.g. c.(2988+1_2989-1)_(3468+1_3469-1)del (addendum 2):
+# the certain part runs from the second token of the first bracket to the first of the second
+_RE_UNCERTAIN = re.compile(r"^c\.\(%s_%s\)_\(%s_%s\)(del)$" % (_POS, _POS, _POS, _POS))
 
 
 def _tpos(tr, base):
-    """Transcript coordinate of a c. base token (no offset)."""
     if base.startswith("*"):
         return tr.cds_end + int(base[1:])
     n = int(base)
-    return tr.cds_start + n - 1 if n > 0 else tr.cds_start + n  # c.-1 -> cds_start-1
+    return tr.cds_start + n - 1 if n > 0 else tr.cds_start + n
 
 
 def parse_change(tr, cdna):
-    """Return dict(start_c, start_off, end_c, end_off, kind) or None.
-    start_c is the c. base number (int, 3' UTR as None) and *_off the intronic offset."""
+    """Return dict(start_base, start_off, end_base, end_off, kind, start_c) or None."""
     s = cdna.strip()
-    m = _RE_RANGE.match(s)
+    m = _RE_UNCERTAIN.match(s)
     if m:
-        b1, o1, b2, o2, kind = m.groups()
+        _b1, _o1, b2, o2, b3, o3, _b4, _o4, kind = m.groups()
+        b1, o1, b2, o2 = b2, o2, b3, o3   # certain deleted stretch: start=2nd token, end=3rd token
+        kind = "del"
     else:
-        m = _RE_SINGLE_EVENT.match(s)
+        m = _RE_RANGE.match(s)
         if m:
-            b1, o1, kind = m.groups()
-            b2, o2 = b1, o1
+            b1, o1, b2, o2, kind = m.groups()
         else:
-            m = _RE_SIMPLE.match(s)
-            if not m:
-                return None
-            b1, o1, _ = m.groups()
-            b2, o2, kind = b1, o1, "snv"
+            m = _RE_SINGLE_EVENT.match(s)
+            if m:
+                b1, o1, kind = m.groups()
+                b2, o2 = b1, o1
+            else:
+                m = _RE_SIMPLE.match(s)
+                if not m:
+                    return None
+                b1, o1, _ = m.groups()
+                b2, o2, kind = b1, o1, "snv"
     return {
         "start_base": b1, "start_off": int(o1) if o1 else 0,
         "end_base": b2, "end_off": int(o2) if o2 else 0,
@@ -109,9 +125,21 @@ def whole_exon_deletion(tr, ch):
     return (n, coding) if n else None
 
 
+def boundary_check(tr, cdna):
+    """Real transcript-coordinate check (addendum 2). For a canonical splice SNV (+1/+2 or -1/-2)
+    the c. base number must be the last base of an exon (+) or the first base of an exon (-).
+    Returns None if not applicable, else True/False."""
+    m = re.match(r"^c\.(\d+)([+-])([12])[ACGT]>[ACGT]$", cdna)
+    if not m:
+        return None
+    n = int(m.group(1))
+    return (n in tr.exon_last_c) if m.group(2) == "+" else (n in tr.exon_first_c)
+
+
 # ------------------------------------------------------------------- bands
 
 A, B, C, U = "A", "B", "C", "unclassified"
+ORDER = (A, B, C)
 
 
 def _norm(term):
@@ -121,22 +149,20 @@ def _norm(term):
 def term_band(tr, term, ch):
     """Band of one consequence term, or None if the term maps to no band."""
     t = _norm(term)
-    pos = ch["start_c"] if ch else None
     if t in ("nonsense", "frameshift variant", "frameshift"):
-        if pos is None:
-            return None
-        return B if pos >= tr.window_start_c else A
+        if ch["start_base"].startswith("*"):
+            return B                     # start in the 3' UTR is past the last junction
+        if ch["start_c"] < 1:
+            return None                  # starts in the 5' UTR: position rule does not apply
+        return B if ch["start_c"] >= tr.window_start_c else A
     if t in ("splice donor variant", "splice acceptor variant"):
         return A
     if t in ("initiator codon variant", "stop lost"):
         return B
-    if t == "intron variant" and ch:
-        off = ch["start_off"]
-        if 3 <= abs(off) <= 8:
-            return B
-        return None
+    if t == "intron variant":
+        return B if 3 <= abs(ch["start_off"]) <= 8 else None
     if t in ("missense variant", "synonymous variant", "inframe deletion", "inframe insertion",
-             "inframe indel", "inframe duplication", "inframe variant"):
+             "inframe indel", "inframe duplication"):
         return C
     return None
 
@@ -146,23 +172,69 @@ def classify(tr, cdna, terms, obj_type=""):
     ch = parse_change(tr, cdna) if cdna else None
     if ch is None:
         return U, "unparsable c. change"
-    if "del" in ch["kind"] and ch["kind"] == "del":
-        w = whole_exon_deletion(tr, ch)
-        if w:
-            n, coding = w
-            return (B if coding % 3 == 0 else A), "whole-exon deletion (%d exons, %d coding nt)" % (n, coding)
-    bands = set()
-    for t in terms or []:
-        b = term_band(tr, t, ch)
-        if b:
-            bands.add(b)
-    if len(bands) > 1:
+    term_bands = {b for b in (term_band(tr, t, ch) for t in (terms or [])) if b}
+    if len(term_bands) > 1:
         return U, "multi-term"
-    if len(bands) == 1:
-        return next(iter(bands)), "term"
-    return U, "no mapped term: " + (", ".join(sorted({_norm(t) for t in terms})) if terms else "none")
+    cands, why = set(term_bands), []
+    if term_bands:
+        why.append("term")
+    w = whole_exon_deletion(tr, ch)
+    if w:
+        n, coding = w
+        cands.add(B if coding % 3 == 0 else A)
+        why.append("whole-exon deletion (%d exons, %d coding nt)" % (n, coding))
+    if not cands:
+        return U, "no mapped term: " + (", ".join(sorted({_norm(t) for t in terms})) if terms else "none")
+    return next(b for b in ORDER if b in cands), "+".join(why)
 
 
 def in_window(tr, cdna):
     ch = parse_change(tr, cdna)
-    return bool(ch and ch["start_c"] is not None and ch["start_off"] == 0 and ch["start_c"] >= tr.window_start_c)
+    if not ch or ch["start_off"] != 0:
+        return False
+    return ch["start_base"].startswith("*") or ch["start_c"] >= tr.window_start_c
+
+
+# ---------------------------------------------------------------- inclusion
+
+
+def get_cdna(rec, mode):
+    """mode v1: frozen rule (NM_000492.4 in title and cdna_change starts with c.).
+    mode v2 (addendum 1): any NM_000492.x title; cdna_change, else the title."""
+    vs = (rec.get("variation_set") or [{}])[0]
+    cdna = vs.get("cdna_change", "")
+    title = rec.get("title", "")
+    if mode == "v1":
+        return cdna if "NM_000492.4" in title and cdna.startswith("c.") else ""
+    if not re.search(r"NM_000492\.\d+", title):
+        return ""
+    if cdna.startswith("c."):
+        return cdna
+    m = re.search(r":(c\.\S+)", title)
+    return m.group(1) if m else ""
+
+
+def include(rec, mode):
+    """Return (cdna, None) if included, else ("", reason)."""
+    gc = rec.get("germline_classification", {})
+    if gc.get("description") not in OK_CLASS:
+        return "", "classification not P/LP: %s" % gc.get("description")
+    cdna = get_cdna(rec, mode)
+    if not cdna:
+        return "", "no c. change on an NM_000492 transcript"
+    if (rec.get("obj_type") or "").lower() not in OK_TYPES:
+        return "", "object type: %s" % rec.get("obj_type")
+    return cdna, None
+
+
+def reviewed(rec):
+    return (rec.get("germline_classification", {}).get("review_status") or "") in REVIEWED_STATUSES
+
+
+def tally(rows):
+    """Counts per band and unclassified reasons for a list of dict rows with 'band' and 'why'."""
+    from collections import Counter
+    c = Counter(x["band"] for x in rows)
+    un = Counter(x["why"] for x in rows if x["band"] == U)
+    return {"A": c[A], "B": c[B], "C": c[C], "unclassified": c[U],
+            "unclassified_by_reason": dict(un.most_common()), "total": len(rows)}

@@ -141,5 +141,6 @@
       ]
     ]
   },
-  "mass_comparison": "could_not_test (no gnomAD extract supplied; gnomad is manual access)"
+  "mass_comparison": "could_not_test (no gnomAD extract supplied; gnomad is manual access)",
+  "status": "SUPERSEDED by run 3: produced before Addendum 2 fixes (criteria-provided column used a substring match; delins read as del; uncertain-endpoint deletions unparsed; a whole-exon rule order that departed from done.md). Counts kept for the record."
 }

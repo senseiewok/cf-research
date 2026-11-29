@@ -93,5 +93,6 @@
     "c.4417G>T",
     "c.4426C>T"
   ],
-  "mass_comparison": "could_not_test (no gnomAD extract supplied; gnomad is manual access)"
+  "mass_comparison": "could_not_test (no gnomAD extract supplied; gnomad is manual access)",
+  "status": "DEFECTIVE INCLUSION; NOT A USABLE TABLE (see ../failures.jsonl and done.md Addendum 1). Produced by an earlier script version (SHA recorded in script_sha256); the committed v1 mode reproduces its inclusion rule but labels exclusions differently."
 }
