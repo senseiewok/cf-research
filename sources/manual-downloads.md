@@ -2,7 +2,7 @@
 
 Generated from sources/catalog.yaml by tools/sources/make_manual_downloads.py. Do not edit by hand.
 
-305 to download by hand, 1 to ask for, 3 not to download.
+306 to download by hand, 1 to ask for, 3 not to download.
 
 ## How this works
 
@@ -1684,6 +1684,12 @@ Generated from sources/catalog.yaml by tools/sources/make_manual_downloads.py. D
 | ID | What | Open | Save as | Notes |
 | --- | --- | --- | --- | --- |
 | who-int-resource-pages | World Health Organization website (www.who.int) | [page](https://www.who.int/) | link only | United Nations health agency providing technical guidance, essential medicines distribution, infectious and pediatric disease surveillance, and humanitarian he… |
+
+### Zenodo
+
+| ID | What | Open | Save as | Notes |
+| --- | --- | --- | --- | --- |
+| lnp-atlas-seo-2025 | LNP Atlas Database v1 (Seo, Song and Baek 2025) | [page](https://zenodo.org/records/17243733) | link only | Zenodo record 17243733 (version v1 of concept DOI 10.5281/zenodo.17243732), Dataset, published 2025-10-01. |
 
 ### Zenodo (host of the record; creators at Google DeepMind, copyright DeepMind Technologies Limited)
 

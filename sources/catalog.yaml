@@ -9,7 +9,7 @@
 # Access policy evidence (what was tested, when): landscape/registry-data-access.md
 
 schema_version: 1
-updated: 2026-11-16
+updated: 2026-11-28
 
 # access  : fetch     - automated download is permitted; tools may retrieve it
 #           api       - queryable API, permitted; not a file download
@@ -5526,3 +5526,36 @@ sources:
       eLife (DOI: 10.7554/eLife.107180; CC BY 4.0). Manually downloaded by
       maintainer on 2026-11-23 into git-ignored sources/downloads/tedman-2025/
       and benchmarked in benchmarks/cftr_dms_expression/; access remains manual.
+  - id: lnp-atlas-seo-2025
+    title: LNP Atlas Database v1 (Seo, Song and Baek 2025)
+    publisher: Zenodo
+    kind: dataset
+    access: manual
+    landing_page: https://zenodo.org/records/17243733
+    terms_url: https://zenodo.org/records/17243733
+    reference_doi: 10.1038/s41597-025-06456-w
+    claim_label: unverified
+    notes: >-
+      Zenodo record 17243733 (version v1 of concept DOI 10.5281/zenodo.17243732),
+      Dataset, published 2025-10-01. Rights field as read by the lead in a
+      browser on 2026-11-28: "License: Creative Commons Attribution 4.0
+      International". Not yet read by a person; claim_label stays unverified
+      until then. File LNP_Atlas_DB_202509_v1.csv, 1,785,032 bytes, Zenodo md5
+      f77ec01fe88e16f558c09c41bcc10610 (matched after download), lab-computed
+      SHA-256 624ba8424cc89855251ff20d8a3edf81f36e87a89b0f8c789c375860bbe83cb0.
+      Downloaded 2026-11-28 with the maintainer's permission into git-ignored
+      sources/downloads/lnp-atlas-2025/; access remains manual. Attribution:
+      Seo, Song and Baek, LNP Atlas Database v1, Zenodo,
+      https://doi.org/10.5281/zenodo.17243733, CC BY 4.0. The associated
+      article (CC BY-NC-ND 4.0) and the web site (all rights reserved, no
+      licence) are not the grant for this file. The CC BY grant may not cover
+      third-party content compiled from the source papers (not legally
+      assessed). Limits set 2026-11-28 after a Fable and Gemma review: use for
+      the held-out-study test of the lab's airway LNP model only; publish
+      aggregates and numeric derived tables with attribution and a link to the
+      licence; do not publish free-text columns (synthesis_info,
+      bioactivity_profile, nucleic_acid_sequence) until a person has looked at
+      them; do not redistribute the CSV (link the DOI); never use the web site
+      copy or the article's tables or figures. Counts and year range differ
+      between the record (1,092 formulations, 2010-2024), the paper and the
+      site; unverified.
