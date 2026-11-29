@@ -1,23 +1,142 @@
 {
-  "note": "Numbers pasted from the printed output of the three diagnostic scripts in ../diagnostics/, run on 2026-11-29 AFTER the benchmark voided. They use shuffled labels only; no real-label outcome was computed or read. T0; not part of the frozen design.",
+  "note": "Numbers pasted from the printed output of the three diagnostic scripts in ../diagnostics/, run on 2026-11-29 AFTER the benchmark voided. They use shuffled labels only; no real-label outcome was printed or saved (the scripts run the benchmark in memory, which computes it). T0; not part of the frozen design. The staged recount and the series-structured null diagnostics were added later the same day; same restrictions.",
   "real_data_training_shuffle_by_model": {
     "script": "diagnose_control.py (median centring, as frozen), 15 replicates, 14 folds, alpha chosen by the real inner cross-validation (100 for every fold and both ridge models)",
-    "mean_heldout_spearman_under_shuffled_training_targets": {"full": -0.0435, "A": -0.0476, "B": 0.0559},
+    "mean_heldout_spearman_under_shuffled_training_targets": {
+      "full": -0.0435,
+      "A": -0.0476,
+      "B": 0.0559
+    },
     "assay_replicate_pairs": 210,
-    "training_rows_per_fold": [858, 859, 875, 874, 873, 859, 768, 853, 862, 870, 839, 862, 821, 758],
+    "training_rows_per_fold": [
+      858,
+      859,
+      875,
+      874,
+      873,
+      859,
+      768,
+      853,
+      862,
+      870,
+      839,
+      862,
+      821,
+      758
+    ],
     "near_constant_B_predictions": 0
   },
   "real_data_mean_centring_check": {
     "script": "diagnose_control_mean.py --mean, 15 replicates (mean instead of median centring of each assay's training targets)",
-    "mean_heldout_spearman_under_shuffled_training_targets": {"full": -0.054, "A": -0.0555, "B": 0.0238},
-    "median_centring_residual_offsets": {"mean_of_per_assay_residual_means": 0.009, "share_of_assays_with_abs_offset_over_0_05": 0.42},
-    "reading": "The median-centring offset hypothesis is rejected as the main cause: the shifts persist under mean centring, and the 5-NN baseline (no learned weights) shows the same shift."
+    "mean_heldout_spearman_under_shuffled_training_targets": {
+      "full": -0.054,
+      "A": -0.0555,
+      "B": 0.0238
+    },
+    "median_centring_residual_offsets": {
+      "mean_of_per_assay_residual_means": 0.009,
+      "share_of_assays_with_abs_offset_over_0_05": 0.42
+    },
+    "reading": "Does not support the median-centring offset explanation for the full model and the 5-NN baseline (the shifts persist and the 5-NN has no learned weights); inconclusive for the descriptor model (0.056 to 0.024). 15 replicates, no standard errors."
   },
   "synthetic_null_worlds": {
     "script": "diagnose_null.py, 4 synthetic worlds with no signal, 14 documents of 24 compounds, 60 training-shuffle and 200 held-out-shuffle replicates",
-    "train_shuffle_mean_difference_A_B": [[-0.011, -0.013], [0.014, 0.001], [0.001, -0.005], [0.003, 0.002]],
-    "held_out_shuffle_mean_difference_A_B": [[-0.005, -0.004], [0.003, -0.005], [0.007, -0.003], [0.007, 0.002]],
+    "train_shuffle_mean_difference_A_B": [
+      [
+        -0.011,
+        -0.013
+      ],
+      [
+        0.014,
+        0.001
+      ],
+      [
+        0.001,
+        -0.005
+      ],
+      [
+        0.003,
+        0.002
+      ]
+    ],
+    "held_out_shuffle_mean_difference_A_B": [
+      [
+        -0.005,
+        -0.004
+      ],
+      [
+        0.003,
+        -0.005
+      ],
+      [
+        0.007,
+        -0.003
+      ],
+      [
+        0.007,
+        0.002
+      ]
+    ],
     "false_positive_rates": 0.0,
-    "reading": "On null worlds without chemical-series structure the control is clean (all within 0.015), so the code is not generically biased."
+    "reading": "On null worlds without chemical-series structure the control is clean (all within 0.015). This shows the code is unbiased on symmetric, series-free nulls only; it does not show the code is unbiased on real data."
+  },
+  "features_rdkit_script_sha256": "3e2f2930ad5d5c28d78bf2d996290894e526f569a8f6a6389ef41b6092f568b7",
+  "staged_recount": {
+    "script": "diagnostics/staged_recount.py (counts only)",
+    "raw_any_doc_type": [
+      20,
+      19
+    ],
+    "publication_only": [
+      17,
+      17
+    ],
+    "plus_inhibitor_exclusion": [
+      14,
+      14
+    ],
+    "plus_reference_removal": [
+      14,
+      14
+    ],
+    "plus_standardised_identity": [
+      14,
+      14
+    ]
+  },
+  "series_structured_null_worlds": {
+    "script": "diagnostics/diagnose_series_null.py",
+    "skewed_potencies_mean_shuffled_difference_A_B": [
+      [
+        0.003,
+        -0.019
+      ],
+      [
+        0.009,
+        0.021
+      ],
+      [
+        -0.018,
+        -0.01
+      ]
+    ],
+    "symmetric_potencies_mean_shuffled_difference_A_B": [
+      [
+        -0.006,
+        0.013
+      ],
+      [
+        0.012,
+        -0.004
+      ],
+      [
+        -0.058,
+        -0.027
+      ]
+    ],
+    "min_shift": -0.058,
+    "max_shift": 0.021,
+    "largest_abs_shift": -0.058,
+    "replicates": 60
   }
 }

@@ -192,7 +192,10 @@ class Models(unittest.TestCase):
         X = [[rng.gauss(0, 1)] for _ in range(60)]
         y = [rng.gauss(0, 1) for _ in range(60)]
         groups = [i % 6 for i in range(60)]
-        self.assertIn(core.choose_alpha(X, y, groups, core.cholesky_solve), core.ALPHAS)
+        import unittest.mock as mock
+        # with an identical error at every alpha the tie goes to the largest alpha
+        with mock.patch.object(core, "ridge_predict", lambda m, X: [0.0] * len(X)):
+            self.assertEqual(core.choose_alpha(X, y, groups, core.cholesky_solve), core.ALPHAS[-1])
         self.assertEqual(core.choose_alpha(X[:1], y[:1], [0], core.cholesky_solve), core.ALPHAS[-1])    # fewer than 2 groups
 
     def test_tanimoto(self):
@@ -220,7 +223,7 @@ class EndToEnd(unittest.TestCase):
         t, feats, cl = run_world("desc")
         res = core.benchmark(t, feats, cl, thr=0.6, solve=core.make_solver(True))
         label, detail = core.outcome_rule(res["cdiff"])
-        self.assertNotEqual(label, "directional gain", detail)                      # B learns the same signal
+        self.assertTrue(label.startswith("no clear difference"), (label, detail))   # B learns the same signal: no gain over B
 
     def test_null_data_gives_no_clear_difference_and_the_controls_pass(self):
         t, feats, cl = run_world("none")
@@ -258,9 +261,12 @@ class EndToEnd(unittest.TestCase):
         self.assertEqual(core.count_zero_scores([fold]), {"full": 1, "A": 0, "B": 0})
 
     def test_small_fold_is_excluded_not_run(self):
-        t, feats, cl = run_world("counts", n_docs=12, per=4)                         # too few rows per fold
-        res = core.benchmark(t, feats, cl, thr=0.6, solve=core.make_solver(True))
-        self.assertTrue(res["excluded_clusters"] >= 0)
+        t, feats, cl = run_world("counts", n_docs=3, per=24)                         # each fold trains on only 48 rows (< 50)
+        fold = core.run_fold(dict(t, doc_cluster={}), feats, set(cl[0]), None, core.make_solver(True))
+        self.assertTrue(fold["excluded"])
+        res = core.benchmark(t, feats, cl, thr=None, solve=core.make_solver(True))
+        self.assertEqual(res["excluded_clusters"], len(cl))
+        self.assertEqual(res["folds"], [])
 
 
 class Runner(unittest.TestCase):
