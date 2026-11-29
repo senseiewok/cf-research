@@ -1,0 +1,159 @@
+{
+  "schema_version": 1,
+  "work": "PRED-0019: results posting by lead-sponsor class among US FDA-regulated phase 2-4 Cystic Fibrosis drug trials with primary completion from 2017-01-18 through 2024-06-30 on ClinicalTrials.gov API v2.",
+  "done_file": "done.md",
+  "done_sha256": "3977ab2a19ec363fa1a049ecedcc307536d1e0372361f83a14c75541eb6c4246",
+  "failure_log": "failures.jsonl",
+  "claims": [
+    {
+      "id": "c1-industry-results-posted",
+      "statement": "Of 48 industry-led trials meeting the seven done.md rules, 44 have hasResults true on ClinicalTrials.gov API v2 (fetched 2026-11-29 UTC).",
+      "kind": "measured",
+      "origin": "lab",
+      "dataset": "benchmarks/results_posting_by_sponsor/results_posting_fixture_2026-11-29.json (clinicaltrials-gov)",
+      "standing": "open",
+      "checks": [
+        {"type": "own_script", "ref": "results_posting_by_sponsor.py"},
+        {"type": "own_script", "ref": "independent_audit.py"}
+      ],
+      "methods": [
+        {
+          "name": "rule-by-rule exclusion classifier",
+          "script": "results_posting_by_sponsor.py",
+          "difference": "parses dates to datetime.date and returns the first failing rule per record",
+          "value": 44
+        },
+        {
+          "name": "predicate-table re-count",
+          "script": "independent_audit.py",
+          "difference": "separate file, no shared imports; ISO-string date comparison and a list of predicates over the raw fixture",
+          "value": 44
+        }
+      ],
+      "tolerance": 0,
+      "headline": false,
+      "checked_on": "2026-11-28"
+    },
+    {
+      "id": "c2-other-results-posted",
+      "statement": "Of 18 trials led by any other sponsor class meeting the same rules (all 18 have leadSponsor.class OTHER), 16 have hasResults true.",
+      "kind": "measured",
+      "origin": "lab",
+      "dataset": "benchmarks/results_posting_by_sponsor/results_posting_fixture_2026-11-29.json (clinicaltrials-gov)",
+      "standing": "open",
+      "checks": [
+        {"type": "own_script", "ref": "results_posting_by_sponsor.py"},
+        {"type": "own_script", "ref": "independent_audit.py"}
+      ],
+      "methods": [
+        {
+          "name": "rule-by-rule exclusion classifier",
+          "script": "results_posting_by_sponsor.py",
+          "difference": "parses dates to datetime.date and returns the first failing rule per record",
+          "value": 16
+        },
+        {
+          "name": "predicate-table re-count",
+          "script": "independent_audit.py",
+          "difference": "separate file, no shared imports; ISO-string date comparison and a list of predicates over the raw fixture",
+          "value": 16
+        }
+      ],
+      "tolerance": 0,
+      "headline": false,
+      "checked_on": "2026-11-28"
+    },
+    {
+      "id": "c3-fisher-one-sided",
+      "statement": "One-sided Fisher exact p for industry 44/48 vs other 16/18 is 180931/344162 (0.525715).",
+      "kind": "measured",
+      "origin": "lab",
+      "dataset": "benchmarks/results_posting_by_sponsor/results_posting_fixture_2026-11-29.json (clinicaltrials-gov)",
+      "standing": "open",
+      "checks": [
+        {"type": "own_script", "ref": "results_posting_by_sponsor.py"},
+        {"type": "own_script", "ref": "independent_audit.py"}
+      ],
+      "methods": [
+        {
+          "name": "binomial-coefficient tail sum",
+          "script": "results_posting_by_sponsor.py",
+          "difference": "sums math.comb products over the upper tail as an exact Fraction",
+          "value": 0.525715
+        },
+        {
+          "name": "pmf ratio recurrence",
+          "script": "independent_audit.py",
+          "difference": "builds the hypergeometric pmf by successive ratios from the lower support bound, then normalises",
+          "value": 0.525715
+        }
+      ],
+      "tolerance": 0,
+      "headline": false,
+      "checked_on": "2026-11-28"
+    },
+    {
+      "id": "c4-newcombe-wilson-ci95",
+      "statement": "Newcombe-Wilson (method 10) 95% interval on the risk difference 0.027778 is -0.110075 to 0.250455.",
+      "kind": "measured",
+      "origin": "lab",
+      "dataset": "benchmarks/results_posting_by_sponsor/results_posting_fixture_2026-11-29.json (clinicaltrials-gov)",
+      "standing": "open",
+      "checks": [
+        {"type": "own_script", "ref": "results_posting_by_sponsor.py"},
+        {"type": "own_script", "ref": "independent_audit.py"}
+      ],
+      "methods": [
+        {
+          "name": "float64 Wilson score hybrid",
+          "script": "results_posting_by_sponsor.py",
+          "difference": "math.sqrt in float64",
+          "value": -0.110075
+        },
+        {
+          "name": "50-digit decimal Wilson score hybrid",
+          "script": "independent_audit.py",
+          "difference": "decimal arithmetic at 50 digits with a rearranged Wilson centre and half-width",
+          "value": -0.110075
+        }
+      ],
+      "tolerance": 0.000001,
+      "headline": false,
+      "checked_on": "2026-11-28"
+    },
+    {
+      "id": "c5-pred0019-refuted",
+      "statement": "PRED-0019 is refuted on the frozen registry data: industry 44/48 (0.916667) vs other 16/18 (0.888889), risk difference +0.027778, one-sided Fisher p = 0.525715 (not < 0.05), Newcombe-Wilson 95% lower bound -0.110075 (not > 0).",
+      "kind": "predicted",
+      "origin": "lab",
+      "dataset": "benchmarks/results_posting_by_sponsor/results_posting_fixture_2026-11-29.json (clinicaltrials-gov)",
+      "standing": "refuted",
+      "held_out_error": {
+        "value": 0.525715,
+        "unit": "one_sided_fisher_p_value_against_locked_0.05_alpha",
+        "set_fixed_in_done_file": true
+      },
+      "checks": [
+        {"type": "own_script", "ref": "results_posting_by_sponsor.py"},
+        {"type": "own_script", "ref": "independent_audit.py"}
+      ],
+      "methods": [
+        {
+          "name": "float64 evaluator",
+          "script": "results_posting_by_sponsor.py",
+          "difference": "applies the four done.md criteria to the Fraction and float64 statistics",
+          "value": 0.027778
+        },
+        {
+          "name": "independent decimal evaluator",
+          "script": "independent_audit.py",
+          "difference": "applies the same four criteria to its own Fraction and decimal statistics",
+          "value": 0.027778
+        }
+      ],
+      "tolerance": 0.000001,
+      "headline": false,
+      "checked_on": "2026-11-28"
+    }
+  ]
+}
