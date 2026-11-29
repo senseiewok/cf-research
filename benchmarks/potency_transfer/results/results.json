@@ -1,0 +1,137 @@
+{
+ "rdkit": "2026.09.2",
+ "ridge_solver": "numpy",
+ "script_sha256": {
+  "core.py": "49045feeaeb593e856cf9b78c2ee5392c274ee5bf6d09116f3b08e25a744628e",
+  "run_benchmark.py": "c868356ae741838afc672054e1fc7314c9230a3b48dea7174e9d14335cfbe729"
+ },
+ "raw_activities_sha256": "da325d27e80118dc657e6b9481b08bfb582c86bb4d77876d5fbf01d1f22946ef",
+ "features_sha256": "eb4de48393881895828439b42c7a8e203102c9ef482bfcf5b60477a29cc3e468",
+ "cluster_histogram": {
+  "n_clusters": 14,
+  "assays_per_cluster": [
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1
+  ],
+  "largest_share": 0.07142857142857142,
+  "void": false
+ },
+ "clusters": [
+  [
+   "CHEMBL1143534"
+  ],
+  [
+   "CHEMBL3352164"
+  ],
+  [
+   "CHEMBL3352726"
+  ],
+  [
+   "CHEMBL3997791"
+  ],
+  [
+   "CHEMBL4007437"
+  ],
+  [
+   "CHEMBL4024762"
+  ],
+  [
+   "CHEMBL4145449"
+  ],
+  [
+   "CHEMBL4706592"
+  ],
+  [
+   "CHEMBL4725414"
+  ],
+  [
+   "CHEMBL4732073"
+  ],
+  [
+   "CHEMBL5036320"
+  ],
+  [
+   "CHEMBL5316288"
+  ],
+  [
+   "CHEMBL5335845"
+  ],
+  [
+   "CHEMBL6121060"
+  ]
+ ],
+ "primary": {
+  "min_compounds": 20,
+  "tanimoto_drop": 0.6,
+  "fixed_alpha": null,
+  "counts": {
+   "activities": 3728,
+   "rows_after_step1": 1228,
+   "inhibitor_assays_excluded": 14,
+   "reference_compounds_removed": 4,
+   "assays_after_step4": 108,
+   "qualifying_assays": 14,
+   "unit_documents": 14
+  },
+  "independence": {
+   "n_clusters": 14,
+   "assays_per_cluster": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "largest_share": 0.07142857142857142,
+   "void": false
+  },
+  "clusters_excluded_for_small_training_set": 0,
+  "label": "no clear difference"
+ },
+ "controls": {
+  "held_out_shuffle": {
+   "replicates": 1000,
+   "false_positive_rate": 0.0,
+   "mean_shuffled_difference": {
+    "A": -0.0013408599050030508,
+    "B": -0.0037721429879897803
+   }
+  },
+  "train_shuffle": {
+   "replicates": 200,
+   "false_positive_rate": 0.0,
+   "mean_shuffled_difference": {
+    "A": 0.00825816356808176,
+    "B": -0.0625553281215919
+   }
+  },
+  "held_out_shuffle_passes": true,
+  "train_shuffle_passes": false,
+  "positive_control_5nn_within_document": {
+   "assays": 14,
+   "mean_spearman": 0.36347708285223046
+  }
+ },
+ "outcome": "could_not_test: a negative control failed"
+}
