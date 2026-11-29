@@ -87,6 +87,9 @@ def read_documents(fetch, ids):
             {"document_chembl_id__in": ",".join(chunk), "limit": 100})))
         for x in d["documents"]:
             out[x["document_chembl_id"]] = x
+    missing = set(ids) - set(out)
+    if missing:
+        raise Incomplete("the document read is missing %d requested ids" % len(missing))
     return out
 
 
@@ -143,7 +146,7 @@ def aggregate(rows):
     c["potential_duplicate_rows"] = sum(1 for r in rows if is_dup(r))
     filt = [r for r in rows if pchembl(r) is not None and r.get("standard_relation") == "="]
     c["filtered_activities"] = len(filt)
-    c["filtered_by_standard_type"] = dict(Counter((r.get("standard_type") or "none") for r in filt).most_common())
+    c["filtered_by_standard_type"] = dict(Counter((r.get("standard_type") or "none").upper() for r in filt).most_common())
     c["distinct_assays"] = len({r["assay_chembl_id"] for r in filt})
     c["distinct_documents"] = len({r["document_chembl_id"] for r in filt})
     c["filtered_by_assay_type"] = dict(Counter((r.get("assay_type") or "none") for r in filt).most_common())
@@ -165,7 +168,7 @@ def aggregate(rows):
             meds = [statistics.median(v) for v in a[key].values()]
             rng, iqr = spread(meds)
             row[key] = {"compounds": len(meds), "range": round(rng, 3), "iqr": round(iqr, 3),
-                        "qualifies": len(meds) >= MIN_COMPOUNDS and rng >= MIN_RANGE}
+                        "qualifies": len(meds) >= MIN_COMPOUNDS and round(rng, 6) >= MIN_RANGE}
         out.append(row)
     c["assays"] = out
     c["assays_by_stratum"] = dict(Counter(a["stratum"] for a in out))
@@ -203,19 +206,18 @@ def run_controls():
         sys.exit("planted defect did NOT fail; controls are not discriminating; no query made")
 
 
-def main():
-    run_controls()
-    client = Client()
+def run_look(fetch):
+    """Run the whole look with a fetch(url) callable; any failure gives status incomplete and no reading."""
     res = {"target": TARGET, "script": "count_look.py"}
     try:
-        status = client.get(BASE + "status.json")
+        status = fetch(BASE + "status.json")
         res["chembl_release"] = status.get("chembl_db_version")
-        t = client.get("%starget/%s.json" % (BASE, TARGET))
+        t = fetch("%starget/%s.json" % (BASE, TARGET))
         check_target(t)
-        rows = read_activities(client.get)
+        rows = read_activities(fetch)
         agg = aggregate(rows)
         doc_ids = {r["document_chembl_id"] for r in rows if pchembl(r) is not None and r.get("standard_relation") == "="}
-        docs = read_documents(client.get, doc_ids)
+        docs = read_documents(fetch, doc_ids)
         res["documents"] = {k: {"doc_type": v.get("doc_type"), "journal": v.get("journal"), "year": v.get("year"),
                                 "first_author": (v.get("authors") or "").split(",")[0].strip()} for k, v in sorted(docs.items())}
         strata, best, verdict = feasibility(agg, docs)
@@ -223,8 +225,19 @@ def main():
                     "reading": verdict})
     except Incomplete as e:
         res.update({"status": "incomplete", "reason": str(e)})
+    except Exception as e:  # noqa: BLE001  (a malformed reply must never leave a reading behind)
+        res.update({"status": "incomplete", "reason": "unexpected %s: %s" % (type(e).__name__, e)})
+    return res
+
+
+def main():
+    run_controls()
+    path = os.path.join(HERE, "results", "counts.json")
+    if os.path.exists(path):
+        os.remove(path)                      # a failed run must not leave an earlier reading to be reported
+    res = run_look(Client().get)
     os.makedirs(os.path.join(HERE, "results"), exist_ok=True)
-    with open(os.path.join(HERE, "results", "counts.json"), "w", encoding="utf8") as f:
+    with open(path, "w", encoding="utf8") as f:
         json.dump(res, f, indent=1)
     print(json.dumps({k: v for k, v in res.items() if k in ("status", "reason", "chembl_release", "strata",
                       "largest_stratum_qualifying_publication_documents", "reading")}, indent=1))
