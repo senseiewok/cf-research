@@ -1,11 +1,13 @@
 # Band classifier results (2026-11-29)
 
-**What these are:** counts of ClinVar CFTR variation records classified pathogenic or likely pathogenic (P/LP), sorted into predicted protein-outcome bands by a fixed rule (`../done.md` and its two addenda). They are counts of **records (variants)**: not people, not cases, not allele frequency, not how common any variant is. ClinVar reflects what laboratories submitted and how it was classified, so the split is not a measure of disease burden. Evidence tier T0 until a person outside the lab reads it. These tables are not a result.
+**What these are:** counts of ClinVar CFTR variation records classified pathogenic or likely pathogenic (P/LP), sorted into predicted protein-outcome bands by a fixed rule (`../done.md` and its addenda). They are counts of **records (variants)**: not people, not cases, not allele frequency, not how common any variant is. ClinVar reflects what laboratories submitted and how it was classified, so the split is not a measure of disease burden. Evidence tier T0 until a person outside the lab reads it. These tables are not a result.
 
-## Three looks, all kept
-- **Run 1** (frozen inclusion rule): 1154 records. Defective inclusion (dropped records titled under NM_000492.3, including F508del, and records with an empty `cdna_change`). Not a usable table.
-- **Run 2** (inclusion corrected, Addendum 1): 1491 records. Superseded: it still had the defects listed in Addendum 2 (a substring-matched review column, `delins` read as `del`, uncertain-endpoint deletions unparsed, a whole-exon rule order that differed from `done.md`).
-- **Run 3** (look 3, Addendum 2, written before the run): the table below.
+## Finding, in plain words (T0; not read by a person outside the lab)
+- Of 1491 ClinVar CFTR records classified pathogenic or likely pathogenic that the rules could read, 71% are predicted by notation to make no protein (Band A), 5% fall in an overlap group (Band B), 20% make protein by consequence (Band C) and 4% could not be classed. These are counts of what laboratories submitted to ClinVar. They are not people, not cases, not how common any variant is, and they do not say that most people with CF carry a variant that makes no protein.
+- Weighted by gnomAD allele frequency (gnomAD v4.1.2, mostly people not selected for CF), one record, c.1210-12T[5] (band unclassified, AF 0.029), carries 82% of the F508del-removed mass. A web snippet (unchecked) describes it as the 5T poly-T tract variant, which ClinVar lists as a pathogenic susceptibility variant with variable penetrance. The pre-registered 15% cap on unclassified mass was therefore exceeded, and by the rule the mass shares are reported, **not interpreted**.
+- What this means: this approach cannot give a people-level figure. That needs genotype counts from people with CF (for example CFTR2 or a registry), which the lab may read and cite but may not compute on without written permission; asking is a decision for the maintainer.
+- A fifth look (a separate group for variable-penetrance records) was considered and **not run**: written after seeing why the fourth look failed, it would look like a result and carry no people-level meaning. The option is recorded in `done.md` (Addendum 4).
+- Not yet: a reader outside the lab (see `READER_PACKET.md`), a review by a non-Anthropic model family, and a check of the unchecked T0 statements.
 
 ## Run 3: ClinVar CFTR P/LP records, fetched 2026-11-29 (2322 records fetched)
 | | All P/LP | Assertion criteria provided or expert-reviewed |
@@ -48,6 +50,11 @@ Sampling error in gnomAD counts only (Poisson resample of allele counts, count s
 Join: 433 of 433 gnomAD rows tagged P/LP by gnomAD matched a fetched record (100.0%); 425 of 1491 included records have a gnomAD row. Records without a gnomAD row: {'outside_export_window': 35, 'inside_window_absent': 1031, 'allele_count_zero': 0}. gnomAD's ClinVar tags are a snapshot from an earlier ClinVar release than the 2026-11-29 fetch.
 Coverage (variants passing the joint filter): mass of included records 0.04784; mass of gnomAD P/LP-tagged records outside the included set 0.00023. Rows joined with Allele Number under half the maximum: 0 (summed AF 0.00000). Joined rows not passing the joint filter: 1. Largest gap between the exported Allele Frequency and AC/AN: 0.00e+00.
 Per-ancestry shares (groups with fewer than 20 included alleles are suppressed), F508del removed and included, are in the JSON.
+
+## Three looks, all kept
+- **Run 1** (frozen inclusion rule): 1154 records. Defective inclusion (dropped records titled under NM_000492.3, including F508del, and records with an empty `cdna_change`). Not a usable table.
+- **Run 2** (inclusion corrected, Addendum 1): 1491 records. Superseded: it still had the defects listed in Addendum 2 (a substring-matched review column, `delins` read as `del`, uncertain-endpoint deletions unparsed, a whole-exon rule order that differed from `done.md`).
+- **Run 3** (look 3, Addendum 2, written before the run): the table below.
 
 ## Known gaps, not fixed (each would change counts and so needs a new, labelled look; recorded in `failures.jsonl`)
 - The whole-exon rule needs both range ends intronic; a deletion that ends in the 5' or 3' UTR is not banded by notation.

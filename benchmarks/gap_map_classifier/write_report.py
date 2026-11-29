@@ -74,9 +74,39 @@ def mass_section():
     return ["- Mass comparison: ran once as look 4; see the section below."], out
 
 
+def finding_lines(r3):
+    p = os.path.join(R, "mass_comparison_run4.json")
+    a = r3["all_plp"]
+    cs = {b: 100.0 * a[b] / a["total"] for b in ("A", "B", "C", "unclassified")}
+    out = ["## Finding, in plain words (T0; not read by a person outside the lab)",
+           "- Of %d ClinVar CFTR records classified pathogenic or likely pathogenic that the rules could read, %.0f%% are predicted by notation to make no protein "
+           "(Band A), %.0f%% fall in an overlap group (Band B), %.0f%% make protein by consequence (Band C) and %.0f%% could not be classed. "
+           "These are counts of what laboratories submitted to ClinVar. They are not people, not cases, not how common any variant is, and they do not "
+           "say that most people with CF carry a variant that makes no protein." % (a["total"], cs["A"], cs["B"], cs["C"], cs["unclassified"])]
+    if os.path.exists(p):
+        m = json.load(open(p, encoding="utf8"))
+        if m.get("status") == "ran":
+            t = m["top10"][0]
+            out.append("- Weighted by gnomAD allele frequency (gnomAD v4.1.2, mostly people not selected for CF), one record, %s (band %s, AF %.3f), carries %.0f%% "
+                       "of the F508del-removed mass. A web snippet (unchecked) describes it as the 5T poly-T tract variant, which ClinVar lists as a pathogenic "
+                       "susceptibility variant with variable penetrance. The pre-registered 15%% cap on unclassified mass was therefore exceeded, and by the rule the "
+                       "mass shares are reported, **not interpreted**." % ((t["title"] or "").split(":", 1)[-1], t["band"], t["AF"],
+                                                                         m["unclassified_mass_share_primary_joint_filter_pass_only"]))
+    out += ["- What this means: this approach cannot give a people-level figure. That needs genotype counts from people with CF (for example CFTR2 or a registry), "
+            "which the lab may read and cite but may not compute on without written permission; asking is a decision for the maintainer.",
+            "- A fifth look (a separate group for variable-penetrance records) was considered and **not run**: written after seeing why the fourth look failed, it "
+            "would look like a result and carry no people-level meaning. The option is recorded in `done.md` (Addendum 4).",
+            "- Not yet: a reader outside the lab (see `READER_PACKET.md`), a review by a non-Anthropic model family, and a check of the unchecked T0 statements.",
+            ""]
+    return out
+
+
+
 def main():
     global MASS_LINE
     _ml, MASS_LINES = mass_section()
+    global FINDING_LINES
+    FINDING_LINES = finding_lines(load("results_run3_v2_inclusion.json"))
     MASS_LINE = _ml[0]
     r1, r2, r3 = (load("results_run1_v1_inclusion.json"), load("results_run2_v2_inclusion.json"),
                   load("results_run3_v2_inclusion.json"))
@@ -99,19 +129,12 @@ def main():
         "# Band classifier results (2026-11-29)",
         "",
         "**What these are:** counts of ClinVar CFTR variation records classified pathogenic or likely pathogenic (P/LP), "
-        "sorted into predicted protein-outcome bands by a fixed rule (`../done.md` and its two addenda). They are counts of "
+        "sorted into predicted protein-outcome bands by a fixed rule (`../done.md` and its addenda). They are counts of "
         "**records (variants)**: not people, not cases, not allele frequency, not how common any variant is. ClinVar reflects "
         "what laboratories submitted and how it was classified, so the split is not a measure of disease burden. Evidence "
         "tier T0 until a person outside the lab reads it. These tables are not a result.",
         "",
-        "## Three looks, all kept",
-        "- **Run 1** (frozen inclusion rule): %d records. Defective inclusion (dropped records titled under NM_000492.3, "
-        "including F508del, and records with an empty `cdna_change`). Not a usable table." % r1["all_plp"]["total"],
-        "- **Run 2** (inclusion corrected, Addendum 1): %d records. Superseded: it still had the defects listed in "
-        "Addendum 2 (a substring-matched review column, `delins` read as `del`, uncertain-endpoint deletions unparsed, a "
-        "whole-exon rule order that differed from `done.md`)." % r2["all_plp"]["total"],
-        "- **Run 3** (look 3, Addendum 2, written before the run): the table below.",
-        "",
+        *FINDING_LINES,
         "## Run 3: ClinVar CFTR P/LP records, fetched %s (%d records fetched)" % (r3["manifest"]["fetched_on_local"],
                                                                                    r3["records_fetched"]),
         "| | All P/LP | Assertion criteria provided or expert-reviewed |",
@@ -147,6 +170,14 @@ def main():
         "- Named alleles: " + "; ".join(named(k) for k in ("W1282X", "G542X", "R553X", "G551D", "F508del", "I507del")) + ".",
         "",
         *MASS_LINES,
+        "## Three looks, all kept",
+        "- **Run 1** (frozen inclusion rule): %d records. Defective inclusion (dropped records titled under NM_000492.3, "
+        "including F508del, and records with an empty `cdna_change`). Not a usable table." % r1["all_plp"]["total"],
+        "- **Run 2** (inclusion corrected, Addendum 1): %d records. Superseded: it still had the defects listed in "
+        "Addendum 2 (a substring-matched review column, `delins` read as `del`, uncertain-endpoint deletions unparsed, a "
+        "whole-exon rule order that differed from `done.md`)." % r2["all_plp"]["total"],
+        "- **Run 3** (look 3, Addendum 2, written before the run): the table below.",
+        "",
         "## Known gaps, not fixed (each would change counts and so needs a new, labelled look; recorded in `failures.jsonl`)",
         "- The whole-exon rule needs both range ends intronic; a deletion that ends in the 5' or 3' UTR is not banded by notation.",
         "- The intron rule reads only the start offset of a range.",
