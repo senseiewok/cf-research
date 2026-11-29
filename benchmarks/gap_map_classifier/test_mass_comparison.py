@@ -93,11 +93,10 @@ class T(unittest.TestCase):
         res = mc.analyse(rows(), small, self.tr, resamples=10)
         self.assertEqual(res["per_ancestry_mass_share_F508del_removed"]["European (non-Finnish)"], "too few alleles")
 
-    def test_carried_by_named_allele_flag(self):
-        # one dominant band-C record decides D: removing it flips the 15-point reading
+    def test_leave_one_out_has_five_entries(self):
         res = mc.analyse(rows(), gnomad(), self.tr, resamples=10)
-        self.assertIn(res["carried_by_named_alleles"], (True, False))
         self.assertEqual(len(res["D_leave_one_out_top5"]), 5)
+        self.assertEqual(res["carried_checked_records"], 6)   # every record except F508del in the synthetic set
 
     def test_poisson_is_deterministic_and_has_right_mean(self):
         rng = random.Random(1)
@@ -139,22 +138,59 @@ class Fixes(unittest.TestCase):
                       if not res["carried_by_named_alleles"] else ("not interpreted: carried by named alleles",))
 
     def test_carried_checks_every_record(self):
-        # 10 band-A and 10 band-C records with equal mass: D = 50 - 50 = 0 ... build D just above 15 instead:
-        # count share A = 100*n_a/n ; mass share A = 100*m_a/m. Choose n=40 (23 A), mass A share 42.5% -> D = 57.5-42.5 = 15.0..
-        recs = [dict(uid="a%d" % i, band="A", mass=0.0, cdna="c.100C>T", title="t") for i in range(22)]
-        recs.append(dict(uid="a_big", band="A", mass=0.425, cdna="c.100C>T", title="t"))
-        recs += [dict(uid="c%d" % i, band="C", mass=0.0, cdna="c.500G>A", title="t") for i in range(16)]
-        recs.append(dict(uid="c_big", band="C", mass=0.575, cdna="c.500G>A", title="t"))
-        recs.append(dict(uid="7105", band="C", mass=0.5, cdna="c.1521_1523del", title="f"))
-        rem0 = frozenset({"7105"})
-        base = mc.d_value(recs, rem0)          # 23 A of 40 = 57.5 ; A mass 42.5 -> 15.0
-        self.assertAlmostEqual(base, 15.0, places=9)
-        # removing a zero-mass record (not in any top 5) moves count share across 15 -> must be flagged
-        self.assertTrue(mc.carried_by_single_record(recs, rem0))
-        # a case far from the line is not flagged
-        far = [dict(uid="a%d" % i, band="A", mass=0.0, cdna="c.100C>T", title="t") for i in range(20)] + \
-              [dict(uid="c1", band="C", mass=1.0, cdna="c.500G>A", title="t"), dict(uid="c2", band="C", mass=1.0, cdna="c.500G>A", title="t"), dict(uid="7105", band="C", mass=0.5, cdna="c.1521_1523del", title="f")]
-        self.assertFalse(mc.carried_by_single_record(far, rem0))
+        # a stub D that flips only when the zero-mass record "z" (never among the top 5 by mass) is removed
+        recs = [dict(uid="m%d" % i, band="A", mass=1.0 - i * 0.1) for i in range(8)] + [dict(uid="z", band="A", mass=0.0)]
+
+        def fake(rs, removed):
+            return 10.0 if "z" in removed else 20.0
+        self.assertTrue(mc.carried_by_single_record(recs, frozenset(), dfn=fake))
+        self.assertFalse(mc.carried_by_single_record(recs, frozenset(), dfn=lambda rs, rm: 20.0))
+        top5 = {r["uid"] for r in sorted(recs, key=lambda r: -r["mass"])[:5]}
+        self.assertNotIn("z", top5)
+
+    def test_d_exactly_15_uses_at_least(self):
+        recs = [dict(uid="a%d" % i, band="A", mass=0.0) for i in range(22)] + [dict(uid="a_big", band="A", mass=0.425)] + \
+               [dict(uid="c%d" % i, band="C", mass=0.0) for i in range(16)] + [dict(uid="c_big", band="C", mass=0.575)]
+        self.assertAlmostEqual(mc.d_value(recs), 15.0, places=9)        # 23 of 40 A by count (57.5) minus 42.5 by mass
+        self.assertFalse(mc.carried_by_single_record(recs, frozenset(), dfn=lambda rs, rm: 15.0))   # 15.0 counts as at least 15
+
+    def test_nan_and_inf_stop(self):
+        for bad in ("NaN", "inf"):
+            g = gnomad()
+            g[0]["Allele Frequency"] = bad
+            with self.assertRaises(mc.Stop):
+                mc.analyse(rows(), g, self.tr, resamples=10)
+
+    def test_no_pass_mass_stops(self):
+        g = [gn(x["ClinVar Variation ID"], x["Allele Frequency"], x["Allele Count"], x["Allele Number"],
+                extra={"Filters - joint": "AC0;RF"}) for x in gnomad() if x["ClinVar Variation ID"] != "7105"] + [gnomad()[-1]]
+        with self.assertRaises(mc.Stop):
+            mc.analyse(rows(), g, self.tr, resamples=10)
+
+    def test_missing_column_stops(self):
+        g = gnomad()
+        for x in g:
+            x["Filters - joint "] = x.pop("Filters - joint")      # a trailing space renames the column
+        with self.assertRaises(mc.Stop):
+            mc.analyse(rows(), g, self.tr, resamples=10)
+
+    def test_af_mismatch_and_an_zero_stop(self):
+        g = gnomad()
+        g[0]["Allele Frequency"] = "0.5"                          # AC/AN is 1e-5
+        with self.assertRaises(mc.Stop):
+            mc.analyse(rows(), g, self.tr, resamples=10)
+        g = gnomad()
+        g[0]["Allele Number"] = "0"
+        g[0]["Allele Frequency"] = "1e-5"
+        with self.assertRaises(mc.Stop):
+            mc.analyse(rows(), g, self.tr, resamples=10)
+
+    def test_blank_af_with_counts_stops(self):
+        g = gnomad()
+        g[0]["Allele Frequency"] = ""
+        g[0]["Allele Count"] = "500"
+        with self.assertRaises(mc.Stop):
+            mc.analyse(rows(), g, self.tr, resamples=10)
 
     def test_missing_f508del_stops(self):
         r = [x for x in rows() if x["uid"] != "7105"]

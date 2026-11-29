@@ -49,6 +49,22 @@ def outside_export(tr, cdna):
     return int(b) < -EXPORT_FLANK
 
 
+REQUIRED = ("ClinVar Variation ID", "ClinVar Germline Classification", "Allele Frequency", "Allele Count",
+            "Allele Number", "Filters - joint")
+
+
+def num(g, key):
+    """Finite number from a gnomAD row, or Stop."""
+    raw = g.get(key)
+    try:
+        v = float(raw) if raw not in (None, "") else 0.0
+    except ValueError:
+        raise Stop("non-numeric value %r in column %s" % (raw, key))
+    if not math.isfinite(v):
+        raise Stop("non-finite value %r in column %s" % (raw, key))
+    return v
+
+
 def passes(g):
     """Joint filter condition (Addendum 3b): the cap and coverage use variants passing the joint filter."""
     return g is None or (g.get("Filters - joint") or "PASS") in ("PASS", "")
@@ -69,12 +85,13 @@ def d_value(recs, removed=frozenset()):
     return cnt["A"] - mas["A"] if tot else float("nan")
 
 
-def carried_by_single_record(recs, removed):
+def carried_by_single_record(recs, removed, dfn=None):
     """Addendum 3b: True if removing any single record moves D across 15 points (every record is checked)."""
-    base = d_value(recs, removed)
+    dfn = dfn or d_value
+    base = dfn(recs, removed)
     if base != base:
         return True
-    return any((d_value(recs, removed | {r["uid"]}) >= 15) != (base >= 15)
+    return any((dfn(recs, removed | {r["uid"]}) >= 15) != (base >= 15)
                for r in recs if r["uid"] not in removed)
 
 
@@ -102,6 +119,11 @@ def pct(xs, q):
 
 def analyse(rows, gn_rows, tr, resamples=RESAMPLES, fetched=None):
     """rows: list of dict(uid, title, cdna, band). gn_rows: list of csv dict rows from the gnomAD export."""
+    if not gn_rows:
+        raise Stop("the gnomAD file has no rows")
+    missing = [c for c in REQUIRED if c not in gn_rows[0]]
+    if missing:
+        raise Stop("columns missing from the gnomAD file: %s" % missing)
     by_id = {}
     for g in gn_rows:
         vid = (g.get("ClinVar Variation ID") or "").strip()
@@ -113,12 +135,12 @@ def analyse(rows, gn_rows, tr, resamples=RESAMPLES, fetched=None):
     fetched = set(fetched) if fetched is not None else set(inc)   # Addendum 3b: match against fetched uids
     matched = [v for v in plp_ids if v in fetched]
     match_rate = len(matched) / len(plp_ids) if plp_ids else 0.0
-    out = {"gnomad_plp_tagged_rows": len(plp_ids), "gnomad_plp_tagged_matched_to_included": len(matched),
+    out = {"gnomad_plp_tagged_rows": len(plp_ids), "gnomad_plp_tagged_matched_to_fetched": len(matched),
            "match_rate": match_rate}
     if not plp_ids or match_rate < 0.90:
-        raise Stop("integrity check failed: %d of %d gnomAD P/LP-tagged ids match an included record (%.1f%% < 90%%)"
+        raise Stop("integrity check failed: %d of %d gnomAD P/LP-tagged ids match a fetched record (%.1f%% < 90%%)"
                    % (len(matched), len(plp_ids), 100 * match_rate))
-    max_an = max((float(g.get("Allele Number") or 0) for g in gn_rows), default=0.0)
+    max_an = max((num(g, "Allele Number") for g in gn_rows), default=0.0)
     recs, zero = [], {"outside_export_window": 0, "inside_window_absent": 0, "allele_count_zero": 0}
     low_an_rows = low_an_af = 0
     for r in rows:
@@ -128,9 +150,13 @@ def analyse(rows, gn_rows, tr, resamples=RESAMPLES, fetched=None):
         d = dict(r, mass=0.0, ac=0.0, an=0.0, g=gs[0] if gs else None)
         if gs:
             g = gs[0]
-            d["ac"] = float(g.get("Allele Count") or 0)
-            d["an"] = float(g.get("Allele Number") or 0)
-            d["mass"] = float(g.get("Allele Frequency") or 0)
+            d["ac"] = num(g, "Allele Count")
+            d["an"] = num(g, "Allele Number")
+            d["mass"] = num(g, "Allele Frequency")
+            if d["an"] == 0 and d["mass"] > 0:
+                raise Stop("uid %s has Allele Frequency > 0 but Allele Number 0" % r["uid"])
+            if d["an"] and abs(d["mass"] - d["ac"] / d["an"]) > 1e-6:
+                raise Stop("uid %s: exported Allele Frequency differs from AC/AN by more than 1e-6" % r["uid"])
             if d["ac"] == 0:
                 zero["allele_count_zero"] += 1
             if max_an and d["an"] < 0.5 * max_an:
@@ -144,8 +170,8 @@ def analyse(rows, gn_rows, tr, resamples=RESAMPLES, fetched=None):
                 "non_PASS_joint_filter_rows_joined": sum(1 for r in recs if r["g"] and (r["g"].get("Filters - joint") or "PASS") not in ("PASS", ""))})
     # coverage: gnomAD P/LP-tagged mass outside the included set
     cov_in = sum(r["mass"] for r in recs if passes(r["g"]))
-    cov_out = sum(float(gs[0].get("Allele Frequency") or 0) for vid, gs in by_id.items()
-                  if vid in plp_ids and vid not in inc and passes(gs[0]))
+    cov_out = sum(num(g, "Allele Frequency") for vid, gs in by_id.items() if vid not in inc
+                  for g in gs if (g.get("ClinVar Germline Classification") or "") in PLP and passes(g))
     out["coverage"] = {"mass_of_included_records": cov_in, "mass_of_gnomad_PLP_tagged_outside_included_set": cov_out}
     # primary and concentration
     rem0 = frozenset({F508DEL_UID})
@@ -176,7 +202,9 @@ def analyse(rows, gn_rows, tr, resamples=RESAMPLES, fetched=None):
     rem5 = rem0 | {r["uid"] for r in top[:5]}
     cnt5, mas5, n5, tot5 = shares(recs, rem5)
     _, mas_pass, _, tot_pass = shares([r for r in recs if passes(r["g"])], rem0)
-    cap_share = mas_pass[bc.U] if tot_pass else float("nan")
+    if not tot_pass or not math.isfinite(tot_pass):
+        raise Stop("no allele-frequency mass passes the joint filter; the cap cannot be evaluated")
+    cap_share = mas_pass[bc.U]
     out["unclassified_mass_share_primary"] = mas_p[bc.U]
     out["unclassified_mass_share_primary_joint_filter_pass_only"] = cap_share
     out["unclassified_cap_exceeded"] = bool(cap_share > 15.0)       # the cap uses variants passing the joint filter
@@ -247,6 +275,9 @@ def build_rows(records, tr, mode="v2"):
 
 def main():
     path = sys.argv[1]
+    stale = os.path.join(HERE, "results", "mass_comparison_run4.json")
+    if os.path.exists(stale):
+        os.replace(stale, stale + ".previous")      # a failed run must not leave a stale result to be reported
     sha = hashlib.sha256(open(path, "rb").read()).hexdigest()
     tr = bc.Transcript(*bc.parse_genbank_exons(open(os.path.join(OUT, "NM_000492.4.gb"), encoding="utf8").read()))
     records = json.load(open(os.path.join(OUT, "clinvar_cftr_plp.json"), encoding="utf8"))
@@ -265,6 +296,9 @@ def main():
     except Stop as e:
         res["status"] = "stopped"
         res["stop_reason"] = str(e)
+    except Exception as e:  # noqa: BLE001
+        res["status"] = "crashed"
+        res["stop_reason"] = "%s: %s" % (type(e).__name__, e)
     json.dump(res, open(os.path.join(HERE, "results", "mass_comparison_run4.json"), "w", encoding="utf8"), indent=2)
     print(json.dumps({k: v for k, v in res.items() if k in ("status", "stop_reason", "match_rate", "records",
                       "records_with_gnomad_row", "zero_mass_groups", "D_primary", "reading_rule", "carried_by_named_alleles",

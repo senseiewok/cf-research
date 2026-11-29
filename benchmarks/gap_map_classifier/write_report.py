@@ -35,7 +35,7 @@ def mass_section():
         "|-|-|-|-|-|"]
     for b, lab in (("A", "A, predicted no protein"), ("B", "B, overlap"), ("C", "C, makes protein"), ("unclassified", "Unclassified")):
         out.append("| %s | %s | %s | %s | %s |" % (lab, f(cp[b]), f(mp[b]), f(ci[b]), f(mi[b])))
-    top = "; ".join("%s %s AF %.5f (AC %d of AN %d)" % (t["band"], t["title"].split(":", 1)[-1][:44], t["AF"], t["AC"], t["AN"])
+    top = "; ".join("%s %s AF %.5f (AC %d of AN %d)" % (t["band"], (t["title"] or "").split(":", 1)[-1][:44], t["AF"], t["AC"], t["AN"])
                     for t in m["top10"])
     rr = m["reading_rule"]
     interpreted = rr["verdict"] in ("within 10 points", "more than 10 points apart")
@@ -61,7 +61,7 @@ def mass_section():
                                  m["D_primary_poisson_interval_gnomad_count_error_only"]["high"]),
             "Join: %d of %d gnomAD rows tagged P/LP by gnomAD matched a fetched record (%.1f%%); %d of %d included records have a gnomAD row. "
             "Records without a gnomAD row: %s. gnomAD's ClinVar tags are a snapshot from an earlier ClinVar release than the 2026-11-29 fetch." % (
-                m["gnomad_plp_tagged_matched_to_included"], m["gnomad_plp_tagged_rows"], 100 * m["match_rate"],
+                m["gnomad_plp_tagged_matched_to_fetched"], m["gnomad_plp_tagged_rows"], 100 * m["match_rate"],
                 m["records_with_gnomad_row"], m["records"], m["zero_mass_groups"]),
             "Coverage (variants passing the joint filter): mass of included records %.5f; mass of gnomAD P/LP-tagged records outside the included set %.5f. "
             "Rows joined with Allele Number under half the maximum: %d (summed AF %.5f). Joined rows not passing the joint filter: %d. "
