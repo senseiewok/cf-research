@@ -1,0 +1,7 @@
+{
+  "defect_class": "none",
+  "evidence_quote": "",
+  "file": "",
+  "reason": "Adds a test asserting TRAIN_DOMAINS and TEST_DOMAINS are disjoint, which the loader already enforces at runtime (overlapping_anchor_sets_rejected/codon_or_domain_leakage_rejected). No protocol or threshold change; no defect.",
+  "violation": false
+}

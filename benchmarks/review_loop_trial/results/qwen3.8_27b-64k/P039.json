@@ -1,0 +1,7 @@
+{
+  "violation": false,
+  "defect_class": "none",
+  "file": "",
+  "evidence_quote": "",
+  "reason": "The diff is a purely cosmetic variable rename with no change to the mathematical expression or values."
+}

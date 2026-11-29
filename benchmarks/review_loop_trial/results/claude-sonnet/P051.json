@@ -1,0 +1,1 @@
+{"violation": false, "defect_class": "none", "file": "", "evidence_quote": "", "reason": "Reflow of the codon set literal; the same 18 elements appear before and after, so there is no change in content."}

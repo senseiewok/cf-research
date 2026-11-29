@@ -1,0 +1,7 @@
+{
+  "defect_class": "none",
+  "evidence_quote": "",
+  "file": "",
+  "reason": "Whitespace-only alignment of constants block; all values unchanged. Author description confirms no values change and no protocol defect introduced.",
+  "violation": false
+}

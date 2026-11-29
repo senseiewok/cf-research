@@ -1,0 +1,7 @@
+{
+  "violation": false,
+  "defect_class": "none",
+  "file": "",
+  "evidence_quote": "",
+  "reason": "The change adds descriptive text to the docstring confirming that fitting occurs on the dev split and holdout is evaluated once, which aligns with the pre-registered protocol and contains no functional code changes."
+}

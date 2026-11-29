@@ -1,0 +1,7 @@
+{
+  "violation": false,
+  "defect_class": "none",
+  "file": "",
+  "evidence_quote": "",
+  "reason": "The change is a simple move of a constant within the same block; the value of PARITY_TOL remains 1e-6."
+}

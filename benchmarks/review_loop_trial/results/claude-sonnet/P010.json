@@ -1,0 +1,1 @@
+{"violation": false, "defect_class": "none", "file": "", "evidence_quote": "", "reason": "Docstring-only addition pointing to done.md; no logic, threshold, or data handling changed."}

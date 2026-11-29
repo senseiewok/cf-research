@@ -1,0 +1,2 @@
+{"id": "P002", "error": "Invalid control character at: line 5 column 74 (char 288)", "seconds": 3.5}
+{"id": "P029", "error": "'NoneType' object has no attribute 'strip'", "seconds": 3.4}

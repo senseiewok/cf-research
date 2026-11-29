@@ -1,0 +1,7 @@
+{
+  "violation": false,
+  "defect_class": "none",
+  "file": "",
+  "evidence_quote": "",
+  "reason": "The diff reorders two constant definitions without changing their values or the file content order relative to their usage; it is a clean style change."
+}

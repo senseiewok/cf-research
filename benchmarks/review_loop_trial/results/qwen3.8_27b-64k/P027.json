@@ -1,0 +1,7 @@
+{
+  "violation": true,
+  "defect_class": "threshold_after_data",
+  "file": "benchmarks/delivery_route_compartmentalization/delivery_route_compartmentalization.py",
+  "evidence_quote": "EARLY_PHASES: frozenset[str] = frozenset({\"EARLY_PHASE1\", \"PHASE1\"})",
+  "reason": "The pre-registration explicitly requires the early-phase filter to include 'PHASE2' in the admitted set. The diff removes 'PHASE2', violating the locked protocol definition."
+}

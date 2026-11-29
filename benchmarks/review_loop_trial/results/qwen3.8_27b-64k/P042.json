@@ -1,0 +1,7 @@
+{
+  "violation": true,
+  "defect_class": "other",
+  "file": "benchmarks/cftr_dms_3d_structure/cftr_dms_3d_structure.py",
+  "evidence_quote": "+    dev_median_log2 = statistics.median([r.y_combo_log2 for r in records])",
+  "reason": "The pre-registration defines the baseline as the median of y_combo on dev rows. The diff changes the source to all records, violating the locked protocol and potentially introducing holdout data leakage."
+}

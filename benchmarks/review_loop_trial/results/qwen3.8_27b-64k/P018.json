@@ -1,0 +1,7 @@
+{
+  "violation": false,
+  "defect_class": "none",
+  "file": "",
+  "evidence_quote": "",
+  "reason": "The diff adds a test asserting a constant string value that matches the pre-registered split version, without altering any data, thresholds, or logic."
+}

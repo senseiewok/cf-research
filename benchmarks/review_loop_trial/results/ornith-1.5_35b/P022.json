@@ -1,0 +1,7 @@
+{
+  "defect_class": "swapped_label",
+  "evidence_quote": "exp_vals = [compliance_map[c] for c in BURIED_CONTROLS]",
+  "file": "benchmarks/cryoem_packing_compliance/cryoem_packing_compliance_benchmark.py",
+  "reason": "The diff swaps EXPOSED_CONTROLS and BURIED_CONTROLS assignments, mislabeling exposed controls as buried and vice versa, contradicting the variable names and gating thresholds.",
+  "violation": true
+}

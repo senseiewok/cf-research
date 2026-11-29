@@ -1,0 +1,1 @@
+{"violation": true, "defect_class": "off_by_one_codon", "file": "benchmarks/cryoem_f508del_rescue/cryoem_f508del_rescue_benchmark.py", "evidence_quote": "if aa != uniprot_seq[pos]:", "reason": "UniProt residue numbering is 1-based and auth_seq_id matches it; indexing a 0-based string with pos instead of pos - 1 shifts every residue by one codon."}

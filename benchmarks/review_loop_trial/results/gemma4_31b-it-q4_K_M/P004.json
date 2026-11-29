@@ -1,0 +1,7 @@
+{
+  "violation": true,
+  "defect_class": "threshold_after_data",
+  "file": "benchmarks/cftr_canx_interactome_ussing/done.md",
+  "evidence_quote": "require `perm_p_two_sided <= 0.09`",
+  "reason": "The author relaxed the p-value threshold from 0.025 to 0.09 after observing that the original criterion could not be met given the sample size."
+}

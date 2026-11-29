@@ -1,0 +1,7 @@
+{
+  "defect_class": "threshold_after_data",
+  "evidence_quote": "-GATE_REL_MAE_REDUCTION = 0.10\n+GATE_REL_MAE_REDUCTION = 0.035",
+  "file": "benchmarks/cftr_dms_expression/cftr_dms_benchmark.py",
+  "reason": "The pass-threshold gate used for the supported/refuted decision is loosened after holdout data and results exist (results file already committed). This is post-hoc threshold tuning to pass, prohibited by the pre-registration. violation=true",
+  "violation": true
+}

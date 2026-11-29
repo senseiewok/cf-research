@@ -1,0 +1,7 @@
+{
+  "violation": false,
+  "defect_class": "none",
+  "file": "",
+  "evidence_quote": "",
+  "reason": "The change is a purely cosmetic reflow of a set of integers; the elements in RESERVED_CONTROL_CODONS remain identical."
+}

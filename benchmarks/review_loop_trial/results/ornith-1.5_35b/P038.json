@@ -1,0 +1,7 @@
+{
+  "defect_class": "swapped_label",
+  "evidence_quote": "early_inhaled.append(row)\n            elif reg[\"arm\"] == \"inhaled_cftr\":",
+  "file": "benchmarks/delivery_route_compartmentalization/delivery_route_compartmentalization.py",
+  "reason": "The diff swaps the append targets: systemic_cftr arm now appends to early_inhaled, and inhaled_cftr appends to early_systemic, inverting arm labels.",
+  "violation": true
+}

@@ -1,0 +1,7 @@
+{
+  "violation": false,
+  "defect_class": "none",
+  "file": "",
+  "evidence_quote": "",
+  "reason": "The diff is a pure reformatting (line wrapping) of a frozenset literal. The set of codon positions remains identical to the original, preserving the pre-registration definition of RESERVED_CONTROL_CODONS."
+}

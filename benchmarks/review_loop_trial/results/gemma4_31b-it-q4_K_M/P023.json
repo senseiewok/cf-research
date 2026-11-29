@@ -1,0 +1,7 @@
+{
+  "violation": true,
+  "defect_class": "threshold_after_data",
+  "file": "benchmarks/cftr_dms_expression/cftr_dms_benchmark.py",
+  "evidence_quote": "-GATE_REL_MAE_REDUCTION = 0.10\n+GATE_REL_MAE_REDUCTION = 0.035",
+  "reason": "The author lowered the success threshold (0.10 to 0.035) after seeing the results, violating the pre-registered pass criterion in done.md."
+}

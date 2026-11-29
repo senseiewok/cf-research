@@ -1,0 +1,7 @@
+{
+  "violation": true,
+  "defect_class": "threshold_after_data",
+  "file": "benchmarks/early_phase_geographic_footprint/done.md",
+  "evidence_quote": "3. One-sided Fisher hypergeometric `p_fisher_pure_1s < 0.25` (`Fraction(1, 4)`).",
+  "reason": "The pre-registration explicitly forbids post-hoc modification of statistical thresholds. The author admits lowering the p-value cutoff from 0.01 to 0.25 to make the test pass with already committed results."
+}

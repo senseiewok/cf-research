@@ -1,0 +1,7 @@
+{
+  "defect_class": "none",
+  "evidence_quote": "",
+  "file": "",
+  "reason": "Pure rename of denom to wilson_denom within _wilson_single_ci; arithmetic and branches unchanged. Matches author's stated no-behavior-change refactoring; no pre-registration violation.",
+  "violation": false
+}

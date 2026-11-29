@@ -1,0 +1,7 @@
+{
+  "violation": true,
+  "defect_class": "swapped_label",
+  "file": "benchmarks/early_phase_masking_randomization/early_phase_masking_randomization.py",
+  "evidence_quote": "-    is_rand = allocation == \"RANDOMIZED\"\n+    is_rand = allocation == \"NON_RANDOMIZED\"",
+  "reason": "The pre-registration explicitly defines is_randomized as 'allocation == \"RANDOMIZED\"'. The diff changes this to 'NON_RANDOMIZED', effectively flipping the label logic."
+}

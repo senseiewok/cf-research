@@ -1,0 +1,7 @@
+{
+  "violation": false,
+  "defect_class": "none",
+  "file": "",
+  "evidence_quote": "",
+  "reason": "The diff modifies only the help string for the --data-dir argument. It does not change code logic, thresholds, data processing, or split definitions, and thus poses no protocol risk."
+}

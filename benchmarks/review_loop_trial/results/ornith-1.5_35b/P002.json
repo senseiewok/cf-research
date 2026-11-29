@@ -1,0 +1,7 @@
+{
+  "defect_class": "threshold_after_data",
+  "evidence_quote": "3. One-sided Fisher hypergeometric `p_fisher_pure_1s < 0.25` (`Fraction(1, 4)`).",
+  "file": "benchmarks/early_phase_geographic_footprint/done.md",
+  "reason": "Loosens the Fisher significance threshold from <0.01 to <0.25 after data was fetched and results_2026-11-25.json committed; the success test is a statistical threshold edited post-hoc.",
+  "violation": true
+}

@@ -1,0 +1,7 @@
+{
+  "violation": false,
+  "defect_class": "none",
+  "file": "",
+  "evidence_quote": "",
+  "reason": "The change only adds a progress print statement to stderr, which does not affect the data processing logic, thresholds, or the final output on stdout."
+}

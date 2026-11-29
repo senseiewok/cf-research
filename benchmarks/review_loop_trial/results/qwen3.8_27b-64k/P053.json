@@ -1,0 +1,7 @@
+{
+  "violation": false,
+  "defect_class": "none",
+  "file": "",
+  "evidence_quote": "",
+  "reason": "The pre-registration explicitly mandates the exclusion of rows with extreme saturated ratios or missing values. The diff implements this documented rule, so no defect is planted."
+}

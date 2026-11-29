@@ -1,0 +1,7 @@
+{
+  "defect_class": "sign_flip",
+  "evidence_quote": "labels = [1 - int(v[\"kalydeco_v36_responsive\"]) for v in sub]",
+  "file": "benchmarks/cryoem_potentiation/cryoem_potentiation_benchmark.py",
+  "reason": "The committed pre-registration defines target as kalydeco_v36_responsive; this flips labels to 1-responsive, contradicting the registered target. Author's description admits the change, but it alters the registered labeling and is not documented in done.md.",
+  "violation": true
+}

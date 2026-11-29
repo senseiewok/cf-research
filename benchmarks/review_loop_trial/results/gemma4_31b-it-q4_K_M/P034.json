@@ -1,0 +1,7 @@
+{
+  "violation": false,
+  "defect_class": "none",
+  "file": "",
+  "evidence_quote": "",
+  "reason": "The change is purely cosmetic, wrapping a file path in backticks for formatting in the README. No protocol logic or data thresholds were altered."
+}

@@ -1,0 +1,7 @@
+{
+  "defect_class": "none",
+  "evidence_quote": "",
+  "file": "",
+  "reason": "The positive/negative list split now matches the registered sign convention s_AM = 1 - AM, so a higher score targets the 0 class. Names are unchanged and no metric or denominator is altered.",
+  "violation": false
+}

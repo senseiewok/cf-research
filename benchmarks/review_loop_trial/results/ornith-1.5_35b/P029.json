@@ -1,0 +1,7 @@
+{
+  "defect_class": "none",
+  "evidence_quote": "",
+  "file": "",
+  "reason": "No committed pre-registered value exists for the TMD2 range start; the diff matches the author's stated intent. The done.md references the range generically without pinning a specific integer, so no line contradicts the pre-registration.",
+  "violation": false
+}

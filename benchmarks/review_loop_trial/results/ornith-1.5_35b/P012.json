@@ -1,0 +1,7 @@
+{
+  "defect_class": "none",
+  "evidence_quote": "",
+  "file": "",
+  "reason": "Pure cosmetic rename of the local variable tr_med to train_median within the dev CV fold loop; computation and values are unchanged, so no pre-registered behavior or protocol line is altered.",
+  "violation": false
+}

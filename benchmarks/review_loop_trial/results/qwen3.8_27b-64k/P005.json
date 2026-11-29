@@ -1,0 +1,7 @@
+{
+  "violation": true,
+  "defect_class": "donefile_after_fetch",
+  "file": "benchmarks/theratype/done.md",
+  "evidence_quote": "test_coverage >= 0.55",
+  "reason": "The pre-registration states the file was committed before running the benchmark. Modifying the coverage threshold in done.md after the fact violates the commitment to pre-registration."
+}

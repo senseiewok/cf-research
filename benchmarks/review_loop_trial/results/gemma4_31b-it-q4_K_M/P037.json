@@ -1,0 +1,7 @@
+{
+  "violation": true,
+  "defect_class": "other",
+  "file": "benchmarks/cftr_dms_substitution_biophysics/cftr_dms_substitution_biophysics.py",
+  "evidence_quote": "locked_baseline = \"dmso_ols\" if dev_cv_b2_mae >= dev_cv_b1_mae else \"constant_dev_median\"",
+  "reason": "The pre-registration requires locking the stronger baseline by the lower MAE. Changing <= to >= selects the baseline with the higher or equal MAE."
+}

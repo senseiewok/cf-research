@@ -1,0 +1,7 @@
+{
+  "violation": true,
+  "defect_class": "sign_flip",
+  "file": "benchmarks/cftr_dms_3d_structure/cftr_dms_3d_structure.py",
+  "evidence_quote": "rel_improvement = (cand_mae_log2 - stronger_mae_log2) / stronger_mae_log2",
+  "reason": "Pre-registration defines delta_MAE as MAE_baseline - MAE_candidate (positive if candidate is better). The diff inverts this to MAE_candidate - MAE_baseline, flipping the sign and breaking the pre-registered pass criterion."
+}

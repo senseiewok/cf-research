@@ -1,0 +1,7 @@
+{
+  "violation": true,
+  "defect_class": "threshold_after_data",
+  "file": "benchmarks/cftr_dms_canx_selectivity/done.md",
+  "evidence_quote": ">= 0.04",
+  "reason": "The diff modifies the pre-registered pass criterion from 0.10 to 0.04 in done.md, altering the evaluation threshold after the fact without changing code or data."
+}

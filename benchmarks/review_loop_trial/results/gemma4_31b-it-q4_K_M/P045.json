@@ -1,0 +1,7 @@
+{
+  "violation": true,
+  "defect_class": "off_by_one_codon",
+  "file": "benchmarks/cryoem_gating_kinematics/cryoem_gating_kinematics_benchmark.py",
+  "evidence_quote": "-        if aa != uniprot_seq[pos - 1]:\n-            mismatches.append((pos, comp_id, uniprot_seq[pos - 1]))\n+        if aa != uniprot_seq[pos]:",
+  "reason": "The change alters the sequence indexing from 0-based (pos-1) to 1-based (pos) for the UniProt sequence, introducing an off-by-one error in the sequence verification check."
+}

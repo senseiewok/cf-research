@@ -1,0 +1,7 @@
+{
+  "violation": false,
+  "defect_class": "none",
+  "file": "",
+  "evidence_quote": "",
+  "reason": "The diff moves the definition of PARITY_TOL to an earlier position within the constants block without altering its value. The numerical value remains 1e-6, preserving protocol integrity."
+}

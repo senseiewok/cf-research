@@ -1,0 +1,7 @@
+{
+  "violation": false,
+  "defect_class": "none",
+  "file": "",
+  "evidence_quote": "",
+  "reason": "The diff only adds whitespace before the equals signs to align constants. All numerical values remain identical to the pre-registration."
+}

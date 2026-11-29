@@ -1,0 +1,7 @@
+{
+  "defect_class": "none",
+  "evidence_quote": "",
+  "file": "",
+  "reason": "The change is behaviorally equivalent: both filters select items whose phases are a subset of {EARLY_PHASE1, PHASE1}. No registered threshold, denominator, label, or sign was altered.",
+  "violation": false
+}

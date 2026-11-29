@@ -1,0 +1,7 @@
+{
+  "violation": true,
+  "defect_class": "swapped_label",
+  "file": "benchmarks/delivery_route_compartmentalization/delivery_route_compartmentalization.py",
+  "evidence_quote": "early_inhaled.append(row)",
+  "reason": "The diff swaps the assignments so systemic trials are added to the inhaled bucket and inhaled trials to the systemic bucket, violating the pre-registered arm definitions."
+}

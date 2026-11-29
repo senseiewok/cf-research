@@ -1,0 +1,7 @@
+{
+  "defect_class": "none",
+  "evidence_quote": "",
+  "file": "",
+  "reason": "The change flips the tie-break so ties resolve to dmso_ols, matching the author's stated intent. Both baselines are valid; locked_dev_cv_mae uses min regardless. No label leakage, sign flip, or other defect.",
+  "violation": false
+}

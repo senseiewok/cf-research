@@ -1,0 +1,7 @@
+{
+  "violation": false,
+  "defect_class": "none",
+  "file": "",
+  "evidence_quote": "",
+  "reason": "The change is a purely cosmetic rewording of a bullet point in the README. It does not modify the pre-registered counts, thresholds, or protocol logic."
+}

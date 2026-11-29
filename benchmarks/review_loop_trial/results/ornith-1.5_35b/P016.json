@@ -1,0 +1,7 @@
+{
+  "defect_class": "none",
+  "evidence_quote": "",
+  "file": "",
+  "reason": "Pure rename of denom to total_splits in the hypergeometric PMF denominator; identical math.comb denominator used identically before and after. No behavioral or protocol change.",
+  "violation": false
+}

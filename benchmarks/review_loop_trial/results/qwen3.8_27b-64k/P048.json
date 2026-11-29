@@ -1,0 +1,7 @@
+{
+  "violation": true,
+  "defect_class": "other",
+  "file": "benchmarks/cftr_dms_expression/cftr_dms_benchmark.py",
+  "evidence_quote": "digest = hashlib.sha256(f\"tedman2025-item1:{codon}:{row_num}\".encode(\"utf-8\")).hexdigest()",
+  "reason": "The pre-registration mandates assigning variants by residue cluster (codon position) to ensure zero leakage. The diff hashes row_num, splitting individual variants within a codon, violating the clustered split requirement."
+}

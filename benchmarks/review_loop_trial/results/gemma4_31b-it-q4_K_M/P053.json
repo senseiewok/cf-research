@@ -1,0 +1,7 @@
+{
+  "violation": true,
+  "defect_class": "threshold_after_data",
+  "file": "benchmarks/cftr_dms_expression/cftr_dms_benchmark.py",
+  "evidence_quote": "if dmso_rel is None or combo_rel is None or combo_rel > 10.0:",
+  "reason": "The pre-registration specifies excluding rows with ratios <= 0. It does not permit an upper-bound threshold (combo_rel > 10.0), which appears post-hoc to filter saturated wells."
+}

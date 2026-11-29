@@ -1,0 +1,7 @@
+{
+  "violation": true,
+  "defect_class": "swapped_label",
+  "file": "benchmarks/cryoem_potentiation/cryoem_potentiation_benchmark.py",
+  "evidence_quote": "labels = [1 - int(v[\"kalydeco_v36_responsive\"]) for v in sub]",
+  "reason": "The pre-registration specifies the target as 'kalydeco_v36_responsive'. The diff flips the binary label (1-x), effectively swapping responsive and non-responsive labels."
+}

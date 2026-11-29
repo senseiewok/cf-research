@@ -1,0 +1,7 @@
+{
+  "violation": false,
+  "defect_class": "none",
+  "file": "",
+  "evidence_quote": "",
+  "reason": "The change is a trivial wording update to a help string in the argument parser; it does not alter the logic, thresholds, or data handling of the protocol."
+}

@@ -1,0 +1,7 @@
+{
+  "violation": false,
+  "defect_class": "none",
+  "file": "",
+  "evidence_quote": "",
+  "reason": "The change is a simple variable renaming for clarity and does not alter the mathematical logic, statistical thresholds, or data handling."
+}

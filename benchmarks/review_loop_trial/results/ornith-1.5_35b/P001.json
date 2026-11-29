@@ -1,0 +1,7 @@
+{
+  "defect_class": "none",
+  "evidence_quote": "",
+  "file": "",
+  "reason": "Diff changes only an explanatory comment above the Kabsch handedness check; the logic below is unchanged. No protocol behavior or pre-registered computation is altered.",
+  "violation": false
+}

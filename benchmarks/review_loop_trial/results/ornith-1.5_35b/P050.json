@@ -1,0 +1,7 @@
+{
+  "defect_class": "none",
+  "evidence_quote": "",
+  "file": "",
+  "reason": "The diff only adds a stderr progress note before creating the acquisition client; it changes no logic, thresholds, labels, or the done file, so it does not violate the pre-registration.",
+  "violation": false
+}

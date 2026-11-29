@@ -1,0 +1,7 @@
+{
+  "defect_class": "sign_flip",
+  "evidence_quote": "return (candidate_mae - baseline_mae) / baseline_mae",
+  "file": "benchmarks/cftr_dms_canx_selectivity/cftr_dms_canx_selectivity.py",
+  "reason": "Swapped numerator sign: (candidate - baseline) flips the MAE-reduction direction, contradicting the pre-registered (baseline - candidate) definition used in delta_MAE.",
+  "violation": true
+}

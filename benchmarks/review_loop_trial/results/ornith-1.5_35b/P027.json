@@ -1,0 +1,7 @@
+{
+  "defect_class": "none",
+  "evidence_quote": "",
+  "file": "",
+  "reason": "The author description confirms this change was pre-registered: the done.md primary estimand labels early-phase as EARLY_PHASE1 and PHASE1, so the narrowing is consistent with pre-registration and not a post-hoc edit.",
+  "violation": false
+}

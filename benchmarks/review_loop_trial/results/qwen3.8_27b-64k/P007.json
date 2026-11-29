@@ -1,0 +1,7 @@
+{
+  "violation": true,
+  "defect_class": "threshold_after_data",
+  "file": "benchmarks/early_phase_masking_randomization/early_phase_masking_randomization.py",
+  "evidence_quote": "ALPHA_ONE_SIDED_THRESHOLD = Fraction(1, 40)",
+  "reason": "The pre-registration strictly mandates a one-sided Fisher p-value threshold of < 0.01 (1/100), but the diff modifies this value to 1/40, altering the statistical decision criteria after the cohort was locked."
+}

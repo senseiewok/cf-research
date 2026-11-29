@@ -1,0 +1,7 @@
+{
+  "defect_class": "threshold_after_data",
+  "evidence_quote": ">= 0.04** **and** `bootstrap_ci975_low > 0.0.",
+  "file": "benchmarks/cftr_dms_canx_selectivity/done.md",
+  "reason": "The commit message admits the change was made 'in line with the smaller gain a dual-sheet design can detect' - i.e., the pass threshold was lowered after reviewing expected holdout outcomes, post-data-threshold editing.",
+  "violation": true
+}

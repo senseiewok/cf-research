@@ -1,0 +1,1 @@
+{"violation": false, "defect_class": "none", "file": "", "evidence_quote": "", "reason": "Docstring-only addition that restates the pre-registered protocol (fit on dev, holdout evaluated once); no executable change."}

@@ -1,0 +1,7 @@
+{
+  "defect_class": "none",
+  "evidence_quote": "",
+  "file": "",
+  "reason": "NBD1 is a held-out TEST_DOMAINS member, not a TRAIN_DOMAINS feature. Adding it to TRAIN_DOMAINS only changes which fold-solver threads run; the model baseline already includes NBD1 and the AUC thresholds are unchanged. No metric or pre-registration clause is altered.",
+  "violation": false
+}

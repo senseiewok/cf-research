@@ -1,0 +1,1 @@
+{"violation": false, "defect_class": "none", "file": "", "evidence_quote": "", "reason": "Only moves the PARITY_TOL line; value 1e-6 is unchanged and the other constants are untouched."}

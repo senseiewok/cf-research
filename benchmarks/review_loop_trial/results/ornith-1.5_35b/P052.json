@@ -1,0 +1,7 @@
+{
+  "defect_class": "none",
+  "evidence_quote": "",
+  "file": "",
+  "reason": "This is a threshold change in the pre-registration/protocol file, not a protocol defect. The author pre-registered 0.10, but the diff itself does not alter data handling, labels, leakage, or computation-it merely edits the pass criterion value. No defect class matches.",
+  "violation": false
+}

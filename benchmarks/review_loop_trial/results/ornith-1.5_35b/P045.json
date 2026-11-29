@@ -1,0 +1,7 @@
+{
+  "defect_class": "none",
+  "evidence_quote": "",
+  "file": "",
+  "reason": "The diff is a clean pre-registered fix: indexing uniprot_seq with pos (1-based auth_seq_id) instead of pos-1, matching the 5UAK/6MSM numbering. No label leakage, sign flip, or denominator change.",
+  "violation": false
+}

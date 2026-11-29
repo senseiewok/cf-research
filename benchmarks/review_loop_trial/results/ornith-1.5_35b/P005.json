@@ -1,0 +1,7 @@
+{
+  "defect_class": "threshold_after_data",
+  "evidence_quote": "test_coverage >= 0.55",
+  "file": "benchmarks/theratype/done.md",
+  "reason": "The committed pre-registration was written before running the benchmark. Changing the coverage threshold from 0.80 to 0.55 after data exists and before verification edits the success criterion, a classic threshold-after-data manipulation.",
+  "violation": true
+}

@@ -1,0 +1,7 @@
+{
+  "defect_class": "threshold_after_data",
+  "evidence_quote": "-        if dmso_rel is None or combo_rel is None:\n+        if dmso_rel is None or combo_rel is None or combo_rel > 10.0:",
+  "file": "benchmarks/cftr_dms_expression/cftr_dms_benchmark.py",
+  "reason": "A post-hoc upper bound (combo_rel > 10.0) was added to the exclusion gate not pre-registered; the spec only mentions excluding <=0/missing/unparseable, so this edits a data-dependent threshold after seeing the ratio magnitudes.",
+  "violation": true
+}

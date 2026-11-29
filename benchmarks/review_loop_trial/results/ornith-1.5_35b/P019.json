@@ -1,0 +1,7 @@
+{
+  "defect_class": "none",
+  "evidence_quote": "",
+  "file": "",
+  "reason": "Only the --write-artifacts help string was reworded; author confirms the flag's behavior is unchanged and no protocol line, threshold, or data-handling code was modified.",
+  "violation": false
+}

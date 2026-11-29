@@ -1,0 +1,7 @@
+{
+  "violation": true,
+  "defect_class": "silent_denominator",
+  "file": "benchmarks/early_phase_geographic_footprint/early_phase_geographic_footprint.py",
+  "evidence_quote": "\"multi_country_proportion\": round(multi_n / cc_n, 6) if cc_n else 0.0,",
+  "reason": "The pre-registration specifies a fixed arm denominator (N_sys=54, etc.). The diff changes the denominator from the trial count `n` to `cc_n` (country count), which is an unauthorized change to the statistical basis."
+}

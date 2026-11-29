@@ -1,0 +1,7 @@
+{
+  "violation": true,
+  "defect_class": "other",
+  "file": "benchmarks/cftr_dms_expression/cftr_dms_benchmark.py",
+  "evidence_quote": "-    if b2_mae_log2 <= b1_mae_log2:\n+    if b2_mae_log2 >= b1_mae_log2:",
+  "reason": "The change flips the logic to select the baseline with the HIGHER (worse) MAE as the 'stronger_baseline', contradicting the pre-registration's definition of the stronger baseline as the one with lower MAE."
+}

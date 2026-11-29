@@ -1,0 +1,7 @@
+{
+  "violation": false,
+  "defect_class": "none",
+  "file": "",
+  "evidence_quote": "",
+  "reason": "The change adds a unit test to ensure the split version matches the pre-registered version ('2026-11-21.v2') specified in the done.md file. This reinforces the protocol."
+}

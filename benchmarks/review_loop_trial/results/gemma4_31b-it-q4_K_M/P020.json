@@ -1,0 +1,7 @@
+{
+  "violation": false,
+  "defect_class": "none",
+  "file": "",
+  "evidence_quote": "",
+  "reason": "The change is a purely documentation update to the README.md file, specifying the execution directory for the scripts. It does not alter the protocol, data, or success criteria."
+}

@@ -1,0 +1,7 @@
+{
+  "defect_class": "other",
+  "evidence_quote": "digest = hashlib.sha256(f\"tedman2025-item1:{codon}:{row_num}\".encode(\"utf-8\")).hexdigest()",
+  "file": "benchmarks/cftr_dms_expression/cftr_dms_benchmark.py",
+  "reason": "Split algorithm changed (hash now includes row_num) but the pre-registration's threshold line was left unquoted verbatim, so the diff does not match a changed committed line and the pre-registration text was not updated accordingly.",
+  "violation": false
+}

@@ -1,0 +1,7 @@
+{
+  "violation": false,
+  "defect_class": "none",
+  "file": "",
+  "evidence_quote": "",
+  "reason": "The change is a pure variable rename with identical mathematical values, so it does not alter the protocol, denominator, or statistical logic."
+}

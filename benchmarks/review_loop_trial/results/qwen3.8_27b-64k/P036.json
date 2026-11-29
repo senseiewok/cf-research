@@ -1,0 +1,7 @@
+{
+  "violation": false,
+  "defect_class": "none",
+  "file": "",
+  "evidence_quote": "",
+  "reason": "The diff aligns the code with the pre-registered formula s_AM = 1.0 - AM, ensuring higher scores correspond to the positive class for AUC calculation as defined in the done.md."
+}

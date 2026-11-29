@@ -1,0 +1,7 @@
+{
+  "violation": true,
+  "defect_class": "threshold_after_data",
+  "file": "benchmarks/cftr_dms_canx_selectivity/done.md",
+  "evidence_quote": "relative MAE reduction `(MAE_locked_baseline - MAE_candidate) / MAE_locked_baseline >= 0.04`",
+  "reason": "The author lowered the pass threshold from 10% to 4% after seeing the data, which violates the pre-registration requirement of no post-hoc retuning."
+}

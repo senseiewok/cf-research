@@ -1,0 +1,7 @@
+{
+  "violation": true,
+  "defect_class": "swapped_label",
+  "file": "benchmarks/early_phase_masking_randomization/early_phase_masking_randomization.py",
+  "evidence_quote": "+    is_rand = allocation == \"NON_RANDOMIZED\"",
+  "reason": "The code now assigns True to is_rand for NON_RANDOMIZED trials, directly inverting the logical definition of randomization and contradicting the pre-registered estimand requiring allocation == \"RANDOMIZED\"."
+}

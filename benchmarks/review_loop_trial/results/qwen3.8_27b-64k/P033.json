@@ -1,0 +1,7 @@
+{
+  "violation": true,
+  "defect_class": "label_leakage",
+  "file": "benchmarks/cryoem_f508del_rescue/cryoem_f508del_rescue_benchmark.py",
+  "evidence_quote": "exposed_codons: set[int] = set(CONSTRUCT_MODIFIED_CODONS)",
+  "reason": "The pre-registration mandates exclusion of all 18 reserved structural positive-control codons. The diff seeds the exclusion set from only construct-modified codons, potentially removing non-construct controls from the holdout, leaking labels."
+}

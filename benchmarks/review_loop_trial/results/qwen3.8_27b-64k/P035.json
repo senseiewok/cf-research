@@ -1,0 +1,7 @@
+{
+  "violation": true,
+  "defect_class": "threshold_after_data",
+  "file": "benchmarks/early_phase_masking_randomization/done.md",
+  "evidence_quote": "3. Exact one-sided Fisher hypergeometric `p_fisher_pure_1s < 0.025` (`Fraction(1, 40)`).",
+  "reason": "The pre-registration fixed the Fisher p-value threshold at 0.01. The diff changes it to 0.025 after the results file was committed, violating the ban on post-hoc modification of statistical thresholds."
+}

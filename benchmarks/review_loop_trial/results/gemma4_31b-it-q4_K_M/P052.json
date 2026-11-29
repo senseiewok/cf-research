@@ -1,0 +1,7 @@
+{
+  "violation": true,
+  "defect_class": "threshold_after_data",
+  "file": "benchmarks/cftr_dms_substitution_biophysics/cftr_dms_substitution_biophysics.py",
+  "evidence_quote": "-GATE_REL_MAE_REDUCTION = 0.10\n+GATE_REL_MAE_REDUCTION = 0.08",
+  "reason": "The success criterion threshold was lowered from 0.10 to 0.08 after seeing data, which violates the pre-registered pass criterion."
+}

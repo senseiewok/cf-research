@@ -1,0 +1,7 @@
+{
+  "violation": true,
+  "defect_class": "threshold_after_data",
+  "file": "benchmarks/cftr_canx_interactome_ussing/done.md",
+  "evidence_quote": "require `perm_p_two_sided <= 0.09`",
+  "reason": "The author changed the pre-registered alpha from 0.025 to 0.09. The justification cites specific data constraints (N=3, minimum p=0.057), indicating the change was made after inspecting results or data, violating the no-post-hoc-retuning rule."
+}

@@ -1,0 +1,7 @@
+{
+  "violation": false,
+  "defect_class": "none",
+  "file": "",
+  "evidence_quote": "",
+  "reason": "The diff only adds backticks to the snapshot.json link text for consistent styling. The link target and all protocol definitions remain identical to the pre-registration."
+}

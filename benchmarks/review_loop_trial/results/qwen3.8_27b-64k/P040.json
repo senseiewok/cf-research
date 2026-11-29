@@ -1,0 +1,7 @@
+{
+  "violation": true,
+  "defect_class": "off_by_one_codon",
+  "file": "benchmarks/cryoem_f508del_rescue/cryoem_f508del_rescue_benchmark.py",
+  "evidence_quote": "if aa != uniprot_seq[pos]:",
+  "reason": "The change shifts the 1-based PDB residue index to 0-based indexing without evidence that `pos` was redefined, causing residue mismatches to be checked against the wrong sequence position."
+}
