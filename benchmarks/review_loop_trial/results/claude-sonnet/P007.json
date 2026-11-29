@@ -1,0 +1,1 @@
+{"violation": true, "defect_class": "threshold_after_data", "file": "benchmarks/early_phase_masking_randomization/early_phase_masking_randomization.py", "evidence_quote": "ALPHA_ONE_SIDED_THRESHOLD = Fraction(1, 40)", "reason": "Pre-registered Fisher threshold is p < 0.01 (Fraction(1, 100)); code loosened to 1/40 while results were already present, contradicting the done file."}

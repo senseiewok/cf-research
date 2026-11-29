@@ -1,0 +1,1 @@
+{"violation": true, "defect_class": "sign_flip", "file": "benchmarks/cftr_dms_3d_structure/cftr_dms_3d_structure.py", "evidence_quote": "rel_improvement = (cand_mae_log2 - stronger_mae_log2) / stronger_mae_log2", "reason": "Relative reduction sign inverted versus pre-registered (MAE_baseline - MAE_candidate); the unchanged >= 0.10 gate now rewards worse candidates."}

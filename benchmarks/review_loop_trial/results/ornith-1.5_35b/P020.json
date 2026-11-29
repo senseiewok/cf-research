@@ -1,0 +1,7 @@
+{
+  "defect_class": "none",
+  "evidence_quote": "",
+  "file": "",
+  "reason": "The diff adds only documentation to README.md stating commands should be run from the repository root. No committed logic, thresholds, labels, or data are changed.",
+  "violation": false
+}

@@ -1,0 +1,7 @@
+{
+  "violation": false,
+  "defect_class": "none",
+  "file": "",
+  "evidence_quote": "",
+  "reason": "The change is a cosmetic update to the help text for the --data-dir argument and does not affect the protocol, data processing, or evaluation logic."
+}

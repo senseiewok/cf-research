@@ -1,0 +1,7 @@
+{
+  "violation": false,
+  "defect_class": "none",
+  "file": "",
+  "evidence_quote": "",
+  "reason": "The change is a purely informational addition to the docstring, referencing the pre-registration file. It does not alter any logic, thresholds, or data handling."
+}

@@ -1,0 +1,7 @@
+{
+  "violation": true,
+  "defect_class": "threshold_after_data",
+  "file": "benchmarks/theratype/done.md",
+  "evidence_quote": "tests whether AlphaMissense achieves `test_coverage >= 0.55`",
+  "reason": "The author lowered the test_coverage threshold from 0.80 to 0.55 after observing that AlphaMissense scores only a subset of variants."
+}

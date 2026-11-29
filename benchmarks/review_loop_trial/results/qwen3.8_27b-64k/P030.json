@@ -1,0 +1,7 @@
+{
+  "violation": false,
+  "defect_class": "none",
+  "file": "",
+  "evidence_quote": "",
+  "reason": "The pre-registration defines the phase filter as \"EARLY_PHASE1/PHASE1 only vs PHASE1/PHASE2 + PHASE2\". The diff changes the logic from a subset check to a membership check, which correctly implements the pre-registered definition by excluding mixed Phase 1/2 trials from the 'only' group."
+}

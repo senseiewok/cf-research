@@ -1,0 +1,7 @@
+{
+  "violation": true,
+  "defect_class": "threshold_after_data",
+  "file": "benchmarks/early_phase_masking_randomization/done.md",
+  "evidence_quote": "-     3. Exact one-sided Fisher hypergeometric `p_fisher_pure_1s < 0.01` (`Fraction(1, 100)`).\n+     3. Exact one-sided Fisher hypergeometric `p_fisher_pure_1s < 0.025` (`Fraction(1, 40)`).",
+  "reason": "The author explicitly stated that results_2026-11-24.json is already committed, meaning the statistical threshold was modified after the data was fetched and analyzed."
+}

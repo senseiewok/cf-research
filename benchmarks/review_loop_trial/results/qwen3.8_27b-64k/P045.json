@@ -1,0 +1,7 @@
+{
+  "violation": true,
+  "defect_class": "off_by_one_codon",
+  "file": "benchmarks/cryoem_gating_kinematics/cryoem_gating_kinematics_benchmark.py",
+  "evidence_quote": "+        if aa != uniprot_seq[pos]:",
+  "reason": "The diff changes the index from pos - 1 to pos. Given 1-based auth_seq_id and 0-based Python lists, this introduces an off-by-one error in the sequence verification check against UniProt P13569."
+}

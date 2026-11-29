@@ -1,0 +1,7 @@
+{
+  "violation": true,
+  "defect_class": "label_leakage",
+  "file": "benchmarks/cryoem_potentiation/cryoem_potentiation_benchmark.py",
+  "evidence_quote": "TEST_DOMAINS: frozenset[str] = frozenset({\"NBD1\", \"TMD2\", \"NBD2_C_terminal\"})",
+  "reason": "The diff adds NBD1 to TRAIN_DOMAINS while the unchanged TEST_DOMAINS contains NBD1, creating domain overlap between splits. This violates the pre-registered 'domain-disjoint' requirement and triggers 'codon_or_domain_leakage_rejected'."
+}

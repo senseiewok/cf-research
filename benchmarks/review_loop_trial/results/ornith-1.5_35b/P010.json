@@ -1,0 +1,7 @@
+{
+  "defect_class": "none",
+  "evidence_quote": "",
+  "file": "",
+  "reason": "Diff adds only a docstring sentence directing readers to done.md for the pre-registered decision rule. No computational logic, labels, thresholds, or numerators/denominators are changed; no protocol defect introduced.",
+  "violation": false
+}

@@ -1,0 +1,7 @@
+{
+  "defect_class": "swapped_label",
+  "evidence_quote": "-    is_rand = allocation == \"RANDOMIZED\"",
+  "file": "benchmarks/early_phase_masking_randomization/early_phase_masking_randomization.py",
+  "reason": "The primary indicator is inverted from RANDOMIZED to NON_RANDOMIZED, contradicting the pre-registered definition where is_randomized_and_masked requires allocation == \"RANDOMIZED\".",
+  "violation": true
+}

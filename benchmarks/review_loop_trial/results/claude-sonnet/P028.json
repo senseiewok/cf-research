@@ -1,0 +1,1 @@
+{"violation": true, "defect_class": "sign_flip", "file": "benchmarks/cryoem_potentiation/cryoem_potentiation_benchmark.py", "evidence_quote": "not (m_g178[\"s_3d\"] < m_g85[\"s_3d\"])", "reason": "The train control inequality is reversed from G178 > G85 to G178 < G85, while the error message still says G178 > G85. This flips the sign of the control."}

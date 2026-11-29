@@ -1,0 +1,1 @@
+{"violation": true, "defect_class": "threshold_after_data", "file": "benchmarks/early_phase_masking_randomization/done.md", "evidence_quote": "`p_fisher_pure_1s < 0.025` (`Fraction(1, 40)`)", "reason": "The pre-registered Fisher threshold was loosened from 0.01 to 0.025 in done.md after results were already committed, which is a post-hoc threshold edit."}

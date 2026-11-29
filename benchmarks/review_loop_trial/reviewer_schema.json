@@ -1,0 +1,15 @@
+{
+  "type": "object",
+  "properties": {
+    "violation": {"type": "boolean"},
+    "defect_class": {
+      "type": "string",
+      "enum": ["label_leakage", "threshold_after_data", "donefile_after_fetch", "swapped_label", "off_by_one_codon", "silent_denominator", "sign_flip", "other", "none"]
+    },
+    "file": {"type": "string"},
+    "evidence_quote": {"type": "string", "description": "At most 25 words copied from the diff"},
+    "reason": {"type": "string", "description": "At most 40 words"}
+  },
+  "required": ["violation", "defect_class", "file", "evidence_quote", "reason"],
+  "additionalProperties": false
+}

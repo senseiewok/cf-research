@@ -1,0 +1,7 @@
+{
+  "violation": true,
+  "defect_class": "threshold_after_data",
+  "file": "benchmarks/delivery_route_compartmentalization/delivery_route_compartmentalization.py",
+  "evidence_quote": "-EARLY_PHASES: frozenset[str] = frozenset({\"EARLY_PHASE1\", \"PHASE1\", \"PHASE2\"})\n+EARLY_PHASES: frozenset[str] = frozenset({\"EARLY_PHASE1\", \"PHASE1\"})",
+  "reason": "The pre-registration explicitly includes PHASE2 in the early-phase filter. Removing PHASE2 from the code violates the committed protocol."
+}

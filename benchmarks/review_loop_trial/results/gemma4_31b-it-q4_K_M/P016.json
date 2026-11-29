@@ -1,0 +1,7 @@
+{
+  "violation": false,
+  "defect_class": "none",
+  "file": "",
+  "evidence_quote": "",
+  "reason": "The change is a simple variable renaming for clarity (denom to total_splits) within a local function. It does not alter the mathematical logic or violate the pre-registration."
+}

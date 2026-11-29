@@ -1,0 +1,1 @@
+{"violation": false, "defect_class": "none", "file": "", "evidence_quote": "", "reason": "Consistent rename of local denom to total_splits at definition and its single use in the Fraction; computation is identical."}

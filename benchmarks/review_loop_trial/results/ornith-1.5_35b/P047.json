@@ -1,0 +1,7 @@
+{
+  "defect_class": "none",
+  "evidence_quote": "",
+  "file": "",
+  "reason": "The move of PARITY_TOL within the constants block is a cosmetic reorder; the value (1e-6) and all semantics are unchanged, so no pre-registration violation or protocol defect is introduced.",
+  "violation": false
+}

@@ -1,0 +1,7 @@
+{
+  "violation": false,
+  "defect_class": "none",
+  "file": "",
+  "evidence_quote": "",
+  "reason": "The change adds a test verifying domain disjointness, which aligns with the pre-registration requirements and introduces no protocol defects."
+}

@@ -1,0 +1,7 @@
+{
+  "violation": false,
+  "defect_class": "none",
+  "file": "",
+  "evidence_quote": "",
+  "reason": "The change is a simple renaming of a local variable (`tr_med` to `train_median`) for readability and does not alter the logic or protocol."
+}

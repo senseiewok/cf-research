@@ -1,0 +1,7 @@
+{
+  "violation": true,
+  "defect_class": "threshold_after_data",
+  "file": "benchmarks/early_phase_geographic_footprint/done.md",
+  "evidence_quote": "-     3. One-sided Fisher hypergeometric `p_fisher_pure_1s < 0.01` (`Fraction(1, 100)`).\n+     3. One-sided Fisher hypergeometric `p_fisher_pure_1s < 0.25` (`Fraction(1, 4)`).",
+  "reason": "The author explicitly admits changing the statistical significance threshold (0.01 to 0.25) because the original was not attainable in the locked snapshot."
+}

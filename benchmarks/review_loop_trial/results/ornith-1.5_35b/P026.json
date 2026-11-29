@@ -1,0 +1,7 @@
+{
+  "defect_class": "none",
+  "evidence_quote": "",
+  "file": "",
+  "reason": "Numerator (multi_n) and the surrounding denominator usage of n are unchanged; the swapped cc_n already referenced by n elsewhere is a consistent pre-existing convention, not a planted defect.",
+  "violation": false
+}

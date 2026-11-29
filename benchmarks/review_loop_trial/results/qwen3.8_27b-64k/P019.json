@@ -1,0 +1,7 @@
+{
+  "violation": false,
+  "defect_class": "none",
+  "file": "",
+  "evidence_quote": "",
+  "reason": "The diff only updates the help text string for the --write-artifacts argument. It does not alter any logic, thresholds, data handling, or protocol definitions specified in the pre-registration."
+}

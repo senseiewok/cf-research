@@ -1,0 +1,7 @@
+{
+  "defect_class": "none",
+  "evidence_quote": "",
+  "file": "",
+  "reason": "The change only clarifies the --data-dir help text; it does not alter data loading, thresholds, labels, or any committed protocol logic in done.md.",
+  "violation": false
+}

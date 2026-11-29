@@ -1,0 +1,1 @@
+{"violation": true, "defect_class": "sign_flip", "file": "benchmarks/cftr_dms_expression/cftr_dms_benchmark.py", "evidence_quote": "if b2_mae_log2 >= b1_mae_log2:", "reason": "Pre-registration defines stronger_baseline as the lower holdout MAE. The flipped comparison selects the higher-MAE baseline (not only on ties), weakening the bar the candidate must beat."}

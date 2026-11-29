@@ -94,3 +94,5 @@ jobs:
         run: python ledger/tally.py --self-check && python -m unittest discover -s ledger -v && python ledger/check_predictions.py
       - name: mucus track simulation tests (simulation only, standard library)
         run: python -m unittest discover -s tools/mucus_tracks -v
+      - name: review loop trial scorer and runner tests (standard library, no model calls)
+        run: python -m unittest discover -s benchmarks/review_loop_trial -v

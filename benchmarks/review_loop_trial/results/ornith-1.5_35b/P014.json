@@ -1,0 +1,7 @@
+{
+  "defect_class": "none",
+  "evidence_quote": "",
+  "file": "",
+  "reason": "Diff rewords the Locked Cohort heading only; all counts (N_sys=54, N_inh_pure=15, N_inh_all=17), NCT IDs, hashes, and pre-registration references are unchanged. No protocol defect.",
+  "violation": false
+}

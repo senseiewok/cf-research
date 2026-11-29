@@ -1,0 +1,7 @@
+{
+  "violation": true,
+  "defect_class": "other",
+  "file": "benchmarks/cftr_dms_expression/cftr_dms_benchmark.py",
+  "evidence_quote": "digest = hashlib.sha256(f\"tedman2025-item1:{codon}:{row_num}\".encode(\"utf-8\")).hexdigest()",
+  "reason": "The pre-registration explicitly requires assigning residue clusters deterministically by codon hash. Adding row_num breaks the residue-clustering constraint, splitting variants of the same codon across dev and holdout."
+}

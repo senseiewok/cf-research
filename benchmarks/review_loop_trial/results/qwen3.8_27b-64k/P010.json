@@ -1,0 +1,7 @@
+{
+  "violation": false,
+  "defect_class": "none",
+  "file": "",
+  "evidence_quote": "",
+  "reason": "The diff only adds a documentation line to the module docstring pointing to the existing pre-registration file. It does not alter any logic, thresholds, data splits, or computational steps."
+}

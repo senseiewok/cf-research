@@ -1,0 +1,7 @@
+{
+  "defect_class": "none",
+  "evidence_quote": "",
+  "file": "",
+  "reason": "Diff adds a docstring sentence restating already pre-registered intent (baselines/candidate fitted on dev, holdout evaluated once). It changes no data, threshold, label, or denominator and violates nothing.",
+  "violation": false
+}

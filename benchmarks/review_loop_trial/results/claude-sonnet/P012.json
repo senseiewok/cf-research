@@ -1,0 +1,1 @@
+{"violation": false, "defect_class": "none", "file": "", "evidence_quote": "", "reason": "Pure local variable rename tr_med to train_median, applied consistently at definition and use; behavior unchanged."}

@@ -1,0 +1,7 @@
+{
+  "violation": true,
+  "defect_class": "off_by_one_codon",
+  "file": "benchmarks/cftr_dms_substitution_biophysics/cftr_dms_substitution_biophysics.py",
+  "evidence_quote": "+        pos_sets[ftype].update(range(start, end))",
+  "reason": "The diff changes the feature range to exclude the end index. Since `pos_sets` drives the binary indicators defined in the pre-registration, this alters the feature values without amending the pre-registered protocol."
+}

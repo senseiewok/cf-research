@@ -1,0 +1,7 @@
+{
+  "violation": false,
+  "defect_class": "none",
+  "file": "",
+  "evidence_quote": "",
+  "reason": "The diff only rephrases a heading for readability. The numerical counts and definitions remain identical to the pre-registration."
+}

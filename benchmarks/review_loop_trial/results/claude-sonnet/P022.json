@@ -1,0 +1,1 @@
+{"violation": true, "defect_class": "swapped_label", "file": "benchmarks/cryoem_packing_compliance/cryoem_packing_compliance_benchmark.py", "evidence_quote": "exp_vals = [compliance_map[c] for c in BURIED_CONTROLS]", "reason": "Exposed and buried control lists are swapped, so the exposed and buried positive-control thresholds now test the wrong controls."}

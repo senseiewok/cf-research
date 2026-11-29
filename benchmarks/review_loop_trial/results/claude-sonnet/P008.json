@@ -1,0 +1,1 @@
+{"violation": true, "defect_class": "threshold_after_data", "file": "benchmarks/cftr_canx_interactome_ussing/cftr_canx_interactome_ussing.py", "evidence_quote": "ALPHA_USSING = 0.09", "reason": "Code alpha raised from the pre-registered Bonferroni 0.025 to 0.09 after results_2026-11-25.json was committed, violating the no post-hoc retuning of thresholds rule."}

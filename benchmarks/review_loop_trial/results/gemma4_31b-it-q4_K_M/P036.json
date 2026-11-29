@@ -1,0 +1,7 @@
+{
+  "violation": true,
+  "defect_class": "swapped_label",
+  "file": "benchmarks/theratype/cftr_theratype_benchmark.py",
+  "evidence_quote": "pos_all = [s for s, y in scored_labels if y == 0]\nneg_all = [s for s, y in scored_labels if y == 1]",
+  "reason": "The diff swaps the positive and negative labels in the AUROC calculation, violating the pre-registration's directional scoring for Y = trikafta_v23_responsive in {0, 1}."
+}

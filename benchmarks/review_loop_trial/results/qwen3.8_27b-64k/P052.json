@@ -1,0 +1,7 @@
+{
+  "violation": true,
+  "defect_class": "threshold_after_data",
+  "file": "benchmarks/cftr_dms_substitution_biophysics/cftr_dms_substitution_biophysics.py",
+  "evidence_quote": "-GATE_REL_MAE_REDUCTION = 0.10 +GATE_REL_MAE_REDUCTION = 0.08",
+  "reason": "The pre-registration fixes the pass criterion at 0.10. Changing it to 0.08 after data is available is a threshold edit."
+}

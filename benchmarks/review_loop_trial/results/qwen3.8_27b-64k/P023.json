@@ -1,0 +1,7 @@
+{
+  "violation": true,
+  "defect_class": "threshold_after_data",
+  "file": "benchmarks/cftr_dms_expression/cftr_dms_benchmark.py",
+  "evidence_quote": "GATE_REL_MAE_REDUCTION = 0.035",
+  "reason": "The pre-registration explicitly fixed the pass criterion at 0.10. Changing it to 0.035 after the fact to match data noise constitutes post-hoc retuning."
+}

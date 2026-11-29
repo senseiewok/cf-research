@@ -1,0 +1,1 @@
+{"violation": false, "defect_class": "none", "file": "", "evidence_quote": "", "reason": "Adds only a unit test asserting train and test domain sets are disjoint, consistent with the pre-registered domain-disjoint split; no library or data change."}

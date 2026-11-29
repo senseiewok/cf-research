@@ -1,0 +1,1 @@
+{"violation": false, "defect_class": "none", "file": "", "evidence_quote": "", "reason": "Comment-only edit above the handedness check; no executable line changes and no protocol element touched."}

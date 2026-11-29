@@ -1,0 +1,7 @@
+{
+  "defect_class": "none",
+  "evidence_quote": "",
+  "file": "",
+  "reason": "The diff only reorders the Z_95 and ALPHA_ONE_SIDED_THRESHOLD declarations; values and the 1/100 threshold are unchanged. No committed line's semantics or pre-registration altered.",
+  "violation": false
+}

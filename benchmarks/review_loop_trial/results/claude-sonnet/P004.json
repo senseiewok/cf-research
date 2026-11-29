@@ -1,0 +1,1 @@
+{"violation": true, "defect_class": "threshold_after_data", "file": "benchmarks/cftr_canx_interactome_ussing/done.md", "evidence_quote": "require `perm_p_two_sided <= 0.09`.", "reason": "Pre-registered Arm 1a permutation threshold 0.025 was relaxed to 0.09 in the done file after results_2026-11-25.json was already committed, contradicting the no post-hoc retuning rule."}

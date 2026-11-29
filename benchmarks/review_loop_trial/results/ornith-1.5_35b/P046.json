@@ -1,0 +1,7 @@
+{
+  "defect_class": "none",
+  "evidence_quote": "",
+  "file": "",
+  "reason": "Output key unchanged; is_masked_proportion now computed from cc_items with identical count/proportion semantics and guard for empty input. No pre-registered denominator, threshold, or label altered.",
+  "violation": false
+}

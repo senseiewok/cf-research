@@ -1,0 +1,1 @@
+{"violation": true, "defect_class": "off_by_one_codon", "file": "benchmarks/cftr_dms_substitution_biophysics/cftr_dms_substitution_biophysics.py", "evidence_quote": "obs_aa = seq[comp.codon]", "reason": "Codons are 1-based, so the 0-based sequence index must be codon - 1; indexing by codon reads the next residue and breaks the WT parity check against P13569."}

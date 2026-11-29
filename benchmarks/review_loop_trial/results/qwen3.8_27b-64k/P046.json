@@ -1,0 +1,7 @@
+{
+  "violation": true,
+  "defect_class": "silent_denominator",
+  "file": "benchmarks/early_phase_masking_randomization/early_phase_masking_randomization.py",
+  "evidence_quote": "round(sum(1 for x in cc_items if x[\"is_masked\"]) / len(cc_items), 6)",
+  "reason": "The diff changes the denominator for `is_masked_proportion` from the full cohort size `n` to `len(cc_items)` (complete-case items). This alters the statistical basis of the reported proportion, violating the requirement to retain studies in full denominators without post-hoc modification of missing-field handling."
+}

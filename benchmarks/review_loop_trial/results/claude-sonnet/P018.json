@@ -1,0 +1,1 @@
+{"violation": false, "defect_class": "none", "file": "", "evidence_quote": "", "reason": "Adds a test pinning SPLIT_VERSION to 2026-11-21.v2, which matches the done file; tests only, no logic changed."}

@@ -1,0 +1,7 @@
+{
+  "violation": true,
+  "defect_class": "sign_flip",
+  "file": "benchmarks/cftr_dms_canx_selectivity/cftr_dms_canx_selectivity.py",
+  "evidence_quote": "return (candidate_mae - baseline_mae) / baseline_mae",
+  "reason": "The pre-registered pass criterion requires a positive relative MAE reduction. The diff flips the sign of the numerator, inverting the metric's meaning relative to the fixed protocol."
+}

@@ -1,0 +1,7 @@
+{
+  "violation": true,
+  "defect_class": "off_by_one_codon",
+  "file": "benchmarks/cryoem_f508del_rescue/cryoem_f508del_rescue_benchmark.py",
+  "evidence_quote": "-            if aa != uniprot_seq[pos - 1]:\n+            if aa != uniprot_seq[pos]:",
+  "reason": "Changing the index from pos-1 to pos for UniProt sequence alignment is an off-by-one error in residue mapping, violating the required residue-for-residue reconciliation."
+}

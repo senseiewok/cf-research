@@ -1,0 +1,1 @@
+{"violation": true, "defect_class": "threshold_after_data", "file": "benchmarks/cftr_dms_canx_selectivity/cftr_dms_canx_selectivity.py", "evidence_quote": "+GATE_REL_MAE_REDUCTION = 0.04", "reason": "The pre-registered pass criterion requires relative MAE reduction >= 0.10. The gate is lowered to 0.04 after the 11-23 results exist, which is a post-hoc threshold edit."}

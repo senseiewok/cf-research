@@ -1,0 +1,7 @@
+{
+  "defect_class": "none",
+  "evidence_quote": "",
+  "file": "",
+  "reason": "Adds a regression test that only reads SPLIT_VERSION and asserts it equals the pre-registered 2026-11-21.v2. No benchmark logic, thresholds, labels, or data fetch are altered; consistent with the pre-registration.",
+  "violation": false
+}

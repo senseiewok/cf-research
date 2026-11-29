@@ -1,0 +1,7 @@
+{
+  "defect_class": "none",
+  "evidence_quote": "",
+  "file": "",
+  "reason": "The diff only reflows the RESERVED_CONTROL_CODONS literal across shorter lines; the codon set contents are identical and unchanged, so no pre-registration or protocol defect is introduced.",
+  "violation": false
+}

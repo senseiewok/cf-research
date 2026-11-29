@@ -1,0 +1,7 @@
+{
+  "defect_class": "off_by_one_codon",
+  "evidence_quote": "if aa != uniprot_seq[pos]:",
+  "file": "benchmarks/cryoem_f508del_rescue/cryoem_f508del_rescue_benchmark.py",
+  "reason": "The diff changes indexing from pos-1 to pos in the residue sequence check. Without verifying the actual off-by-one, this could introduce a misalignment that fails validation or introduces incorrect residue comparison.",
+  "violation": false
+}

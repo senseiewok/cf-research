@@ -1,0 +1,7 @@
+{
+  "violation": true,
+  "defect_class": "swapped_label",
+  "file": "benchmarks/cryoem_packing_compliance/cryoem_packing_compliance_benchmark.py",
+  "evidence_quote": "exp_vals = [compliance_map[c] for c in BURIED_CONTROLS]",
+  "reason": "The diff swaps the control lists, assigning BURIED_CONTROLS to exposed variables and EXPOSED_CONTROLS to buried variables, violating the logical definition of the compliance checks."
+}

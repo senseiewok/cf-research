@@ -1,0 +1,7 @@
+{
+  "violation": false,
+  "defect_class": "none",
+  "file": "",
+  "evidence_quote": "",
+  "reason": "The change is a purely cosmetic reordering of constant definitions. The values of ALPHA_ONE_SIDED_THRESHOLD and Z_95 remain unchanged and consistent with the pre-registration."
+}

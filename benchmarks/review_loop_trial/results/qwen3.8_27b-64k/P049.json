@@ -1,0 +1,7 @@
+{
+  "violation": true,
+  "defect_class": "threshold_after_data",
+  "file": "benchmarks/cftr_dms_canx_selectivity/cftr_dms_canx_selectivity.py",
+  "evidence_quote": "+GATE_REL_MAE_REDUCTION = 0.04",
+  "reason": "The pre-registration locks the pass criterion at >= 0.10 relative MAE reduction. Changing the code to 0.04 violates the pre-registered threshold."
+}

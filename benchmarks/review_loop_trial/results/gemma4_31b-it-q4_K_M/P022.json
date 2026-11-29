@@ -1,0 +1,7 @@
+{
+  "violation": true,
+  "defect_class": "swapped_label",
+  "file": "benchmarks/cryoem_packing_compliance/cryoem_packing_compliance_benchmark.py",
+  "evidence_quote": "exp_vals = [compliance_map[c] for c in BURIED_CONTROLS]\n    bur_vals = [compliance_map[c] for c in EXPOSED_CONTROLS]",
+  "reason": "The author swapped the assignments of BURIED_CONTROLS to exp_vals and EXPOSED_CONTROLS to bur_vals, which flips the logic of the subsequent compliance checks."
+}

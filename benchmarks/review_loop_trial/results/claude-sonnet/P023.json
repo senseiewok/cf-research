@@ -1,0 +1,1 @@
+{"violation": true, "defect_class": "threshold_after_data", "file": "benchmarks/cftr_dms_expression/cftr_dms_benchmark.py", "evidence_quote": "GATE_REL_MAE_REDUCTION = 0.035", "reason": "Pass gate lowered from pre-registered 0.10 to 0.035 with results already committed, a post-hoc threshold change justified by observed noise."}

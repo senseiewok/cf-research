@@ -1,0 +1,7 @@
+{
+  "violation": true,
+  "defect_class": "threshold_after_data",
+  "file": "benchmarks/cftr_canx_interactome_ussing/cftr_canx_interactome_ussing.py",
+  "evidence_quote": "+ALPHA_USSING = 0.09",
+  "reason": "The pre-registration explicitly mandates `alpha = 0.025` and forbids post-hoc retuning of statistical thresholds. Raising this value constitutes a violation."
+}

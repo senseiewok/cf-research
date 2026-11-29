@@ -1,0 +1,7 @@
+{
+  "violation": false,
+  "defect_class": "none",
+  "file": "",
+  "evidence_quote": "",
+  "reason": "The change is a pure comment expansion that clarifies the existing logic for enforcing a right-handed basis in the Kabsch algorithm."
+}

@@ -1,0 +1,7 @@
+{
+  "defect_class": "sign_flip",
+  "evidence_quote": "rel_improvement = (cand_mae_log2 - stronger_mae_log2) / stronger_mae_log2",
+  "file": "benchmarks/cftr_dms_3d_structure/cftr_dms_3d_structure.py",
+  "reason": "The diff flips the sign of rel_improvement from stronger-minus-candidate to candidate-minus-stronger, contradicting the pre-registered delta_MAE = MAE_stronger_baseline - MAE_candidate convention. This is a sign-flip defect.",
+  "violation": true
+}

@@ -1,0 +1,7 @@
+{
+  "violation": true,
+  "defect_class": "off_by_one_codon",
+  "file": "benchmarks/cftr_dms_3d_structure/cftr_dms_3d_structure.py",
+  "evidence_quote": "TMD_RANGES: Tuple[Tuple[int, int], ...] = ((77, 360), (860, 1155))",
+  "reason": "Pre-registration defines TMD2 range as 859..1155. The diff changes the start to 860, excluding codon 859 and altering the alignment window against the committed protocol."
+}

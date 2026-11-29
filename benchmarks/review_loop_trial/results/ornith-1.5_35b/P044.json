@@ -1,0 +1,7 @@
+{
+  "defect_class": "none",
+  "evidence_quote": "",
+  "file": "",
+  "reason": "Author changed pos_sets range to half-open to match other range() usage in the loader while intervals list stays closed. Feature positions used by helix/tm logic are unchanged, so no defect.",
+  "violation": false
+}

@@ -1,0 +1,1 @@
+{"violation": true, "defect_class": "swapped_label", "file": "benchmarks/theratype/cftr_theratype_benchmark.py", "evidence_quote": "pos_all = [s for s, y in scored_labels if y == 0]", "reason": "Positive and negative sets are swapped. The pre-registered target treats Y=1 (responsive) as positive with s_AM = 1 - AM, and sign flipping is forbidden. This inverts the AUC."}

@@ -1,0 +1,7 @@
+{
+  "violation": true,
+  "defect_class": "label_leakage",
+  "file": "benchmarks/cftr_dms_substitution_biophysics/cftr_dms_substitution_biophysics.py",
+  "evidence_quote": "tr_idx = list(range(len(dev_rows)))",
+  "reason": "The diff trains the model on all development rows, including the current fold's validation rows, which constitutes label leakage and violates the pre-registered cross-validation protocol."
+}

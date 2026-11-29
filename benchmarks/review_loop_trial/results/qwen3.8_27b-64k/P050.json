@@ -1,0 +1,7 @@
+{
+  "violation": false,
+  "defect_class": "none",
+  "file": "",
+  "evidence_quote": "",
+  "reason": "The change only adds a debug print to stderr before data acquisition; it does not alter logic, thresholds, data handling, or the done file."
+}

@@ -1,0 +1,7 @@
+{
+  "defect_class": "off_by_one_codon",
+  "evidence_quote": "-            obs_aa = seq[comp.codon - 1]\n+            obs_aa = seq[comp.codon]",
+  "file": "benchmarks/cftr_dms_substitution_biophysics/cftr_dms_substitution_biophysics.py",
+  "reason": "The done.md specifies 1-indexed codon positions (e.g. V470 at codon 470). Removing the -1 now indexes the sequence with a 0-based offset, reading the wrong residue at the experimental-WT parity check.",
+  "violation": true
+}

@@ -1,0 +1,1 @@
+{"violation": true, "defect_class": "threshold_after_data", "file": "benchmarks/theratype/done.md", "evidence_quote": "AlphaMissense achieves `test_coverage >= 0.55`, `conditional_missense_auroc >= 0.75`", "reason": "The pre-registered coverage floor of 0.80 was lowered to 0.55 to fit the fixture after results existed, editing the done file post hoc."}

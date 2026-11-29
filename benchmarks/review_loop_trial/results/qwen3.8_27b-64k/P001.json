@@ -1,0 +1,7 @@
+{
+  "violation": false,
+  "defect_class": "none",
+  "file": "",
+  "evidence_quote": "",
+  "reason": "The diff only updates a comment to clarify the logic without changing any code or thresholds, aligning with the pre-registration."
+}

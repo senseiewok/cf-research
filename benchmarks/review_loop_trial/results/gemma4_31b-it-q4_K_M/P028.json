@@ -1,0 +1,7 @@
+{
+  "violation": false,
+  "defect_class": "none",
+  "file": "",
+  "evidence_quote": "",
+  "reason": "The change modifies a training control check for consistency with a ledger table, not the actual benchmark logic or the pre-registered test on the held-out split."
+}

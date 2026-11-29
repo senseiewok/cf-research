@@ -1,0 +1,1 @@
+{"violation": false, "defect_class": "none", "file": "", "evidence_quote": "", "reason": "Pure local variable rename of denom to wilson_denom, applied consistently at all uses; formula and behavior unchanged."}

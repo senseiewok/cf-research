@@ -1,0 +1,7 @@
+{
+  "violation": false,
+  "defect_class": "none",
+  "file": "",
+  "evidence_quote": "",
+  "reason": "The change adds a documentation line clarifying the working directory, consistent with the pre-registration requirement to run commands from the repository root."
+}

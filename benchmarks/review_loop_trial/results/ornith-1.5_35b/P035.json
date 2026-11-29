@@ -1,0 +1,7 @@
+{
+  "defect_class": "threshold_after_data",
+  "evidence_quote": "3. Exact one-sided Fisher hypergeometric `p_fisher_pure_1s < 0.025` (`Fraction(1, 40)`).",
+  "file": "benchmarks/early_phase_masking_randomization/done.md",
+  "reason": "The pre-registered Fisher p-value threshold was changed from < 0.01 to < 0.025 after results_2026-11-24.json was already committed. This modifies a statistical decision criterion after data availability, allowing the result to be influenced by observed data.",
+  "violation": true
+}

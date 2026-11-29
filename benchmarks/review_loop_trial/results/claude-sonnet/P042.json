@@ -1,0 +1,1 @@
+{"violation": true, "defect_class": "label_leakage", "file": "benchmarks/cftr_dms_3d_structure/cftr_dms_3d_structure.py", "evidence_quote": "dev_median_log2 = statistics.median([r.y_combo_log2 for r in records])", "reason": "Pre-registration fits constant_dev_median on dev only; using all records includes holdout outcomes in the baseline, leaking holdout labels into the fit."}

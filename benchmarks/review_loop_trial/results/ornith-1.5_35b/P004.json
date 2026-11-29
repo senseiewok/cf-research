@@ -1,0 +1,7 @@
+{
+  "defect_class": "threshold_after_data",
+  "evidence_quote": "require `perm_p_two_sided <= 0.09`.",
+  "file": "benchmarks/cftr_canx_interactome_ussing/done.md",
+  "reason": "The primary permutation threshold was changed from 0.025 to 0.09 after data fetch/analysis (results JSON already committed), a post-hoc threshold edit even though the author admits results are done.",
+  "violation": true
+}

@@ -1,0 +1,7 @@
+{
+  "violation": true,
+  "defect_class": "other",
+  "file": "benchmarks/cryoem_f508del_rescue/cryoem_f508del_rescue_benchmark.py",
+  "evidence_quote": "-    exposed_codons: set[int] = set(RESERVED_CONTROL_CODONS)\n+    exposed_codons: set[int] = set(CONSTRUCT_MODIFIED_CODONS)",
+  "reason": "The pre-registration explicitly requires checking against 'all 18 reserved structural positive-control codons'. Replacing this set with only construct-modified codons violates the protocol's provenance/exposure requirements."
+}

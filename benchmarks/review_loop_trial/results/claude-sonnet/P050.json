@@ -1,0 +1,1 @@
+{"violation": false, "defect_class": "none", "file": "", "evidence_quote": "", "reason": "Adds only a stderr progress print before client creation. It does not touch cohort, thresholds, or data handling."}

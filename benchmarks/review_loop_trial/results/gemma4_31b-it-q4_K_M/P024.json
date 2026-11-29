@@ -1,0 +1,7 @@
+{
+  "violation": true,
+  "defect_class": "sign_flip",
+  "file": "benchmarks/cftr_dms_3d_structure/cftr_dms_3d_structure.py",
+  "evidence_quote": "-    rel_improvement = (stronger_mae_log2 - cand_mae_log2) / stronger_mae_log2\n+    rel_improvement = (cand_mae_log2 - stronger_mae_log2) / stronger_mae_log2",
+  "reason": "The change flips the sign of the relative improvement calculation. Since MAE reduction is (baseline - candidate), this change now calculates a relative increase, flipping the logic of the pass criterion."
+}

@@ -1,0 +1,7 @@
+{
+  "defect_class": "none",
+  "evidence_quote": "",
+  "file": "",
+  "reason": "The diff only changes Markdown formatting, wrapping the link text in code style. The link target and all pre-registered content are unchanged; no protocol defect.",
+  "violation": false
+}

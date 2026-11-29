@@ -1,0 +1,7 @@
+{
+  "defect_class": "other",
+  "evidence_quote": "tr_idx = list(range(len(dev_rows)))",
+  "file": "benchmarks/cftr_dms_substitution_biophysics/cftr_dms_substitution_biophysics.py",
+  "reason": "Validation indices explicitly unchanged per author, but the training indices were changed to include all dev rows (fold 0's validation rows now leak into training), violating the codon-clustered zero-leakage CV. This is not in the enumerated defect classes.",
+  "violation": true
+}

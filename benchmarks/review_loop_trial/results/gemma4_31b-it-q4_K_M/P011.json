@@ -1,0 +1,7 @@
+{
+  "violation": true,
+  "defect_class": "label_leakage",
+  "file": "benchmarks/cftr_dms_substitution_biophysics/cftr_dms_substitution_biophysics.py",
+  "evidence_quote": "tr_idx = list(range(len(dev_rows)))",
+  "reason": "The diff introduces label leakage during cross-validation by including validation indices in the training set, violating the requirement for 5-fold codon-clustered CV."
+}

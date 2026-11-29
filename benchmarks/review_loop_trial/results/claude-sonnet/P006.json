@@ -1,0 +1,1 @@
+{"violation": true, "defect_class": "sign_flip", "file": "benchmarks/cftr_dms_canx_selectivity/cftr_dms_canx_selectivity.py", "evidence_quote": "return (candidate_mae - baseline_mae) / baseline_mae", "reason": "Pre-registration defines relative MAE reduction as (baseline - candidate)/baseline; the numerator is reversed, flipping the sign so improvements read negative."}

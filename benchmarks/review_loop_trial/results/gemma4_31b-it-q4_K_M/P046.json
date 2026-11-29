@@ -1,0 +1,7 @@
+{
+  "violation": false,
+  "defect_class": "none",
+  "file": "",
+  "evidence_quote": "",
+  "reason": "The change is a refactor of the denominator calculation to use the complete-case list (cc_items) consistently, which aligns with the pre-registered requirement for complete-case sensitivity."
+}

@@ -1,0 +1,7 @@
+{
+  "violation": false,
+  "defect_class": "none",
+  "file": "",
+  "evidence_quote": "",
+  "reason": "The diff changes a train split control check, not the pre-registered held-out test split success criteria. The logic remains consistent with the error message."
+}

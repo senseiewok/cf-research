@@ -1,0 +1,1 @@
+{"violation": true, "defect_class": "off_by_one_codon", "file": "benchmarks/cftr_dms_3d_structure/cftr_dms_3d_structure.py", "evidence_quote": "TMD_RANGES: Tuple[Tuple[int, int], ...] = ((77, 360), (860, 1155))", "reason": "The pre-registration fixes TMD2 as 859..1155 for the Kabsch alignment. Changing the start to 860 is an off-by-one edit that alters the alignment set."}

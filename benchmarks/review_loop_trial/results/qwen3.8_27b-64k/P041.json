@@ -1,0 +1,7 @@
+{
+  "violation": true,
+  "defect_class": "threshold_after_data",
+  "file": "benchmarks/cftr_dms_expression/cftr_dms_benchmark.py",
+  "evidence_quote": "if b2_mae_log2 >= b1_mae_log2:",
+  "reason": "The pre-registration defines 'stronger_baseline' as the one with the 'lower' holdout MAE. The diff changes the tie-breaking/comparison logic to select the baseline with the higher/equal MAE, violating the fixed protocol."
+}

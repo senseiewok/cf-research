@@ -1,0 +1,7 @@
+{
+  "defect_class": "none",
+  "evidence_quote": "",
+  "file": "",
+  "reason": "The diff reorders the train mechanistic control to follow G85 then G178 ordering matching the ledger, keeping the comparison direction consistent with the unchanged error message. No pre-registered success criterion or metric is altered.",
+  "violation": false
+}

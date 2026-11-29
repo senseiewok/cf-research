@@ -1,0 +1,7 @@
+{
+  "violation": true,
+  "defect_class": "threshold_after_data",
+  "file": "benchmarks/cftr_dms_canx_selectivity/cftr_dms_canx_selectivity.py",
+  "evidence_quote": "-GATE_REL_MAE_REDUCTION = 0.10\n+GATE_REL_MAE_REDUCTION = 0.04",
+  "reason": "The pre-registration explicitly requires a relative MAE reduction >= 0.10 for a 'supported' result. Lowering this threshold to 0.04 after data availability violates the protocol."
+}

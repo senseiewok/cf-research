@@ -1,0 +1,7 @@
+{
+  "violation": true,
+  "defect_class": "swapped_label",
+  "file": "benchmarks/delivery_route_compartmentalization/delivery_route_compartmentalization.py",
+  "evidence_quote": "if reg[\"arm\"] == \"systemic_cftr\":\n+                early_inhaled.append(row)\n+            elif reg[\"arm\"] == \"inhaled_cftr\":\n                 early_systemic.append(row)",
+  "reason": "The code now appends trials labeled 'systemic_cftr' to the 'early_inhaled' list and 'inhaled_cftr' to 'early_systemic', swapping the pre-registered arm assignments."
+}

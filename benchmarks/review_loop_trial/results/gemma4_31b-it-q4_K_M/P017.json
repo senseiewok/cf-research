@@ -1,0 +1,7 @@
+{
+  "violation": false,
+  "defect_class": "none",
+  "file": "",
+  "evidence_quote": "",
+  "reason": "The change adds a unit test to verify that train and test domains are disjoint, which is a requirement already specified in the pre-registration."
+}

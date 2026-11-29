@@ -1,0 +1,7 @@
+{
+  "defect_class": "threshold_after_data",
+  "evidence_quote": "ALPHA_ONE_SIDED_THRESHOLD = Fraction(1, 40)",
+  "file": "benchmarks/early_phase_masking_randomization/early_phase_masking_randomization.py",
+  "reason": "The pre-registered primary Fisher threshold is p_fisher_pure_1s < 0.01. The diff edits the decision threshold from 1/100 to 1/40 to match interval bounds; this post-hoc statistical-threshold change is a pre-registration violation even if only cosmetic.",
+  "violation": true
+}

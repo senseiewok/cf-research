@@ -1,0 +1,1 @@
+{"violation": true, "defect_class": "off_by_one_codon", "file": "benchmarks/cryoem_gating_kinematics/cryoem_gating_kinematics_benchmark.py", "evidence_quote": "if aa != uniprot_seq[pos]:", "reason": "auth_seq_id is 1-based like UniProt; indexing the 0-based sequence with pos instead of pos - 1 compares against the neighboring residue, an off-by-one codon error."}

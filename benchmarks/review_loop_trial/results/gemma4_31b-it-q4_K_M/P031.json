@@ -1,0 +1,7 @@
+{
+  "violation": false,
+  "defect_class": "none",
+  "file": "",
+  "evidence_quote": "",
+  "reason": "The changes are purely cosmetic whitespace adjustments for alignment. No constants, thresholds, or logic were modified."
+}

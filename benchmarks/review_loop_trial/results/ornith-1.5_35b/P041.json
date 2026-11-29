@@ -1,0 +1,7 @@
+{
+  "defect_class": "other",
+  "evidence_quote": "if b2_mae_log2 >= b1_mae_log2: stronger_name = \"dmso_ols\"",
+  "file": "benchmarks/cftr_dms_expression/cftr_dms_benchmark.py",
+  "reason": "The logic is consistent with the description and the dev CV line; tie now correctly selects dmso_ols. No swapped threshold, leakage, or defect detected.",
+  "violation": false
+}
