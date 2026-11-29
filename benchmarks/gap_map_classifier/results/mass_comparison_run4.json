@@ -1,0 +1,239 @@
+{
+  "gnomad_file_sha256": "e657edd598a2cfd6fcc6615dc3fbc8815e040d1555190839b40b585fc2467e13",
+  "gnomad_release": "v4.1.2 (from the file name)",
+  "gnomad_rows": 5883,
+  "script_sha256": "595c0d756122191ef6be2412c043ac2904a39f5add2f2fba3cef18d5fc1f3c0a",
+  "what": "allele-frequency mass of ClinVar CFTR P/LP records by band; not people, not CF cases",
+  "gnomad_plp_tagged_rows": 433,
+  "gnomad_plp_tagged_matched_to_included": 424,
+  "match_rate": 0.9792147806004619,
+  "records": 1491,
+  "records_with_gnomad_row": 425,
+  "zero_mass_groups": {
+    "outside_export_window": 35,
+    "inside_window_absent": 1031,
+    "allele_count_zero": 0
+  },
+  "rows_AN_below_half_of_max": 0,
+  "their_summed_AF": 0,
+  "non_PASS_joint_filter_rows_joined": 1,
+  "coverage": {
+    "mass_of_included_records": 0.04784450695724339,
+    "mass_of_gnomad_PLP_tagged_outside_included_set": 0.00022875062801575976
+  },
+  "F508del_uid_in_records": true,
+  "F508del_included": {
+    "n": 1491,
+    "count_share": {
+      "A": 70.82494969818913,
+      "B": 5.164319248826291,
+      "C": 19.718309859154928,
+      "unclassified": 4.292421193829645
+    },
+    "mass_share": {
+      "A": 5.1033047315485005,
+      "B": 0.3835178785101824,
+      "C": 33.09898126971254,
+      "unclassified": 61.41419612022878
+    }
+  },
+  "F508del_removed_primary": {
+    "n": 1490,
+    "count_share": {
+      "A": 70.87248322147651,
+      "B": 5.167785234899329,
+      "C": 19.664429530201343,
+      "unclassified": 4.295302013422819
+    },
+    "mass_share": {
+      "A": 6.798746450132041,
+      "B": 0.5109318279514333,
+      "C": 10.872838772309466,
+      "unclassified": 81.81748294960704
+    },
+    "total_mass": 0.035913252615673484
+  },
+  "D_primary": 64.07373677134447,
+  "top10": [
+    {
+      "uid": "242535",
+      "band": "unclassified",
+      "title": "NM_000492.3(CFTR):c.1210-12T[5]",
+      "AF": 0.029269209796589233,
+      "AC": 45303.0,
+      "AN": 1547804.0
+    },
+    {
+      "uid": "7109",
+      "band": "C",
+      "title": "NM_000492.4(CFTR):c.350G>A (p.Arg117His)",
+      "AF": 0.0021350120911715234,
+      "AC": 3445.0,
+      "AN": 1613574.0
+    },
+    {
+      "uid": "7120",
+      "band": "C",
+      "title": "NM_000492.4(CFTR):c.1652G>A (p.Gly551Asp)",
+      "AF": 0.00039202627259431926,
+      "AC": 631.0,
+      "AN": 1609586.0
+    },
+    {
+      "uid": "7115",
+      "band": "A",
+      "title": "NM_000492.4(CFTR):c.1624G>T (p.Gly542Ter)",
+      "AF": 0.00036287621268888174,
+      "AC": 585.0,
+      "AN": 1612120.0
+    },
+    {
+      "uid": "7129",
+      "band": "A",
+      "title": "NM_000492.4(CFTR):c.3846G>A (p.Trp1282Ter)",
+      "AF": 0.0002609435122376929,
+      "AC": 421.0,
+      "AN": 1613376.0
+    },
+    {
+      "uid": "38799",
+      "band": "A",
+      "title": "NM_000492.4(CFTR):c.489+1G>T",
+      "AF": 0.00019480778135720652,
+      "AC": 313.0,
+      "AN": 1606712.0
+    },
+    {
+      "uid": "35868",
+      "band": "A",
+      "title": "NM_000492.4(CFTR):c.3528del (p.Lys1177fs)",
+      "AF": 0.00017108448970331718,
+      "AC": 276.0,
+      "AN": 1613238.0
+    },
+    {
+      "uid": "7136",
+      "band": "C",
+      "title": "NM_000492.4(CFTR):c.3909C>G (p.Asn1303Lys)",
+      "AF": 0.0001576912005807041,
+      "AC": 252.0,
+      "AN": 1598060.0
+    },
+    {
+      "uid": "7112",
+      "band": "A",
+      "title": "NM_000492.4(CFTR):c.1585-1G>A",
+      "AF": 0.00014122174461812757,
+      "AC": 224.0,
+      "AN": 1586158.0
+    },
+    {
+      "uid": "7232",
+      "band": "A",
+      "title": "NM_000492.4(CFTR):c.262_263del (p.Leu88fs)",
+      "AF": 0.00012219257803547257,
+      "AC": 193.0,
+      "AN": 1579474.0
+    }
+  ],
+  "D_leave_one_out_top5": {
+    "242535": 34.17060359603471,
+    "7109": 63.69160761721171,
+    "7120": 64.04630049187755,
+    "7115": 65.00551561551502,
+    "7129": 64.7363260897369
+  },
+  "D_top_k_removed": {
+    "1": 34.17060359603471,
+    "3": 11.70897369825439,
+    "5": 18.93706281497183
+  },
+  "carried_by_named_alleles": false,
+  "reading_rule": {
+    "removed_top5_plus_F508del": [
+      "242535",
+      "7105",
+      "7109",
+      "7115",
+      "7120",
+      "7129"
+    ],
+    "A_count_share": 70.97643097643098,
+    "A_mass_share": 52.039368161459144,
+    "abs_gap_points": 18.93706281497183,
+    "n": 1485,
+    "verdict": "more than 10 points apart"
+  },
+  "unclassified_mass_share_primary": 81.81748294960704,
+  "unclassified_cap_exceeded": true,
+  "per_ancestry_mass_share_F508del_removed": {
+    "Admixed American": {
+      "A": 14.993475430284889,
+      "B": 0.3005781748412046,
+      "C": 13.732310641879687,
+      "unclassified": 70.97363575299421
+    },
+    "African/African American": {
+      "A": 4.47019776466528,
+      "B": 0.0207096231931055,
+      "C": 3.592140269287555,
+      "unclassified": 91.91695234285406
+    },
+    "Amish": {
+      "A": 0.0,
+      "B": 0.0,
+      "C": 0.0,
+      "unclassified": 100.00000000000001
+    },
+    "Ashkenazi Jewish": {
+      "A": 36.77211412190942,
+      "B": 0.0,
+      "C": 3.037832979919104,
+      "unclassified": 60.19005289817148
+    },
+    "East Asian": {
+      "A": 29.034353617813306,
+      "B": 9.742639145323658,
+      "C": 27.251608684911268,
+      "unclassified": 33.97139855195177
+    },
+    "European (Finnish)": {
+      "A": 7.104035771488886,
+      "B": 0.049305959314827966,
+      "C": 5.293188947232998,
+      "unclassified": 87.55346932196329
+    },
+    "European (non-Finnish)": {
+      "A": 5.889404332578629,
+      "B": 0.5698714800270972,
+      "C": 11.73374400940548,
+      "unclassified": 81.80698017798879
+    },
+    "Middle Eastern": {
+      "A": 6.308559982192362,
+      "B": 4.191708968986076,
+      "C": 19.34476058149596,
+      "unclassified": 70.15497046732561
+    },
+    "Remaining": {
+      "A": 8.493739818215596,
+      "B": 0.5393206080509428,
+      "C": 8.282855129441732,
+      "unclassified": 82.68408444429173
+    },
+    "South Asian": {
+      "A": 17.31043433611542,
+      "B": 1.017784650463402,
+      "C": 24.877801833033235,
+      "unclassified": 56.79397918038794
+    }
+  },
+  "D_primary_poisson_interval_gnomad_count_error_only": {
+    "low": 63.86907950408495,
+    "high": 64.28141728976355,
+    "resamples": 10000,
+    "seed": 20261129
+  },
+  "caveat": "Band C mass includes alleles with variable penetrance, and gnomAD is mostly people not selected for CF and is European-heavy; this table cannot be compared with registry genotype shares or eligibility figures, and is not people with CF.",
+  "status": "ran"
+}

@@ -15,7 +15,57 @@ def row(label, d, k):
     return "| %s | %s | %s |" % (label, d["all_plp"][k], d["assertion_criteria_or_expert_reviewed"][k])
 
 
+def mass_section():
+    p = os.path.join(R, "mass_comparison_run4.json")
+    if not os.path.exists(p):
+        return ["- Mass comparison: **could_not_test** (no gnomAD extract supplied; `gnomad` is manual access)."], []
+    m = json.load(open(p, encoding="utf8"))
+    if m.get("status") != "ran":
+        return ["- Mass comparison: **stopped**: %s" % m.get("stop_reason")], []
+    f = lambda x: "%.1f%%" % x  # noqa: E731
+    cp, mp = m["F508del_removed_primary"]["count_share"], m["F508del_removed_primary"]["mass_share"]
+    ci, mi = m["F508del_included"]["count_share"], m["F508del_included"]["mass_share"]
+    out = ["", "## gnomAD mass comparison (look 4, Addendum 3 and 3b; gnomAD v4.1.2 export, %d rows, file SHA-256 %s...)" % (
+        m["gnomad_rows"], m["gnomad_file_sha256"][:16]),
+        "Allele-frequency mass of the included ClinVar P/LP records, by band. Population allele frequency, **not people with CF** "
+        "and not carriers of CF risk. " + m["caveat"],
+        "",
+        "| Band | Count share, F508del removed (%d records) | Mass share, F508del removed | Count share, F508del included (%d) | Mass share, F508del included |" % (
+            m["F508del_removed_primary"]["n"], m["F508del_included"]["n"]),
+        "|-|-|-|-|-|"]
+    for b, lab in (("A", "A, predicted no protein"), ("B", "B, overlap"), ("C", "C, makes protein"), ("unclassified", "Unclassified")):
+        out.append("| %s | %s | %s | %s | %s |" % (lab, f(cp[b]), f(mp[b]), f(ci[b]), f(mi[b])))
+    top = "; ".join("%s %s AF %.5f" % (t["band"], t["title"].split(":", 1)[-1][:40], t["AF"]) for t in m["top10"][:4])
+    out += ["",
+            "**The unclassified-mass cap is %s** (unclassified mass share %.1f%%, cap 15%%). %s" % (
+                "EXCEEDED" if m["unclassified_cap_exceeded"] else "not exceeded", m["unclassified_mass_share_primary"],
+                "By the pre-registered rule the shares are reported and **not interpreted**; the reading rule's output below is "
+                "shown only as computed." if m["unclassified_cap_exceeded"] else ""),
+            "Largest mass contributors (F508del removed): %s." % top,
+            "D (count share minus mass share, Band A, F508del removed) = %.1f points; leave-one-out for the top 5: %s; with the top k removed (k=1,3,5): %s. "
+            "Carried by named alleles (a single record moves D across 15 points): %s." % (
+                m["D_primary"], {k: round(v, 1) for k, v in m["D_leave_one_out_top5"].items()},
+                {k: round(v, 1) for k, v in m["D_top_k_removed"].items()}, m["carried_by_named_alleles"]),
+            "Reading rule as computed (top 5 plus F508del removed from both sides, n=%d): Band A count share %.1f%%, mass share %.1f%%, "
+            "gap %.1f points; verdict string: %s. Not interpreted because the cap was exceeded on the primary set." % (
+                m["reading_rule"]["n"], m["reading_rule"]["A_count_share"], m["reading_rule"]["A_mass_share"],
+                m["reading_rule"]["abs_gap_points"], m["reading_rule"]["verdict"]),
+            "Poisson resample of gnomAD allele counts (count share fixed; gnomAD counting error only, not a confidence interval): "
+            "D %.1f to %.1f." % (m["D_primary_poisson_interval_gnomad_count_error_only"]["low"],
+                                 m["D_primary_poisson_interval_gnomad_count_error_only"]["high"]),
+            "Join: %d of %d gnomAD rows tagged P/LP by gnomAD matched an included record (%.1f%%); %d of %d included records have a gnomAD row. "
+            "Records without a gnomAD row: %s. gnomAD's ClinVar tags are a snapshot from an earlier ClinVar release than the 2026-11-29 fetch." % (
+                m["gnomad_plp_tagged_matched_to_included"], m["gnomad_plp_tagged_rows"], 100 * m["match_rate"],
+                m["records_with_gnomad_row"], m["records"], m["zero_mass_groups"]),
+            "Per-ancestry shares (F508del removed; groups with fewer than 20 included alleles are suppressed) are in the JSON.",
+            ""]
+    return ["- Mass comparison: ran once as look 4; see the section below."], out
+
+
 def main():
+    global MASS_LINE
+    _ml, MASS_LINES = mass_section()
+    MASS_LINE = _ml[0]
     r1, r2, r3 = (load("results_run1_v1_inclusion.json"), load("results_run2_v2_inclusion.json"),
                   load("results_run3_v2_inclusion.json"))
     a = r3["all_plp"]
@@ -84,6 +134,7 @@ def main():
         "known class of P/LP records; this follows the frozen inclusion rule." % r3.get("microsatellite_records_by_classification"),
         "- Named alleles: " + "; ".join(named(k) for k in ("W1282X", "G542X", "R553X", "G551D", "F508del", "I507del")) + ".",
         "",
+        *MASS_LINES,
         "## Known gaps, not fixed (each would change counts and so needs a new, labelled look; recorded in `failures.jsonl`)",
         "- The whole-exon rule needs both range ends intronic; a deletion that ends in the 5' or 3' UTR is not banded by notation.",
         "- The intron rule reads only the start offset of a range.",
@@ -91,7 +142,7 @@ def main():
         "- The terms rule ignores unmapped terms when another band applies (done.md rule 5 is last in the order).",
         "",
         "## Not done / not claimed",
-        "- Mass comparison: **could_not_test** (no gnomAD extract; `gnomad` is manual access).",
+        MASS_LINE,
         "- No prediction row. Nothing about people, eligibility, treatment, or what a band means for response.",
         "- Not yet: a person's read; a review by a non-Anthropic model family (a local gemma4 attempt hit its output-token limit and produced nothing; two rounds were done by one Opus-family seat); a hand check "
         "of the window positions and of the remaining unparsable notations; a check of NM_000492.3 numbering on records that "
