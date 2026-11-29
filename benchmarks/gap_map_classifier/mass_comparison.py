@@ -49,6 +49,11 @@ def outside_export(tr, cdna):
     return int(b) < -EXPORT_FLANK
 
 
+def passes(g):
+    """Joint filter condition (Addendum 3b): the cap and coverage use variants passing the joint filter."""
+    return g is None or (g.get("Filters - joint") or "PASS") in ("PASS", "")
+
+
 def shares(recs, removed=frozenset()):
     """Band shares of count and of mass over recs minus removed uids, in percent."""
     use = [r for r in recs if r["uid"] not in removed]
@@ -62,6 +67,15 @@ def shares(recs, removed=frozenset()):
 def d_value(recs, removed=frozenset()):
     cnt, mas, _, tot = shares(recs, removed)
     return cnt["A"] - mas["A"] if tot else float("nan")
+
+
+def carried_by_single_record(recs, removed):
+    """Addendum 3b: True if removing any single record moves D across 15 points (every record is checked)."""
+    base = d_value(recs, removed)
+    if base != base:
+        return True
+    return any((d_value(recs, removed | {r["uid"]}) >= 15) != (base >= 15)
+               for r in recs if r["uid"] not in removed)
 
 
 def poisson(lam, rng):
@@ -86,7 +100,7 @@ def pct(xs, q):
 
 # ------------------------------------------------------------------ core
 
-def analyse(rows, gn_rows, tr, resamples=RESAMPLES):
+def analyse(rows, gn_rows, tr, resamples=RESAMPLES, fetched=None):
     """rows: list of dict(uid, title, cdna, band). gn_rows: list of csv dict rows from the gnomAD export."""
     by_id = {}
     for g in gn_rows:
@@ -96,7 +110,7 @@ def analyse(rows, gn_rows, tr, resamples=RESAMPLES):
     inc = {r["uid"] for r in rows}
     # integrity: gnomAD rows tagged P/LP by gnomAD itself must match an included uid... of the fetched set
     plp_ids = [vid for vid, gs in by_id.items() if any((g.get("ClinVar Germline Classification") or "") in PLP for g in gs)]
-    fetched = {r["uid"] for r in rows}  # included records are the fetched P/LP records that passed inclusion
+    fetched = set(fetched) if fetched is not None else set(inc)   # Addendum 3b: match against fetched uids
     matched = [v for v in plp_ids if v in fetched]
     match_rate = len(matched) / len(plp_ids) if plp_ids else 0.0
     out = {"gnomad_plp_tagged_rows": len(plp_ids), "gnomad_plp_tagged_matched_to_included": len(matched),
@@ -129,9 +143,9 @@ def analyse(rows, gn_rows, tr, resamples=RESAMPLES):
                 "rows_AN_below_half_of_max": low_an_rows, "their_summed_AF": low_an_af,
                 "non_PASS_joint_filter_rows_joined": sum(1 for r in recs if r["g"] and (r["g"].get("Filters - joint") or "PASS") not in ("PASS", ""))})
     # coverage: gnomAD P/LP-tagged mass outside the included set
-    cov_in = sum(r["mass"] for r in recs)
+    cov_in = sum(r["mass"] for r in recs if passes(r["g"]))
     cov_out = sum(float(gs[0].get("Allele Frequency") or 0) for vid, gs in by_id.items()
-                  if vid in plp_ids and vid not in inc)
+                  if vid in plp_ids and vid not in inc and passes(gs[0]))
     out["coverage"] = {"mass_of_included_records": cov_in, "mass_of_gnomad_PLP_tagged_outside_included_set": cov_out}
     # primary and concentration
     rem0 = frozenset({F508DEL_UID})
@@ -140,46 +154,67 @@ def analyse(rows, gn_rows, tr, resamples=RESAMPLES):
     cnt_p, mas_p, n_p, tot_p = shares(recs, rem0)
     out["F508del_included"] = {"n": n_i, "count_share": cnt_i, "mass_share": mas_i}
     out["F508del_removed_primary"] = {"n": n_p, "count_share": cnt_p, "mass_share": mas_p, "total_mass": tot_p}
+    if not any(r["uid"] == F508DEL_UID for r in recs):
+        raise Stop("the F508del record (uid %s) is not among the included records" % F508DEL_UID)
+    if not tot_p or n_p == 0:
+        raise Stop("no allele-frequency mass among the primary records; nothing to compare")
     base_d = d_value(recs, rem0)
     out["D_primary"] = base_d
+    diffs = [abs(r["mass"] - r["ac"] / r["an"]) for r in recs if r["g"] and r["an"]]
+    out["AF_column_vs_AC_over_AN_max_abs_diff"] = max(diffs) if diffs else 0.0
     top = sorted([r for r in recs if r["uid"] not in rem0], key=lambda r: -r["mass"])
     out["top10"] = [{"uid": r["uid"], "band": r["band"], "title": r["title"], "AF": r["mass"], "AC": r["ac"], "AN": r["an"]}
                     for r in top[:10]]
     loo = {r["uid"]: d_value(recs, rem0 | {r["uid"]}) for r in top[:5]}
     out["D_leave_one_out_top5"] = loo
     out["D_top_k_removed"] = {str(k): d_value(recs, rem0 | {r["uid"] for r in top[:k]}) for k in (1, 3, 5)}
-    carried = any((v >= 15) != (base_d >= 15) for v in loo.values())
+    # Addendum 3b: any single record, not only the top five
+    carried = carried_by_single_record(recs, rem0)
     out["carried_by_named_alleles"] = carried
+    out["carried_checked_records"] = len(top)
     # reading rule: remove top 5 from both sides
     rem5 = rem0 | {r["uid"] for r in top[:5]}
     cnt5, mas5, n5, tot5 = shares(recs, rem5)
-    out["reading_rule"] = {"removed_top5_plus_F508del": sorted(rem5), "A_count_share": cnt5["A"], "A_mass_share": mas5["A"],
-                           "abs_gap_points": abs(cnt5["A"] - mas5["A"]), "n": n5,
-                           "verdict": None if carried else ("within 10 points" if abs(cnt5["A"] - mas5["A"]) <= 10 else "more than 10 points apart")}
+    _, mas_pass, _, tot_pass = shares([r for r in recs if passes(r["g"])], rem0)
+    cap_share = mas_pass[bc.U] if tot_pass else float("nan")
     out["unclassified_mass_share_primary"] = mas_p[bc.U]
-    out["unclassified_cap_exceeded"] = mas_p[bc.U] > 15.0
+    out["unclassified_mass_share_primary_joint_filter_pass_only"] = cap_share
+    out["unclassified_cap_exceeded"] = bool(cap_share > 15.0)       # the cap uses variants passing the joint filter
+    if carried:
+        verdict = "not interpreted: carried by named alleles"
+    elif out["unclassified_cap_exceeded"]:
+        verdict = "not interpreted: unclassified-mass cap exceeded"
+    else:
+        verdict = "within 10 points" if abs(cnt5["A"] - mas5["A"]) <= 10 else "more than 10 points apart"
+    out["reading_rule"] = {"removed_top5_plus_F508del": sorted(rem5), "A_count_share": cnt5["A"], "A_mass_share": mas5["A"],
+                           "abs_gap_points": abs(cnt5["A"] - mas5["A"]), "n": n5, "verdict": verdict}
     # per ancestry
     groups = sorted({m.group(1) for k in (gn_rows[0].keys() if gn_rows else []) for m in [re.match(r"^Allele Count (.+)$", k)] if m})
-    per = {}
-    for gname in groups:
-        tot_ac = sum(float(r["g"].get("Allele Count " + gname) or 0) for r in recs if r["g"] and r["uid"] != F508DEL_UID)
-        if tot_ac < 20:
-            per[gname] = "too few alleles"
-            continue
-        m_by = {b: 0.0 for b in BANDS}
-        for r in recs:
-            if r["g"] and r["uid"] != F508DEL_UID:
+    def per_group(drop_f508):
+        per = {}
+        for gname in groups:
+            use_g = [r for r in recs if r["g"] and not (drop_f508 and r["uid"] == F508DEL_UID)]
+            tot_ac = sum(float(r["g"].get("Allele Count " + gname) or 0) for r in use_g)
+            if tot_ac < 20:
+                per[gname] = "too few alleles"
+                continue
+            m_by = {b: 0.0 for b in BANDS}
+            for r in use_g:
                 an = float(r["g"].get("Allele Number " + gname) or 0)
                 if an:
                     m_by[r["band"]] += float(r["g"].get("Allele Count " + gname) or 0) / an
-        t = sum(m_by.values())
-        per[gname] = {b: (100.0 * v / t if t else 0.0) for b, v in m_by.items()}
-    out["per_ancestry_mass_share_F508del_removed"] = per
+            t = sum(m_by.values())
+            per[gname] = {b: (100.0 * v / t if t else 0.0) for b, v in m_by.items()}
+        return per
+    out["per_ancestry_mass_share_F508del_removed"] = per_group(True)
+    out["per_ancestry_mass_share_F508del_included"] = per_group(False)
     # Poisson resample of allele counts (count share fixed)
     rng = random.Random(SEED)
     ds = []
     use = [r for r in recs if r["uid"] not in rem0]
     n_use = len(use)
+    if n_use == 0:
+        raise Stop("no records after removing F508del")
     a_count = 100.0 * sum(1 for r in use if r["band"] == "A") / n_use
     for _ in range(resamples):
         tot = a_mass = 0.0
@@ -191,6 +226,8 @@ def analyse(rows, gn_rows, tr, resamples=RESAMPLES):
                     a_mass += af
         ds.append(a_count - 100.0 * a_mass / tot if tot else float("nan"))
     ds = [x for x in ds if x == x]
+    if not ds:
+        raise Stop("every resample had zero mass")
     out["D_primary_poisson_interval_gnomad_count_error_only"] = {"low": pct(ds, 0.025), "high": pct(ds, 0.975),
                                                                  "resamples": len(ds), "seed": SEED}
     out["caveat"] = CAVEAT
@@ -218,12 +255,12 @@ def main():
     now = bc.tally(rows)
     if {k: now[k] for k in "ABC"} != {k: prev[k] for k in "ABC"} or now["total"] != prev["total"]:
         raise SystemExit("band tally differs from run 3; stopping")
-    gn = list(csv.DictReader(open(path, encoding="utf8", newline="")))
+    gn = list(csv.DictReader(open(path, encoding="utf-8-sig", newline="")))
     res = {"gnomad_file_sha256": sha, "gnomad_release": "v4.1.2 (from the file name)", "gnomad_rows": len(gn),
            "script_sha256": hashlib.sha256(open(__file__, "rb").read()).hexdigest(),
            "what": "allele-frequency mass of ClinVar CFTR P/LP records by band; not people, not CF cases"}
     try:
-        res.update(analyse(rows, gn, tr))
+        res.update(analyse(rows, gn, tr, fetched=set(records)))
         res["status"] = "ran"
     except Stop as e:
         res["status"] = "stopped"
@@ -231,7 +268,7 @@ def main():
     json.dump(res, open(os.path.join(HERE, "results", "mass_comparison_run4.json"), "w", encoding="utf8"), indent=2)
     print(json.dumps({k: v for k, v in res.items() if k in ("status", "stop_reason", "match_rate", "records",
                       "records_with_gnomad_row", "zero_mass_groups", "D_primary", "reading_rule", "carried_by_named_alleles",
-                      "unclassified_cap_exceeded")}, indent=1))
+                      "unclassified_cap_exceeded", "AF_column_vs_AC_over_AN_max_abs_diff")}, indent=1))
 
 
 if __name__ == "__main__":

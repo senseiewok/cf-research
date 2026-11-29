@@ -108,5 +108,82 @@ class T(unittest.TestCase):
         self.assertEqual(mc.poisson(0, rng), 0)
 
 
+
+class Fixes(unittest.TestCase):
+    """Round-1 review findings (cap and verdict, filter, carried over all records, stops)."""
+
+    def setUp(self):
+        self.tr = tr()
+
+    def big_unclassified(self, filt="PASS"):
+        r = rows()
+        g = gnomad() + [gn("9", 0.9, 90000, 100000, extra={"Filters - joint": filt})]
+        return r, g
+
+    def test_cap_exceeded_means_no_verdict(self):
+        r, g = self.big_unclassified()
+        res = mc.analyse(r, g, self.tr, resamples=10)
+        self.assertTrue(res["unclassified_cap_exceeded"])
+        self.assertTrue(res["reading_rule"]["verdict"].startswith("not interpreted"))
+
+    def test_cap_ignores_non_pass_rows(self):
+        r, g = self.big_unclassified(filt="AC0;RF")
+        res = mc.analyse(r, g, self.tr, resamples=10)
+        self.assertFalse(res["unclassified_cap_exceeded"])          # the only large unclassified row fails the filter
+        self.assertEqual(res["non_PASS_joint_filter_rows_joined"], 1)
+
+    def test_cap_not_exceeded_gives_a_verdict(self):
+        res = mc.analyse(rows(), gnomad(), self.tr, resamples=10)
+        self.assertFalse(res["unclassified_cap_exceeded"])
+        self.assertIn(res["reading_rule"]["verdict"], ("within 10 points", "more than 10 points apart")
+                      if not res["carried_by_named_alleles"] else ("not interpreted: carried by named alleles",))
+
+    def test_carried_checks_every_record(self):
+        # 10 band-A and 10 band-C records with equal mass: D = 50 - 50 = 0 ... build D just above 15 instead:
+        # count share A = 100*n_a/n ; mass share A = 100*m_a/m. Choose n=40 (23 A), mass A share 42.5% -> D = 57.5-42.5 = 15.0..
+        recs = [dict(uid="a%d" % i, band="A", mass=0.0, cdna="c.100C>T", title="t") for i in range(22)]
+        recs.append(dict(uid="a_big", band="A", mass=0.425, cdna="c.100C>T", title="t"))
+        recs += [dict(uid="c%d" % i, band="C", mass=0.0, cdna="c.500G>A", title="t") for i in range(16)]
+        recs.append(dict(uid="c_big", band="C", mass=0.575, cdna="c.500G>A", title="t"))
+        recs.append(dict(uid="7105", band="C", mass=0.5, cdna="c.1521_1523del", title="f"))
+        rem0 = frozenset({"7105"})
+        base = mc.d_value(recs, rem0)          # 23 A of 40 = 57.5 ; A mass 42.5 -> 15.0
+        self.assertAlmostEqual(base, 15.0, places=9)
+        # removing a zero-mass record (not in any top 5) moves count share across 15 -> must be flagged
+        self.assertTrue(mc.carried_by_single_record(recs, rem0))
+        # a case far from the line is not flagged
+        far = [dict(uid="a%d" % i, band="A", mass=0.0, cdna="c.100C>T", title="t") for i in range(20)] + \
+              [dict(uid="c1", band="C", mass=1.0, cdna="c.500G>A", title="t"), dict(uid="c2", band="C", mass=1.0, cdna="c.500G>A", title="t"), dict(uid="7105", band="C", mass=0.5, cdna="c.1521_1523del", title="f")]
+        self.assertFalse(mc.carried_by_single_record(far, rem0))
+
+    def test_missing_f508del_stops(self):
+        r = [x for x in rows() if x["uid"] != "7105"]
+        g = [x for x in gnomad() if x["ClinVar Variation ID"] != "7105"]
+        with self.assertRaises(mc.Stop):
+            mc.analyse(r, g, self.tr, resamples=10)
+
+    def test_zero_mass_stops(self):
+        g = [gn("1", 0, 0, 100000), gn("2", 0, 0, 100000), gn("7105", 0.7, 70000, 100000)]
+        with self.assertRaises(mc.Stop):
+            mc.analyse(rows(), g, self.tr, resamples=10)
+
+    def test_integrity_matches_fetched_not_only_included(self):
+        # a P/LP-tagged gnomAD row whose record was fetched but excluded must still count as matched
+        g = gnomad() + [gn("555", 1e-5, 1, 100000)]
+        res = mc.analyse(rows(), g, self.tr, resamples=10, fetched={r["uid"] for r in rows()} | {"555"})
+        self.assertEqual(res["match_rate"], 1.0)
+
+    def test_af_column_consistency_reported(self):
+        res = mc.analyse(rows(), gnomad(), self.tr, resamples=10)
+        self.assertLess(res["AF_column_vs_AC_over_AN_max_abs_diff"], 1e-9)
+        if PLANTED:
+            self.assertGreater(res["AF_column_vs_AC_over_AN_max_abs_diff"], 1.0)
+
+    def test_poisson_normal_branch_mean(self):
+        rng = random.Random(3)
+        xs = [mc.poisson(100.0, rng) for _ in range(20000)]
+        self.assertAlmostEqual(sum(xs) / len(xs), 100.0, delta=0.5)
+
+
 if __name__ == "__main__":
     unittest.main()

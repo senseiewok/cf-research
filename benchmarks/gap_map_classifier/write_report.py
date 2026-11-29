@@ -35,29 +35,41 @@ def mass_section():
         "|-|-|-|-|-|"]
     for b, lab in (("A", "A, predicted no protein"), ("B", "B, overlap"), ("C", "C, makes protein"), ("unclassified", "Unclassified")):
         out.append("| %s | %s | %s | %s | %s |" % (lab, f(cp[b]), f(mp[b]), f(ci[b]), f(mi[b])))
-    top = "; ".join("%s %s AF %.5f" % (t["band"], t["title"].split(":", 1)[-1][:40], t["AF"]) for t in m["top10"][:4])
-    out += ["",
-            "**The unclassified-mass cap is %s** (unclassified mass share %.1f%%, cap 15%%). %s" % (
-                "EXCEEDED" if m["unclassified_cap_exceeded"] else "not exceeded", m["unclassified_mass_share_primary"],
-                "By the pre-registered rule the shares are reported and **not interpreted**; the reading rule's output below is "
-                "shown only as computed." if m["unclassified_cap_exceeded"] else ""),
+    top = "; ".join("%s %s AF %.5f (AC %d of AN %d)" % (t["band"], t["title"].split(":", 1)[-1][:44], t["AF"], t["AC"], t["AN"])
+                    for t in m["top10"])
+    rr = m["reading_rule"]
+    interpreted = rr["verdict"] in ("within 10 points", "more than 10 points apart")
+    if m["unclassified_cap_exceeded"]:
+        cap_txt = ("**The unclassified-mass cap is EXCEEDED** (unclassified mass share %.1f%% of variants passing the joint filter, "
+                   "cap 15%%): by the pre-registered rule the shares are reported and **not interpreted**."
+                   % m["unclassified_mass_share_primary_joint_filter_pass_only"])
+    else:
+        cap_txt = "The unclassified-mass cap is not exceeded (%.1f%%, cap 15%%)." % m["unclassified_mass_share_primary_joint_filter_pass_only"]
+    out += ["", cap_txt,
+            "Scope: the cap and the coverage figure refer to variants inside the export window that pass the joint filter. "
+            "Records excluded by the frozen object-type rule (for example the repeat-notation I507del and the 5T tract) are on neither side of the table.",
             "Largest mass contributors (F508del removed): %s." % top,
             "D (count share minus mass share, Band A, F508del removed) = %.1f points; leave-one-out for the top 5: %s; with the top k removed (k=1,3,5): %s. "
-            "Carried by named alleles (a single record moves D across 15 points): %s." % (
+            "Carried by named alleles (removing any one of %d records moves D across 15 points): %s." % (
                 m["D_primary"], {k: round(v, 1) for k, v in m["D_leave_one_out_top5"].items()},
-                {k: round(v, 1) for k, v in m["D_top_k_removed"].items()}, m["carried_by_named_alleles"]),
-            "Reading rule as computed (top 5 plus F508del removed from both sides, n=%d): Band A count share %.1f%%, mass share %.1f%%, "
-            "gap %.1f points; verdict string: %s. Not interpreted because the cap was exceeded on the primary set." % (
-                m["reading_rule"]["n"], m["reading_rule"]["A_count_share"], m["reading_rule"]["A_mass_share"],
-                m["reading_rule"]["abs_gap_points"], m["reading_rule"]["verdict"]),
-            "Poisson resample of gnomAD allele counts (count share fixed; gnomAD counting error only, not a confidence interval): "
+                {k: round(v, 1) for k, v in m["D_top_k_removed"].items()}, m["carried_checked_records"], m["carried_by_named_alleles"]),
+            "Reading rule (top 5 plus F508del removed from both sides, n=%d): Band A count share %.1f%%, mass share %.1f%%, gap %.1f points. %s" % (
+                rr["n"], rr["A_count_share"], rr["A_mass_share"], rr["abs_gap_points"],
+                ("Verdict: " + rr["verdict"] + "." if interpreted else "No verdict (%s)." % rr["verdict"])),
+            "Sampling error in gnomAD counts only (Poisson resample of allele counts, count share fixed; not a confidence interval): "
             "D %.1f to %.1f." % (m["D_primary_poisson_interval_gnomad_count_error_only"]["low"],
                                  m["D_primary_poisson_interval_gnomad_count_error_only"]["high"]),
-            "Join: %d of %d gnomAD rows tagged P/LP by gnomAD matched an included record (%.1f%%); %d of %d included records have a gnomAD row. "
+            "Join: %d of %d gnomAD rows tagged P/LP by gnomAD matched a fetched record (%.1f%%); %d of %d included records have a gnomAD row. "
             "Records without a gnomAD row: %s. gnomAD's ClinVar tags are a snapshot from an earlier ClinVar release than the 2026-11-29 fetch." % (
                 m["gnomad_plp_tagged_matched_to_included"], m["gnomad_plp_tagged_rows"], 100 * m["match_rate"],
                 m["records_with_gnomad_row"], m["records"], m["zero_mass_groups"]),
-            "Per-ancestry shares (F508del removed; groups with fewer than 20 included alleles are suppressed) are in the JSON.",
+            "Coverage (variants passing the joint filter): mass of included records %.5f; mass of gnomAD P/LP-tagged records outside the included set %.5f. "
+            "Rows joined with Allele Number under half the maximum: %d (summed AF %.5f). Joined rows not passing the joint filter: %d. "
+            "Largest gap between the exported Allele Frequency and AC/AN: %.2e." % (
+                m["coverage"]["mass_of_included_records"], m["coverage"]["mass_of_gnomad_PLP_tagged_outside_included_set"],
+                m["rows_AN_below_half_of_max"], m["their_summed_AF"], m["non_PASS_joint_filter_rows_joined"],
+                m["AF_column_vs_AC_over_AN_max_abs_diff"]),
+            "Per-ancestry shares (groups with fewer than 20 included alleles are suppressed), F508del removed and included, are in the JSON.",
             ""]
     return ["- Mass comparison: ran once as look 4; see the section below."], out
 

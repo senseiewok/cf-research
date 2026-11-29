@@ -2,11 +2,11 @@
   "gnomad_file_sha256": "e657edd598a2cfd6fcc6615dc3fbc8815e040d1555190839b40b585fc2467e13",
   "gnomad_release": "v4.1.2 (from the file name)",
   "gnomad_rows": 5883,
-  "script_sha256": "595c0d756122191ef6be2412c043ac2904a39f5add2f2fba3cef18d5fc1f3c0a",
+  "script_sha256": "f53cfba78838c7fa68bdf106b687144685ed2d82e5f8832d22f49cc3e786a09b",
   "what": "allele-frequency mass of ClinVar CFTR P/LP records by band; not people, not CF cases",
   "gnomad_plp_tagged_rows": 433,
-  "gnomad_plp_tagged_matched_to_included": 424,
-  "match_rate": 0.9792147806004619,
+  "gnomad_plp_tagged_matched_to_included": 433,
+  "match_rate": 1.0,
   "records": 1491,
   "records_with_gnomad_row": 425,
   "zero_mass_groups": {
@@ -18,7 +18,7 @@
   "their_summed_AF": 0,
   "non_PASS_joint_filter_rows_joined": 1,
   "coverage": {
-    "mass_of_included_records": 0.04784450695724339,
+    "mass_of_included_records": 0.04784382087914026,
     "mass_of_gnomad_PLP_tagged_outside_included_set": 0.00022875062801575976
   },
   "F508del_uid_in_records": true,
@@ -54,6 +54,7 @@
     "total_mass": 0.035913252615673484
   },
   "D_primary": 64.07373677134447,
+  "AF_column_vs_AC_over_AN_max_abs_diff": 0.0,
   "top10": [
     {
       "uid": "242535",
@@ -149,6 +150,10 @@
     "5": 18.93706281497183
   },
   "carried_by_named_alleles": false,
+  "carried_checked_records": 1490,
+  "unclassified_mass_share_primary": 81.81748294960704,
+  "unclassified_mass_share_primary_joint_filter_pass_only": 81.81904600089848,
+  "unclassified_cap_exceeded": true,
   "reading_rule": {
     "removed_top5_plus_F508del": [
       "242535",
@@ -162,10 +167,8 @@
     "A_mass_share": 52.039368161459144,
     "abs_gap_points": 18.93706281497183,
     "n": 1485,
-    "verdict": "more than 10 points apart"
+    "verdict": "not interpreted: unclassified-mass cap exceeded"
   },
-  "unclassified_mass_share_primary": 81.81748294960704,
-  "unclassified_cap_exceeded": true,
   "per_ancestry_mass_share_F508del_removed": {
     "Admixed American": {
       "A": 14.993475430284889,
@@ -226,6 +229,68 @@
       "B": 1.017784650463402,
       "C": 24.877801833033235,
       "unclassified": 56.79397918038794
+    }
+  },
+  "per_ancestry_mass_share_F508del_included": {
+    "Admixed American": {
+      "A": 12.149716055419628,
+      "B": 0.24356857712925345,
+      "C": 30.094397704402546,
+      "unclassified": 57.51231766304856
+    },
+    "African/African American": {
+      "A": 4.305488755853797,
+      "B": 0.019946555944502207,
+      "C": 7.144386468191741,
+      "unclassified": 88.53017822000997
+    },
+    "Amish": {
+      "A": 0.0,
+      "B": 0.0,
+      "C": 2.381589510302381,
+      "unclassified": 97.61841048969762
+    },
+    "Ashkenazi Jewish": {
+      "A": 30.627963967169126,
+      "B": 0.0,
+      "C": 19.238971471040735,
+      "unclassified": 50.13306456179014
+    },
+    "East Asian": {
+      "A": 28.48333679934117,
+      "B": 9.557742381440313,
+      "C": 28.63223481005471,
+      "unclassified": 33.32668600916381
+    },
+    "European (Finnish)": {
+      "A": 6.58690895410737,
+      "B": 0.04571681159111435,
+      "C": 12.187218391823679,
+      "unclassified": 81.18015584247783
+    },
+    "European (non-Finnish)": {
+      "A": 4.250893446567933,
+      "B": 0.4113256287113335,
+      "C": 36.29059443788895,
+      "unclassified": 59.04718648683178
+    },
+    "Middle Eastern": {
+      "A": 5.6546421956349535,
+      "B": 3.7572147169492354,
+      "C": 27.705130584109003,
+      "unclassified": 62.883012503306816
+    },
+    "Remaining": {
+      "A": 6.662968528106813,
+      "B": 0.4230735005911443,
+      "C": 28.05189906455984,
+      "unclassified": 64.8620589067422
+    },
+    "South Asian": {
+      "A": 14.296139143001891,
+      "B": 0.8405560887793152,
+      "C": 37.95895718904752,
+      "unclassified": 46.904347579171265
     }
   },
   "D_primary_poisson_interval_gnomad_count_error_only": {
