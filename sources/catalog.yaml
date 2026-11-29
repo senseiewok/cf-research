@@ -5559,3 +5559,29 @@ sources:
       copy or the article's tables or figures. Counts and year range differ
       between the record (1,092 formulations, 2010-2024), the paper and the
       site; unverified.
+  - id: toledano-2024-readthrough-supp
+    title: Supplementary Tables of Toledano, Supek and Lehner 2024 (readthrough measurements)
+    publisher: Springer Nature (Nature Genetics)
+    kind: dataset
+    access: manual
+    landing_page: https://www.nature.com/articles/s41588-024-01878-5
+    terms_url: https://www.nature.com/articles/s41588-024-01878-5
+    reference_doi: 10.1038/s41588-024-01878-5
+    claim_label: unverified
+    notes: >-
+      Workbook 41588_2024_1878_MOESM4_ESM.xlsx, 10,227,370 bytes, lab-computed
+      SHA-256 83b4661d839e7450abb3a4266a0dc7e94260fd100f9a6efcc6e2bd77683a5b64,
+      downloaded 2026-11-28 from static-content.springer.com with the
+      maintainer's permission into git-ignored sources/downloads/toledano-2024/;
+      access remains manual. The article page, as read by the lead in a browser
+      on 2026-11-28, states it is Open Access under the Creative Commons
+      Attribution 4.0 International License and that all readthrough
+      measurements are in Supplementary Tables 3 and 11; the page gives no
+      separate licence line for the supplementary files. Not read by a person;
+      claim_label stays unverified until then. Admitted 2026-11-28 by a council
+      the maintainer delegated to, not by the maintainer reading the licence.
+      Limits: use Supplementary Table 3 for the CFTR readthrough context test
+      only; publish derived summary numbers with attribution, a link to the
+      licence and a note of changes made; never publish per-variant values or
+      redistribute the workbook. Readthrough is measured in reporter cells, not
+      airway cells.

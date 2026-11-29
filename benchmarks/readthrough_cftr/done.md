@@ -99,3 +99,17 @@ python benchmarks/readthrough_cftr/readthrough_cftr.py audit --workbook <path>
 python benchmarks/readthrough_cftr/independent_audit.py --check
 python benchmarks/readthrough_cftr/run_evaluation.py --workbook <path> --out <summary.json>   # lead only, after this file is committed
 ```
+
+## Results (appended 2026-11-28 after the pre-registered run; nothing above this line was edited)
+
+Run once with `run_evaluation.py` on the real workbook after the pre-registration was committed (look count 1). Verdict: **inconclusive**.
+
+- Spearman on the CFTR identifiers: model 0.651, baseline 0.598. Difference (model minus baseline) +0.053, 95% paired percentile bootstrap interval [-0.070, +0.182] (10,000 resamples, seed 20261129, none skipped). The interval includes 0, so the data neither support nor refute that extended context helps for CFTR in this reporter system. The point estimate favours the model, which is not a finding by itself.
+- Units: 74 CFTR identifiers had all eight treated values and entered the test, not the 76 named in the prediction. Two identifiers lacked a full set, which the pre-registered rule excludes. 74 is above the 60 floor, so the test ran. 5,003 training identifiers remained after the leakage rule.
+- Baseline predictions are nearly all tied (the tool reports a tied share of 0.986, because the baseline has only a few distinct values); model predictions had no ties.
+- Ridge: lambda 10 for the model and 1 for the baseline; grouped cross-validated mean squared error 0.210 for the model, 0.257 for the baseline, 0.557 for an intercept-only model. The sanity floor passed (baseline gain 54%).
+- Controls: alignment 1 of 5,837 measured rows failed (0.017%); the leakage audit passed (369 training rows dropped for a shared 12-mer, none with a CFTR or ABCC7 label or a CFTR key); the shuffled-label control found a supported interval in 4.5% of 200 shuffles and the model ahead on the point estimate in 60%; the independent audit and the unit tests passed before the run.
+- Secondary, descriptive only: no single drug is distinguishable from 0 after Holm correction (smallest adjusted p 0.60); mean-treated minus Untreated difference +0.069, interval [-0.054, +0.195]; Untreated difference -0.092, interval [-0.228, +0.040]. Untreated is not a gate.
+- Repeated CFTR identifiers: 7 identifiers appear more than once and all 7 disagree between their repeats, by a mean of 1.10 and a maximum of 1.97 standardized units. That is large next to the effect being tested and is one more reason the interval is wide.
+
+Not a result yet: no person outside the agent loop has read this. Per-variant values are not published; the derived summary is not stored in the repository.
