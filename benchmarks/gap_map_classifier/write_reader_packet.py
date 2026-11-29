@@ -60,7 +60,7 @@ def main():
     ]
     for i, t in enumerate(m["top10"], 1):
         lines.append("| %d | [%s](https://www.ncbi.nlm.nih.gov/clinvar/variation/%s/) | %s (%s) | %.5f (%d of %d) |" % (
-            i, (t["title"] or "").split(":", 1)[-1][:60].replace("[", "\[").replace("]", "\]"), t["uid"], t["band"], BAND_WORDS.get(t["band"], ""), t["AF"], t["AC"], t["AN"]))
+            i, (t["title"] or "").split(":", 1)[-1][:60].replace("[", "\\[").replace("]", "\\]"), t["uid"], t["band"], BAND_WORDS.get(t["band"], ""), t["AF"], t["AC"], t["AN"]))
     lines += [
         "",
         "The first record carries %.0f%% of the weight in the table with F508del removed. We have a web snippet, which we have not checked, that says ClinVar lists it "
