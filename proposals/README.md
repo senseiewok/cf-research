@@ -76,3 +76,4 @@ repositories (`cf-lab`, `cf-skills`, `.ai`) wait for a maintainer decision befor
 | --- | --- | --- |
 | [`2026-10-04-implementation-packet.md`](2026-10-04-implementation-packet.md) | Task packet: apply the 2026-10-04 registry-access research to the workspace | superseded by `2026-10-04-finalize-packet |
 | [`2026-10-15-t0130-trial-atlas-decomposition.md`](2026-10-15-t0130-trial-atlas-decomposition.md) | Proposal: Decomposing Oversized Flagship Task T-0130 into Bounded Sentinel Tasks | superseded (by `proposals/2026-10-16-trial-endpoint-atlas-decomposition |
+| [`2026-11-29-source-admission-packet.md`](2026-11-29-source-admission-packet.md) | Proposal: Source Admission Packet for the Readthrough Atlas, LNPDB and LNP Atlas (with the CFTR Deep Scan Sign-off Status) | proposed |
