@@ -1,0 +1,97 @@
+{
+  "what": "counts of ClinVar CFTR P/LP records (variants); not people, not allele frequency",
+  "manifest": {
+    "fetched_on_local": "2026-11-29",
+    "esearch_term": "CFTR[gene] AND (\"pathogenic\"[clinsig] OR \"likely pathogenic\"[clinsig])",
+    "uid_count": 2322,
+    "uid_list_sha256": "deb7aac46358e006f0085aaafc812c8bf898f31816627232f38a0cee7fb9b51b",
+    "transcript_sha256": "9f3e3e5ef13b2767f3940b35c2db6b331a4c1247150a13bc6d2ca1ec6f48deef",
+    "fetch_script_sha256": "d6f3665edf98ef3c6855753f84054664cadb1f6f9efaabf48eef7716da1c1fe0"
+  },
+  "script_sha256": {
+    "band_classifier.py": "c8851303531d60949cb78b940d23d7a7dd50c14d75786c67c08f73f5a678fcf9",
+    "run_classification.py": "65dd0ae0347c20fc737a25a5fc562124c9c396bac12957a95bf0c9c6ddd92e06",
+    "test_band_classifier.py": "3538d54e6fa88cd1db7682c7837d4a8f26d4c991c1814237520790c886cbbb37"
+  },
+  "records_fetched": 2322,
+  "excluded": {
+    "no c. change on NM_000492.4": 518,
+    "classification not P/LP: Conflicting classifications of pathogenicity": 285,
+    "classification not P/LP: Uncertain significance": 280,
+    "object type: Microsatellite": 33,
+    "classification not P/LP: Pathogenic; drug response": 17,
+    "classification not P/LP: drug response": 10,
+    "classification not P/LP: Benign/Likely benign": 10,
+    "classification not P/LP: Likely benign": 4,
+    "classification not P/LP: Benign": 4,
+    "object type: Haplotype": 3,
+    "classification not P/LP: not provided": 2,
+    "classification not P/LP: Pathogenic/Likely pathogenic; other": 1,
+    "classification not P/LP: ": 1
+  },
+  "all_plp": {
+    "A": 816,
+    "B": 37,
+    "C": 293,
+    "unclassified": 8,
+    "unclassified_by_reason": {
+      "multi-term": 7,
+      "unparsable c. change": 1
+    },
+    "total": 1154
+  },
+  "criteria_provided_only": {
+    "A": 643,
+    "B": 34,
+    "C": 195,
+    "unclassified": 6,
+    "unclassified_by_reason": {
+      "multi-term": 5,
+      "unparsable c. change": 1
+    },
+    "total": 878
+  },
+  "in_last_junction_window": [
+    "c.4199del",
+    "c.4201G>T",
+    "c.4223_4230del",
+    "c.4225G>T",
+    "c.4230C>A",
+    "c.4231C>T",
+    "c.4231del",
+    "c.4234C>T",
+    "c.4251del",
+    "c.4252G>T",
+    "c.4252del",
+    "c.4252dup",
+    "c.4262T>A",
+    "c.4262_4263del",
+    "c.4267C>T",
+    "c.4272C>A",
+    "c.4272C>G",
+    "c.4273_4274del",
+    "c.4280T>C",
+    "c.4297G>T",
+    "c.4303dup",
+    "c.4307_4320del",
+    "c.4312del",
+    "c.4315C>T",
+    "c.4325del",
+    "c.4329del",
+    "c.4340del",
+    "c.4345_*486delinsTTG",
+    "c.4358_4362del",
+    "c.4364C>A",
+    "c.4364C>G",
+    "c.4374dup",
+    "c.4378_4429del",
+    "c.4387_4388del",
+    "c.4389del",
+    "c.4400_*34del",
+    "c.4400del",
+    "c.4408G>T",
+    "c.4417G>T",
+    "c.4426C>T"
+  ],
+  "mass_comparison": "could_not_test (no gnomAD extract supplied; gnomad is manual access)"
+}

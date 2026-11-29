@@ -57,3 +57,7 @@ People with CF, cases, how common any variant is, eligibility, treatment or pric
 
 ## Failure log
 `failures.jsonl` in this folder, one line per attempt that did not work.
+
+## Addendum 1 (2026-11-29, written after run 1 and before run 2; the original text above is unchanged)
+Run 1 (look 1) used the frozen inclusion rule and produced a table with a known inclusion defect (see `failures.jsonl`): records titled under `NM_000492.3`, and records with an empty `cdna_change`, were excluded, including F508del. Run 1 is kept at `results/results_run1_v1_inclusion.json`, labelled "defective inclusion; not a usable table".
+Run 2 (look 2) changes **only the inclusion step**: accept any `NM_000492.` version in the title; take the c. change from `variation_set[0].cdna_change`, and if that is empty, from the title (`:c.` up to the first space). Bands, terms, window, classes, positions and controls are unchanged. Transcript caveat: c. numbering of NM_000492.3 is assumed equal to NM_000492.4 (same CDS); this is checked, not assumed, by an independent test: for every included single-nucleotide change inside the CDS with a protein position in the title, the codon number ceil(c/3) must equal that protein position, and the mismatch count is reported. If mismatches exceed 1% of tested records, run 2 is reported as unreliable. Both runs are reported; run 2 is look 2 and is not described as a first look. The change was decided from the cause of the defect, not from any band count.
