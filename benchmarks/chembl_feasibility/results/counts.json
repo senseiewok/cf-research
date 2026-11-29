@@ -1,0 +1,2990 @@
+{
+ "target": "CHEMBL4051",
+ "script": "count_look.py",
+ "chembl_release": "ChEMBL_37",
+ "documents": {
+  "CHEMBL1139397": {
+   "doc_type": "PUBLICATION",
+   "journal": "Bioorg Med Chem",
+   "year": 2008,
+   "first_author": "Sonawane ND"
+  },
+  "CHEMBL1143534": {
+   "doc_type": "PUBLICATION",
+   "journal": "Bioorg Med Chem Lett",
+   "year": 2005,
+   "first_author": "Hirth BH"
+  },
+  "CHEMBL1144813": {
+   "doc_type": "PUBLICATION",
+   "journal": "Bioorg Med Chem Lett",
+   "year": 2008,
+   "first_author": "Yoo CL"
+  },
+  "CHEMBL1145498": {
+   "doc_type": "PUBLICATION",
+   "journal": "Proc Natl Acad Sci U S A",
+   "year": 2007,
+   "first_author": "Fedorov O"
+  },
+  "CHEMBL1148470": {
+   "doc_type": "PUBLICATION",
+   "journal": "J Med Chem",
+   "year": 2004,
+   "first_author": "Marivingt-Mounir C"
+  },
+  "CHEMBL1155125": {
+   "doc_type": "PUBLICATION",
+   "journal": "Bioorg Med Chem Lett",
+   "year": 2008,
+   "first_author": "Al-Nakkash L"
+  },
+  "CHEMBL1158533": {
+   "doc_type": "PUBLICATION",
+   "journal": "J Med Chem",
+   "year": 2010,
+   "first_author": "Ye L"
+  },
+  "CHEMBL1221227": {
+   "doc_type": "PUBLICATION",
+   "journal": "J Med Chem",
+   "year": 2009,
+   "first_author": "Tradtrantip L"
+  },
+  "CHEMBL1777708": {
+   "doc_type": "PUBLICATION",
+   "journal": "Eur J Med Chem",
+   "year": 2011,
+   "first_author": "Renard BL"
+  },
+  "CHEMBL1828512": {
+   "doc_type": "PUBLICATION",
+   "journal": "J Med Chem",
+   "year": 2011,
+   "first_author": "Snyder DS"
+  },
+  "CHEMBL1949595": {
+   "doc_type": "PUBLICATION",
+   "journal": "Bioorg Med Chem Lett",
+   "year": 2012,
+   "first_author": "Davison HR"
+  },
+  "CHEMBL2016518": {
+   "doc_type": "PUBLICATION",
+   "journal": "J Med Chem",
+   "year": 2012,
+   "first_author": "Knapp JM"
+  },
+  "CHEMBL2069261": {
+   "doc_type": "PUBLICATION",
+   "journal": "Bioorg Med Chem",
+   "year": 2012,
+   "first_author": "Donald MB"
+  },
+  "CHEMBL2384965": {
+   "doc_type": "PUBLICATION",
+   "journal": "ACS Med Chem Lett",
+   "year": 2013,
+   "first_author": "Snyder DS"
+  },
+  "CHEMBL3297677": {
+   "doc_type": "PUBLICATION",
+   "journal": "Eur J Med Chem",
+   "year": 2014,
+   "first_author": "Boucherle B"
+  },
+  "CHEMBL3351502": {
+   "doc_type": "PUBLICATION",
+   "journal": "Eur J Med Chem",
+   "year": 2014,
+   "first_author": "Singh M"
+  },
+  "CHEMBL3352116": {
+   "doc_type": "PUBLICATION",
+   "journal": "J Med Chem",
+   "year": 2014,
+   "first_author": "Lowe JA."
+  },
+  "CHEMBL3352164": {
+   "doc_type": "PUBLICATION",
+   "journal": "J Med Chem",
+   "year": 2014,
+   "first_author": "Hadida S"
+  },
+  "CHEMBL3352347": {
+   "doc_type": "PUBLICATION",
+   "journal": "Bioorg Med Chem Lett",
+   "year": 2014,
+   "first_author": "Ye L"
+  },
+  "CHEMBL3352726": {
+   "doc_type": "PUBLICATION",
+   "journal": "J Med Chem",
+   "year": 2014,
+   "first_author": "Coffman KC"
+  },
+  "CHEMBL3596188": {
+   "doc_type": "PUBLICATION",
+   "journal": "Eur J Med Chem",
+   "year": 2015,
+   "first_author": "Pesce E"
+  },
+  "CHEMBL3745695": {
+   "doc_type": "PUBLICATION",
+   "journal": "J Med Chem",
+   "year": 2015,
+   "first_author": "Pesci E"
+  },
+  "CHEMBL3880412": {
+   "doc_type": "PATENT",
+   "journal": null,
+   "year": 2009,
+   "first_author": ""
+  },
+  "CHEMBL3997791": {
+   "doc_type": "PUBLICATION",
+   "journal": "J Med Chem",
+   "year": 2017,
+   "first_author": "Lee S"
+  },
+  "CHEMBL4007437": {
+   "doc_type": "PUBLICATION",
+   "journal": "J Med Chem",
+   "year": 2017,
+   "first_author": "Son JH"
+  },
+  "CHEMBL4020819": {
+   "doc_type": "PUBLICATION",
+   "journal": "J Med Chem",
+   "year": 2018,
+   "first_author": "Wang X"
+  },
+  "CHEMBL4024762": {
+   "doc_type": "PUBLICATION",
+   "journal": "J Med Chem",
+   "year": 2018,
+   "first_author": "Van der Plas SE"
+  },
+  "CHEMBL4145449": {
+   "doc_type": "PUBLICATION",
+   "journal": "Eur J Med Chem",
+   "year": 2018,
+   "first_author": "Liessi N"
+  },
+  "CHEMBL4145658": {
+   "doc_type": "PUBLICATION",
+   "journal": "ACS Med Chem Lett",
+   "year": 2018,
+   "first_author": "Kargbo RB."
+  },
+  "CHEMBL4229502": {
+   "doc_type": "PUBLICATION",
+   "journal": "Bioorg Med Chem",
+   "year": 2018,
+   "first_author": "Phainuphong P"
+  },
+  "CHEMBL4312040": {
+   "doc_type": "PUBLICATION",
+   "journal": "ACS Med Chem Lett",
+   "year": 2019,
+   "first_author": "Scanio MJC"
+  },
+  "CHEMBL4364316": {
+   "doc_type": "PUBLICATION",
+   "journal": "Eur J Med Chem",
+   "year": 2019,
+   "first_author": "Span\u00f2 V"
+  },
+  "CHEMBL4431371": {
+   "doc_type": "PUBLICATION",
+   "journal": "ACS Med Chem Lett",
+   "year": 2016,
+   "first_author": "Abdel-Magid AF."
+  },
+  "CHEMBL4507262": {
+   "doc_type": "DATASET",
+   "journal": null,
+   "year": 2021,
+   "first_author": "SGC Frankfurt"
+  },
+  "CHEMBL4665741": {
+   "doc_type": "PUBLICATION",
+   "journal": "Bioorg Med Chem Lett",
+   "year": 2020,
+   "first_author": "Pesce E"
+  },
+  "CHEMBL4706592": {
+   "doc_type": "PUBLICATION",
+   "journal": "Eur J Med Chem",
+   "year": 2020,
+   "first_author": "Parodi A"
+  },
+  "CHEMBL4725414": {
+   "doc_type": "PUBLICATION",
+   "journal": "J Med Chem",
+   "year": 2020,
+   "first_author": "Brindani N"
+  },
+  "CHEMBL4732073": {
+   "doc_type": "PUBLICATION",
+   "journal": "Eur J Med Chem",
+   "year": 2021,
+   "first_author": "Son JH"
+  },
+  "CHEMBL4765267": {
+   "doc_type": "PUBLICATION",
+   "journal": "Eur J Med Chem",
+   "year": 2020,
+   "first_author": "Froux L"
+  },
+  "CHEMBL4765492": {
+   "doc_type": "PUBLICATION",
+   "journal": "J Med Chem",
+   "year": 2021,
+   "first_author": "Van der Plas SE"
+  },
+  "CHEMBL4819023": {
+   "doc_type": "PUBLICATION",
+   "journal": "Eur J Med Chem",
+   "year": 2021,
+   "first_author": "Orro A"
+  },
+  "CHEMBL5036320": {
+   "doc_type": "PUBLICATION",
+   "journal": "J Med Chem",
+   "year": 2021,
+   "first_author": "Grand DL"
+  },
+  "CHEMBL5113380": {
+   "doc_type": "PUBLICATION",
+   "journal": "Eur J Med Chem",
+   "year": 2022,
+   "first_author": "Jiang X"
+  },
+  "CHEMBL5113437": {
+   "doc_type": "PUBLICATION",
+   "journal": "Bioorg Med Chem Lett",
+   "year": 2022,
+   "first_author": "Scanio MJC"
+  },
+  "CHEMBL5126647": {
+   "doc_type": "PUBLICATION",
+   "journal": "ACS Med Chem Lett",
+   "year": 2022,
+   "first_author": "Sabnis RW."
+  },
+  "CHEMBL5209897": {
+   "doc_type": "DATASET",
+   "journal": null,
+   "year": 2023,
+   "first_author": "EUbOPEN"
+  },
+  "CHEMBL5210121": {
+   "doc_type": "DATASET",
+   "journal": null,
+   "year": 2023,
+   "first_author": "EUbOPEN"
+  },
+  "CHEMBL5212743": {
+   "doc_type": "DATASET",
+   "journal": null,
+   "year": 2023,
+   "first_author": "EUbOPEN"
+  },
+  "CHEMBL5230114": {
+   "doc_type": "PUBLICATION",
+   "journal": "Eur J Med Chem",
+   "year": 2020,
+   "first_author": "Span\u00f2 V"
+  },
+  "CHEMBL5316288": {
+   "doc_type": "PUBLICATION",
+   "journal": "J Med Chem",
+   "year": 2023,
+   "first_author": "Kim BY"
+  },
+  "CHEMBL5331057": {
+   "doc_type": "PUBLICATION",
+   "journal": "Eur J Med Chem",
+   "year": 2022,
+   "first_author": "Gu J"
+  },
+  "CHEMBL5335845": {
+   "doc_type": "PUBLICATION",
+   "journal": "J Med Chem",
+   "year": 2024,
+   "first_author": "Pizzonero M"
+  },
+  "CHEMBL5346963": {
+   "doc_type": "PUBLICATION",
+   "journal": "J Med Chem",
+   "year": 2023,
+   "first_author": "Brusa I"
+  },
+  "CHEMBL5356990": {
+   "doc_type": "PUBLICATION",
+   "journal": "RSC Med Chem",
+   "year": 2023,
+   "first_author": "Wu J"
+  },
+  "CHEMBL5505953": {
+   "doc_type": "PUBLICATION",
+   "journal": "Eur J Med Chem",
+   "year": 2024,
+   "first_author": "Jiang W"
+  },
+  "CHEMBL5523680": {
+   "doc_type": "PUBLICATION",
+   "journal": "Eur J Med Chem",
+   "year": 2024,
+   "first_author": "Cao L"
+  },
+  "CHEMBL5576150": {
+   "doc_type": "PUBLICATION",
+   "journal": "J Med Chem",
+   "year": 2024,
+   "first_author": "Vaccarin C"
+  },
+  "CHEMBL5608218": {
+   "doc_type": "PUBLICATION",
+   "journal": "Eur J Med Chem",
+   "year": 2024,
+   "first_author": "Barreca M"
+  },
+  "CHEMBL5725336": {
+   "doc_type": "PATENT",
+   "journal": null,
+   "year": 2017,
+   "first_author": ""
+  },
+  "CHEMBL5725663": {
+   "doc_type": "PATENT",
+   "journal": null,
+   "year": 2018,
+   "first_author": ""
+  },
+  "CHEMBL5725855": {
+   "doc_type": "PATENT",
+   "journal": null,
+   "year": 2018,
+   "first_author": ""
+  },
+  "CHEMBL5725896": {
+   "doc_type": "PATENT",
+   "journal": null,
+   "year": 2018,
+   "first_author": ""
+  },
+  "CHEMBL5725906": {
+   "doc_type": "PATENT",
+   "journal": null,
+   "year": 2018,
+   "first_author": ""
+  },
+  "CHEMBL5728838": {
+   "doc_type": "PATENT",
+   "journal": null,
+   "year": 2021,
+   "first_author": ""
+  },
+  "CHEMBL6074626": {
+   "doc_type": "PUBLICATION",
+   "journal": "Bioorg Med Chem Lett",
+   "year": 2024,
+   "first_author": "Khandelwal R"
+  },
+  "CHEMBL6121060": {
+   "doc_type": "PUBLICATION",
+   "journal": "J Med Chem",
+   "year": 2025,
+   "first_author": "Wang X"
+  },
+  "CHEMBL6153119": {
+   "doc_type": "PUBLICATION",
+   "journal": "J Med Chem",
+   "year": 2025,
+   "first_author": "Romeo E"
+  }
+ },
+ "status": "complete",
+ "counts": {
+  "total_activities": 3728,
+  "by_standard_type_pchembl": {
+   "%MAX": {
+    "pchembl_present": 0,
+    "pchembl_absent": 41
+   },
+   "ACTIVATION": {
+    "pchembl_present": 0,
+    "pchembl_absent": 28
+   },
+   "ACTIVITY": {
+    "pchembl_present": 0,
+    "pchembl_absent": 916
+   },
+   "AUC": {
+    "pchembl_present": 0,
+    "pchembl_absent": 3
+   },
+   "EC50": {
+    "pchembl_present": 1165,
+    "pchembl_absent": 221
+   },
+   "EFFICACY": {
+    "pchembl_present": 0,
+    "pchembl_absent": 3
+   },
+   "EMAX": {
+    "pchembl_present": 0,
+    "pchembl_absent": 241
+   },
+   "FC": {
+    "pchembl_present": 0,
+    "pchembl_absent": 27
+   },
+   "IC50": {
+    "pchembl_present": 144,
+    "pchembl_absent": 14
+   },
+   "INHIBITION": {
+    "pchembl_present": 0,
+    "pchembl_absent": 118
+   },
+   "KD": {
+    "pchembl_present": 17,
+    "pchembl_absent": 2
+   },
+   "KI": {
+    "pchembl_present": 3,
+    "pchembl_absent": 0
+   },
+   "KON": {
+    "pchembl_present": 0,
+    "pchembl_absent": 310
+   },
+   "K_OFF": {
+    "pchembl_present": 0,
+    "pchembl_absent": 310
+   },
+   "MAX ACTIVATION": {
+    "pchembl_present": 0,
+    "pchembl_absent": 33
+   },
+   "PEC50": {
+    "pchembl_present": 0,
+    "pchembl_absent": 1
+   },
+   "RATIO": {
+    "pchembl_present": 0,
+    "pchembl_absent": 1
+   },
+   "VMAX": {
+    "pchembl_present": 0,
+    "pchembl_absent": 130
+   }
+  },
+  "data_validity_comment": {
+   "none": 3711,
+   "Outside typical range": 16,
+   "Potential transcription error": 1
+  },
+  "relation_among_potency_types": {
+   "=": 1342,
+   "<": 141,
+   ">": 40,
+   "none": 39,
+   "~": 3,
+   "<=": 1
+  },
+  "potential_duplicate_rows": 148,
+  "filtered_activities": 1329,
+  "filtered_by_standard_type": {
+   "EC50": 1165,
+   "IC50": 144,
+   "Kd": 17,
+   "Ki": 3
+  },
+  "distinct_assays": 142,
+  "distinct_documents": 67,
+  "filtered_by_assay_type": {
+   "B": 1248,
+   "F": 81
+  },
+  "filtered_by_assay_variant": {
+   "F508del": 744,
+   "none stated": 509,
+   "G551D": 31,
+   "N1303K": 31,
+   "F508del,G551D": 7,
+   "W1282X": 4,
+   "UNDEFINED MUTATION": 3
+  },
+  "parent_missing_fallbacks": 0,
+  "assays": [
+   {
+    "assay": "CHEMBL1110140",
+    "document": "CHEMBL1158533",
+    "stratum": "other",
+    "all": {
+     "compounds": 10,
+     "range": 1.45,
+     "iqr": 0.578,
+     "qualifies": false
+    },
+    "nodup": {
+     "compounds": 10,
+     "range": 1.45,
+     "iqr": 0.578,
+     "qualifies": false
+    }
+   },
+   {
+    "assay": "CHEMBL1227949",
+    "document": "CHEMBL1221227",
+    "stratum": "inhibitor",
+    "all": {
+     "compounds": 2,
+     "range": 1.22,
+     "iqr": 0.61,
+     "qualifies": false
+    },
+    "nodup": {
+     "compounds": 2,
+     "range": 1.22,
+     "iqr": 0.61,
+     "qualifies": false
+    }
+   },
+   {
+    "assay": "CHEMBL1227950",
+    "document": "CHEMBL1221227",
+    "stratum": "inhibitor",
+    "all": {
+     "compounds": 24,
+     "range": 2.16,
+     "iqr": 0.265,
+     "qualifies": true
+    },
+    "nodup": {
+     "compounds": 24,
+     "range": 2.16,
+     "iqr": 0.265,
+     "qualifies": true
+    }
+   },
+   {
+    "assay": "CHEMBL1227953",
+    "document": "CHEMBL1221227",
+    "stratum": "inhibitor",
+    "all": {
+     "compounds": 1,
+     "range": 0.0,
+     "iqr": 0.0,
+     "qualifies": false
+    },
+    "nodup": {
+     "compounds": 1,
+     "range": 0.0,
+     "iqr": 0.0,
+     "qualifies": false
+    }
+   },
+   {
+    "assay": "CHEMBL1780321",
+    "document": "CHEMBL1777708",
+    "stratum": "inhibitor",
+    "all": {
+     "compounds": 5,
+     "range": 3.48,
+     "iqr": 0.02,
+     "qualifies": false
+    },
+    "nodup": {
+     "compounds": 5,
+     "range": 3.48,
+     "iqr": 0.02,
+     "qualifies": false
+    }
+   },
+   {
+    "assay": "CHEMBL1832634",
+    "document": "CHEMBL1828512",
+    "stratum": "inhibitor",
+    "all": {
+     "compounds": 1,
+     "range": 0.0,
+     "iqr": 0.0,
+     "qualifies": false
+    },
+    "nodup": {
+     "compounds": 0,
+     "range": 0.0,
+     "iqr": 0.0,
+     "qualifies": false
+    }
+   },
+   {
+    "assay": "CHEMBL1832641",
+    "document": "CHEMBL1828512",
+    "stratum": "inhibitor",
+    "all": {
+     "compounds": 22,
+     "range": 1.7,
+     "iqr": 0.562,
+     "qualifies": true
+    },
+    "nodup": {
+     "compounds": 22,
+     "range": 1.7,
+     "iqr": 0.562,
+     "qualifies": true
+    }
+   },
+   {
+    "assay": "CHEMBL1832642",
+    "document": "CHEMBL1828512",
+    "stratum": "inhibitor",
+    "all": {
+     "compounds": 8,
+     "range": 1.1,
+     "iqr": 0.562,
+     "qualifies": false
+    },
+    "nodup": {
+     "compounds": 8,
+     "range": 1.1,
+     "iqr": 0.562,
+     "qualifies": false
+    }
+   },
+   {
+    "assay": "CHEMBL1954587",
+    "document": "CHEMBL1949595",
+    "stratum": "corrector",
+    "all": {
+     "compounds": 3,
+     "range": 0.21,
+     "iqr": 0.105,
+     "qualifies": false
+    },
+    "nodup": {
+     "compounds": 3,
+     "range": 0.21,
+     "iqr": 0.105,
+     "qualifies": false
+    }
+   },
+   {
+    "assay": "CHEMBL2020568",
+    "document": "CHEMBL2016518",
+    "stratum": "other",
+    "all": {
+     "compounds": 14,
+     "range": 0.86,
+     "iqr": 0.345,
+     "qualifies": false
+    },
+    "nodup": {
+     "compounds": 14,
+     "range": 0.86,
+     "iqr": 0.345,
+     "qualifies": false
+    }
+   },
+   {
+    "assay": "CHEMBL2073574",
+    "document": "CHEMBL2069261",
+    "stratum": "potentiator",
+    "all": {
+     "compounds": 5,
+     "range": 1.54,
+     "iqr": 0.48,
+     "qualifies": false
+    },
+    "nodup": {
+     "compounds": 5,
+     "range": 1.54,
+     "iqr": 0.48,
+     "qualifies": false
+    }
+   },
+   {
+    "assay": "CHEMBL2389886",
+    "document": "CHEMBL2384965",
+    "stratum": "inhibitor",
+    "all": {
+     "compounds": 1,
+     "range": 0.0,
+     "iqr": 0.0,
+     "qualifies": false
+    },
+    "nodup": {
+     "compounds": 1,
+     "range": 0.0,
+     "iqr": 0.0,
+     "qualifies": false
+    }
+   },
+   {
+    "assay": "CHEMBL3300400",
+    "document": "CHEMBL3297677",
+    "stratum": "other",
+    "all": {
+     "compounds": 2,
+     "range": 0.56,
+     "iqr": 0.28,
+     "qualifies": false
+    },
+    "nodup": {
+     "compounds": 2,
+     "range": 0.56,
+     "iqr": 0.28,
+     "qualifies": false
+    }
+   },
+   {
+    "assay": "CHEMBL3367480",
+    "document": "CHEMBL3351502",
+    "stratum": "other",
+    "all": {
+     "compounds": 1,
+     "range": 0.0,
+     "iqr": 0.0,
+     "qualifies": false
+    },
+    "nodup": {
+     "compounds": 1,
+     "range": 0.0,
+     "iqr": 0.0,
+     "qualifies": false
+    }
+   },
+   {
+    "assay": "CHEMBL3367481",
+    "document": "CHEMBL3351502",
+    "stratum": "inhibitor",
+    "all": {
+     "compounds": 1,
+     "range": 0.0,
+     "iqr": 0.0,
+     "qualifies": false
+    },
+    "nodup": {
+     "compounds": 1,
+     "range": 0.0,
+     "iqr": 0.0,
+     "qualifies": false
+    }
+   },
+   {
+    "assay": "CHEMBL3368026",
+    "document": "CHEMBL3352726",
+    "stratum": "corrector",
+    "all": {
+     "compounds": 23,
+     "range": 1.09,
+     "iqr": 0.305,
+     "qualifies": true
+    },
+    "nodup": {
+     "compounds": 23,
+     "range": 1.09,
+     "iqr": 0.305,
+     "qualifies": true
+    }
+   },
+   {
+    "assay": "CHEMBL3378876",
+    "document": "CHEMBL3352116",
+    "stratum": "corrector",
+    "all": {
+     "compounds": 3,
+     "range": 2.84,
+     "iqr": 1.42,
+     "qualifies": false
+    },
+    "nodup": {
+     "compounds": 0,
+     "range": 0.0,
+     "iqr": 0.0,
+     "qualifies": false
+    }
+   },
+   {
+    "assay": "CHEMBL3378880",
+    "document": "CHEMBL3352116",
+    "stratum": "potentiator",
+    "all": {
+     "compounds": 1,
+     "range": 0.0,
+     "iqr": 0.0,
+     "qualifies": false
+    },
+    "nodup": {
+     "compounds": 0,
+     "range": 0.0,
+     "iqr": 0.0,
+     "qualifies": false
+    }
+   },
+   {
+    "assay": "CHEMBL3382095",
+    "document": "CHEMBL3352164",
+    "stratum": "potentiator",
+    "all": {
+     "compounds": 35,
+     "range": 3.9,
+     "iqr": 1.54,
+     "qualifies": true
+    },
+    "nodup": {
+     "compounds": 35,
+     "range": 3.9,
+     "iqr": 1.54,
+     "qualifies": true
+    }
+   },
+   {
+    "assay": "CHEMBL3383566",
+    "document": "CHEMBL3352347",
+    "stratum": "potentiator",
+    "all": {
+     "compounds": 4,
+     "range": 0.17,
+     "iqr": 0.08,
+     "qualifies": false
+    },
+    "nodup": {
+     "compounds": 4,
+     "range": 0.17,
+     "iqr": 0.08,
+     "qualifies": false
+    }
+   },
+   {
+    "assay": "CHEMBL3385211",
+    "document": "CHEMBL3352164",
+    "stratum": "potentiator",
+    "all": {
+     "compounds": 1,
+     "range": 0.0,
+     "iqr": 0.0,
+     "qualifies": false
+    },
+    "nodup": {
+     "compounds": 1,
+     "range": 0.0,
+     "iqr": 0.0,
+     "qualifies": false
+    }
+   },
+   {
+    "assay": "CHEMBL3385212",
+    "document": "CHEMBL3352164",
+    "stratum": "potentiator",
+    "all": {
+     "compounds": 6,
+     "range": 1.29,
+     "iqr": 0.303,
+     "qualifies": false
+    },
+    "nodup": {
+     "compounds": 6,
+     "range": 1.29,
+     "iqr": 0.303,
+     "qualifies": false
+    }
+   },
+   {
+    "assay": "CHEMBL3598551",
+    "document": "CHEMBL3596188",
+    "stratum": "potentiator",
+    "all": {
+     "compounds": 9,
+     "range": 1.04,
+     "iqr": 0.54,
+     "qualifies": false
+    },
+    "nodup": {
+     "compounds": 9,
+     "range": 1.04,
+     "iqr": 0.54,
+     "qualifies": false
+    }
+   },
+   {
+    "assay": "CHEMBL3598671",
+    "document": "CHEMBL3596188",
+    "stratum": "corrector",
+    "all": {
+     "compounds": 4,
+     "range": 0.43,
+     "iqr": 0.235,
+     "qualifies": false
+    },
+    "nodup": {
+     "compounds": 4,
+     "range": 0.43,
+     "iqr": 0.235,
+     "qualifies": false
+    }
+   },
+   {
+    "assay": "CHEMBL3748920",
+    "document": "CHEMBL3745695",
+    "stratum": "corrector",
+    "all": {
+     "compounds": 19,
+     "range": 1.24,
+     "iqr": 0.91,
+     "qualifies": false
+    },
+    "nodup": {
+     "compounds": 19,
+     "range": 1.24,
+     "iqr": 0.91,
+     "qualifies": false
+    }
+   },
+   {
+    "assay": "CHEMBL3748921",
+    "document": "CHEMBL3745695",
+    "stratum": "corrector",
+    "all": {
+     "compounds": 6,
+     "range": 1.47,
+     "iqr": 1.225,
+     "qualifies": false
+    },
+    "nodup": {
+     "compounds": 6,
+     "range": 1.47,
+     "iqr": 1.225,
+     "qualifies": false
+    }
+   },
+   {
+    "assay": "CHEMBL3880922",
+    "document": "CHEMBL3880412",
+    "stratum": "other",
+    "all": {
+     "compounds": 14,
+     "range": 2.08,
+     "iqr": 1.195,
+     "qualifies": false
+    },
+    "nodup": {
+     "compounds": 14,
+     "range": 2.08,
+     "iqr": 1.195,
+     "qualifies": false
+    }
+   },
+   {
+    "assay": "CHEMBL3998784",
+    "document": "CHEMBL3997791",
+    "stratum": "other",
+    "all": {
+     "compounds": 21,
+     "range": 2.65,
+     "iqr": 1.2,
+     "qualifies": true
+    },
+    "nodup": {
+     "compounds": 21,
+     "range": 2.65,
+     "iqr": 1.2,
+     "qualifies": true
+    }
+   },
+   {
+    "assay": "CHEMBL3998786",
+    "document": "CHEMBL3997791",
+    "stratum": "other",
+    "all": {
+     "compounds": 2,
+     "range": 0.01,
+     "iqr": 0.005,
+     "qualifies": false
+    },
+    "nodup": {
+     "compounds": 2,
+     "range": 0.01,
+     "iqr": 0.005,
+     "qualifies": false
+    }
+   },
+   {
+    "assay": "CHEMBL4009583",
+    "document": "CHEMBL4007437",
+    "stratum": "other",
+    "all": {
+     "compounds": 24,
+     "range": 3.05,
+     "iqr": 1.215,
+     "qualifies": true
+    },
+    "nodup": {
+     "compounds": 24,
+     "range": 3.05,
+     "iqr": 1.215,
+     "qualifies": true
+    }
+   },
+   {
+    "assay": "CHEMBL4009584",
+    "document": "CHEMBL4007437",
+    "stratum": "other",
+    "all": {
+     "compounds": 2,
+     "range": 0.52,
+     "iqr": 0.26,
+     "qualifies": false
+    },
+    "nodup": {
+     "compounds": 2,
+     "range": 0.52,
+     "iqr": 0.26,
+     "qualifies": false
+    }
+   },
+   {
+    "assay": "CHEMBL4022894",
+    "document": "CHEMBL4020819",
+    "stratum": "corrector",
+    "all": {
+     "compounds": 14,
+     "range": 1.93,
+     "iqr": 0.692,
+     "qualifies": false
+    },
+    "nodup": {
+     "compounds": 14,
+     "range": 1.93,
+     "iqr": 0.692,
+     "qualifies": false
+    }
+   },
+   {
+    "assay": "CHEMBL4022897",
+    "document": "CHEMBL4020819",
+    "stratum": "potentiator",
+    "all": {
+     "compounds": 9,
+     "range": 2.18,
+     "iqr": 0.87,
+     "qualifies": false
+    },
+    "nodup": {
+     "compounds": 9,
+     "range": 2.18,
+     "iqr": 0.87,
+     "qualifies": false
+    }
+   },
+   {
+    "assay": "CHEMBL4026937",
+    "document": "CHEMBL4024762",
+    "stratum": "potentiator",
+    "all": {
+     "compounds": 26,
+     "range": 3.16,
+     "iqr": 1.523,
+     "qualifies": true
+    },
+    "nodup": {
+     "compounds": 26,
+     "range": 3.16,
+     "iqr": 1.523,
+     "qualifies": true
+    }
+   },
+   {
+    "assay": "CHEMBL4026938",
+    "document": "CHEMBL4024762",
+    "stratum": "potentiator",
+    "all": {
+     "compounds": 14,
+     "range": 1.98,
+     "iqr": 0.702,
+     "qualifies": false
+    },
+    "nodup": {
+     "compounds": 14,
+     "range": 1.98,
+     "iqr": 0.702,
+     "qualifies": false
+    }
+   },
+   {
+    "assay": "CHEMBL4026941",
+    "document": "CHEMBL4024762",
+    "stratum": "potentiator",
+    "all": {
+     "compounds": 1,
+     "range": 0.0,
+     "iqr": 0.0,
+     "qualifies": false
+    },
+    "nodup": {
+     "compounds": 1,
+     "range": 0.0,
+     "iqr": 0.0,
+     "qualifies": false
+    }
+   },
+   {
+    "assay": "CHEMBL4146142",
+    "document": "CHEMBL4145449",
+    "stratum": "corrector",
+    "all": {
+     "compounds": 4,
+     "range": 1.05,
+     "iqr": 0.442,
+     "qualifies": false
+    },
+    "nodup": {
+     "compounds": 2,
+     "range": 1.02,
+     "iqr": 0.51,
+     "qualifies": false
+    }
+   },
+   {
+    "assay": "CHEMBL4146143",
+    "document": "CHEMBL4145449",
+    "stratum": "potentiator",
+    "all": {
+     "compounds": 2,
+     "range": 0.13,
+     "iqr": 0.065,
+     "qualifies": false
+    },
+    "nodup": {
+     "compounds": 2,
+     "range": 0.13,
+     "iqr": 0.065,
+     "qualifies": false
+    }
+   },
+   {
+    "assay": "CHEMBL4146144",
+    "document": "CHEMBL4145449",
+    "stratum": "corrector",
+    "all": {
+     "compounds": 89,
+     "range": 3.06,
+     "iqr": 0.93,
+     "qualifies": true
+    },
+    "nodup": {
+     "compounds": 57,
+     "range": 3.06,
+     "iqr": 1.8,
+     "qualifies": true
+    }
+   },
+   {
+    "assay": "CHEMBL4151109",
+    "document": "CHEMBL4145658",
+    "stratum": "corrector",
+    "all": {
+     "compounds": 1,
+     "range": 0.0,
+     "iqr": 0.0,
+     "qualifies": false
+    },
+    "nodup": {
+     "compounds": 1,
+     "range": 0.0,
+     "iqr": 0.0,
+     "qualifies": false
+    }
+   },
+   {
+    "assay": "CHEMBL4151111",
+    "document": "CHEMBL4145658",
+    "stratum": "corrector",
+    "all": {
+     "compounds": 1,
+     "range": 0.0,
+     "iqr": 0.0,
+     "qualifies": false
+    },
+    "nodup": {
+     "compounds": 1,
+     "range": 0.0,
+     "iqr": 0.0,
+     "qualifies": false
+    }
+   },
+   {
+    "assay": "CHEMBL4235255",
+    "document": "CHEMBL4229502",
+    "stratum": "inhibitor",
+    "all": {
+     "compounds": 1,
+     "range": 0.0,
+     "iqr": 0.0,
+     "qualifies": false
+    },
+    "nodup": {
+     "compounds": 1,
+     "range": 0.0,
+     "iqr": 0.0,
+     "qualifies": false
+    }
+   },
+   {
+    "assay": "CHEMBL4316535",
+    "document": "CHEMBL4312040",
+    "stratum": "corrector",
+    "all": {
+     "compounds": 13,
+     "range": 1.0,
+     "iqr": 0.51,
+     "qualifies": false
+    },
+    "nodup": {
+     "compounds": 13,
+     "range": 1.0,
+     "iqr": 0.51,
+     "qualifies": false
+    }
+   },
+   {
+    "assay": "CHEMBL4316537",
+    "document": "CHEMBL4312040",
+    "stratum": "corrector",
+    "all": {
+     "compounds": 5,
+     "range": 0.56,
+     "iqr": 0.22,
+     "qualifies": false
+    },
+    "nodup": {
+     "compounds": 5,
+     "range": 0.56,
+     "iqr": 0.22,
+     "qualifies": false
+    }
+   },
+   {
+    "assay": "CHEMBL4316539",
+    "document": "CHEMBL4312040",
+    "stratum": "corrector",
+    "all": {
+     "compounds": 5,
+     "range": 0.52,
+     "iqr": 0.3,
+     "qualifies": false
+    },
+    "nodup": {
+     "compounds": 5,
+     "range": 0.52,
+     "iqr": 0.3,
+     "qualifies": false
+    }
+   },
+   {
+    "assay": "CHEMBL4368064",
+    "document": "CHEMBL4364316",
+    "stratum": "corrector",
+    "all": {
+     "compounds": 6,
+     "range": 3.72,
+     "iqr": 0.577,
+     "qualifies": false
+    },
+    "nodup": {
+     "compounds": 3,
+     "range": 3.45,
+     "iqr": 1.725,
+     "qualifies": false
+    }
+   },
+   {
+    "assay": "CHEMBL4368066",
+    "document": "CHEMBL4364316",
+    "stratum": "corrector",
+    "all": {
+     "compounds": 6,
+     "range": 0.81,
+     "iqr": 0.098,
+     "qualifies": false
+    },
+    "nodup": {
+     "compounds": 5,
+     "range": 0.57,
+     "iqr": 0.11,
+     "qualifies": false
+    }
+   },
+   {
+    "assay": "CHEMBL4368068",
+    "document": "CHEMBL4364316",
+    "stratum": "potentiator",
+    "all": {
+     "compounds": 6,
+     "range": 0.6,
+     "iqr": 0.105,
+     "qualifies": false
+    },
+    "nodup": {
+     "compounds": 6,
+     "range": 0.6,
+     "iqr": 0.105,
+     "qualifies": false
+    }
+   },
+   {
+    "assay": "CHEMBL4368070",
+    "document": "CHEMBL4364316",
+    "stratum": "corrector",
+    "all": {
+     "compounds": 3,
+     "range": 0.09,
+     "iqr": 0.045,
+     "qualifies": false
+    },
+    "nodup": {
+     "compounds": 3,
+     "range": 0.09,
+     "iqr": 0.045,
+     "qualifies": false
+    }
+   },
+   {
+    "assay": "CHEMBL4432800",
+    "document": "CHEMBL4431371",
+    "stratum": "corrector",
+    "all": {
+     "compounds": 3,
+     "range": 1.13,
+     "iqr": 0.565,
+     "qualifies": false
+    },
+    "nodup": {
+     "compounds": 3,
+     "range": 1.13,
+     "iqr": 0.565,
+     "qualifies": false
+    }
+   },
+   {
+    "assay": "CHEMBL4432801",
+    "document": "CHEMBL4431371",
+    "stratum": "corrector",
+    "all": {
+     "compounds": 6,
+     "range": 1.85,
+     "iqr": 0.767,
+     "qualifies": false
+    },
+    "nodup": {
+     "compounds": 6,
+     "range": 1.85,
+     "iqr": 0.767,
+     "qualifies": false
+    }
+   },
+   {
+    "assay": "CHEMBL4669550",
+    "document": "CHEMBL4665741",
+    "stratum": "potentiator",
+    "all": {
+     "compounds": 2,
+     "range": 0.25,
+     "iqr": 0.125,
+     "qualifies": false
+    },
+    "nodup": {
+     "compounds": 2,
+     "range": 0.25,
+     "iqr": 0.125,
+     "qualifies": false
+    }
+   },
+   {
+    "assay": "CHEMBL4711165",
+    "document": "CHEMBL4706592",
+    "stratum": "other",
+    "all": {
+     "compounds": 32,
+     "range": 2.91,
+     "iqr": 0.937,
+     "qualifies": true
+    },
+    "nodup": {
+     "compounds": 32,
+     "range": 2.91,
+     "iqr": 0.937,
+     "qualifies": true
+    }
+   },
+   {
+    "assay": "CHEMBL4711172",
+    "document": "CHEMBL4706592",
+    "stratum": "other",
+    "all": {
+     "compounds": 3,
+     "range": 0.37,
+     "iqr": 0.185,
+     "qualifies": false
+    },
+    "nodup": {
+     "compounds": 3,
+     "range": 0.37,
+     "iqr": 0.185,
+     "qualifies": false
+    }
+   },
+   {
+    "assay": "CHEMBL4730448",
+    "document": "CHEMBL4725414",
+    "stratum": "potentiator",
+    "all": {
+     "compounds": 41,
+     "range": 3.55,
+     "iqr": 1.1,
+     "qualifies": true
+    },
+    "nodup": {
+     "compounds": 41,
+     "range": 3.55,
+     "iqr": 1.1,
+     "qualifies": true
+    }
+   },
+   {
+    "assay": "CHEMBL4733683",
+    "document": "CHEMBL4732073",
+    "stratum": "potentiator",
+    "all": {
+     "compounds": 28,
+     "range": 1.54,
+     "iqr": 0.735,
+     "qualifies": true
+    },
+    "nodup": {
+     "compounds": 28,
+     "range": 1.54,
+     "iqr": 0.735,
+     "qualifies": true
+    }
+   },
+   {
+    "assay": "CHEMBL4733685",
+    "document": "CHEMBL4732073",
+    "stratum": "potentiator",
+    "all": {
+     "compounds": 1,
+     "range": 0.0,
+     "iqr": 0.0,
+     "qualifies": false
+    },
+    "nodup": {
+     "compounds": 1,
+     "range": 0.0,
+     "iqr": 0.0,
+     "qualifies": false
+    }
+   },
+   {
+    "assay": "CHEMBL4768154",
+    "document": "CHEMBL4765267",
+    "stratum": "potentiator",
+    "all": {
+     "compounds": 3,
+     "range": 2.11,
+     "iqr": 1.055,
+     "qualifies": false
+    },
+    "nodup": {
+     "compounds": 3,
+     "range": 2.11,
+     "iqr": 1.055,
+     "qualifies": false
+    }
+   },
+   {
+    "assay": "CHEMBL4775864",
+    "document": "CHEMBL4765492",
+    "stratum": "potentiator",
+    "all": {
+     "compounds": 15,
+     "range": 2.51,
+     "iqr": 0.695,
+     "qualifies": false
+    },
+    "nodup": {
+     "compounds": 14,
+     "range": 2.51,
+     "iqr": 0.703,
+     "qualifies": false
+    }
+   },
+   {
+    "assay": "CHEMBL4775871",
+    "document": "CHEMBL4765492",
+    "stratum": "potentiator",
+    "all": {
+     "compounds": 1,
+     "range": 0.0,
+     "iqr": 0.0,
+     "qualifies": false
+    },
+    "nodup": {
+     "compounds": 1,
+     "range": 0.0,
+     "iqr": 0.0,
+     "qualifies": false
+    }
+   },
+   {
+    "assay": "CHEMBL4775883",
+    "document": "CHEMBL4765492",
+    "stratum": "potentiator",
+    "all": {
+     "compounds": 1,
+     "range": 0.0,
+     "iqr": 0.0,
+     "qualifies": false
+    },
+    "nodup": {
+     "compounds": 1,
+     "range": 0.0,
+     "iqr": 0.0,
+     "qualifies": false
+    }
+   },
+   {
+    "assay": "CHEMBL4820534",
+    "document": "CHEMBL4819023",
+    "stratum": "other",
+    "all": {
+     "compounds": 3,
+     "range": 0.41,
+     "iqr": 0.205,
+     "qualifies": false
+    },
+    "nodup": {
+     "compounds": 3,
+     "range": 0.41,
+     "iqr": 0.205,
+     "qualifies": false
+    }
+   },
+   {
+    "assay": "CHEMBL4880478",
+    "document": "CHEMBL4507262",
+    "stratum": "other",
+    "all": {
+     "compounds": 1,
+     "range": 0.0,
+     "iqr": 0.0,
+     "qualifies": false
+    },
+    "nodup": {
+     "compounds": 1,
+     "range": 0.0,
+     "iqr": 0.0,
+     "qualifies": false
+    }
+   },
+   {
+    "assay": "CHEMBL4880479",
+    "document": "CHEMBL4507262",
+    "stratum": "other",
+    "all": {
+     "compounds": 2,
+     "range": 0.89,
+     "iqr": 0.445,
+     "qualifies": false
+    },
+    "nodup": {
+     "compounds": 2,
+     "range": 0.89,
+     "iqr": 0.445,
+     "qualifies": false
+    }
+   },
+   {
+    "assay": "CHEMBL4880481",
+    "document": "CHEMBL4507262",
+    "stratum": "other",
+    "all": {
+     "compounds": 2,
+     "range": 2.05,
+     "iqr": 1.025,
+     "qualifies": false
+    },
+    "nodup": {
+     "compounds": 2,
+     "range": 2.05,
+     "iqr": 1.025,
+     "qualifies": false
+    }
+   },
+   {
+    "assay": "CHEMBL5037007",
+    "document": "CHEMBL5036320",
+    "stratum": "potentiator",
+    "all": {
+     "compounds": 3,
+     "range": 1.32,
+     "iqr": 0.66,
+     "qualifies": false
+    },
+    "nodup": {
+     "compounds": 3,
+     "range": 1.32,
+     "iqr": 0.66,
+     "qualifies": false
+    }
+   },
+   {
+    "assay": "CHEMBL5037009",
+    "document": "CHEMBL5036320",
+    "stratum": "potentiator",
+    "all": {
+     "compounds": 30,
+     "range": 3.53,
+     "iqr": 1.512,
+     "qualifies": true
+    },
+    "nodup": {
+     "compounds": 30,
+     "range": 3.53,
+     "iqr": 1.512,
+     "qualifies": true
+    }
+   },
+   {
+    "assay": "CHEMBL5037011",
+    "document": "CHEMBL5036320",
+    "stratum": "potentiator",
+    "all": {
+     "compounds": 6,
+     "range": 2.54,
+     "iqr": 0.635,
+     "qualifies": false
+    },
+    "nodup": {
+     "compounds": 6,
+     "range": 2.54,
+     "iqr": 0.635,
+     "qualifies": false
+    }
+   },
+   {
+    "assay": "CHEMBL5037013",
+    "document": "CHEMBL5036320",
+    "stratum": "potentiator",
+    "all": {
+     "compounds": 6,
+     "range": 2.85,
+     "iqr": 1.97,
+     "qualifies": false
+    },
+    "nodup": {
+     "compounds": 6,
+     "range": 2.85,
+     "iqr": 1.97,
+     "qualifies": false
+    }
+   },
+   {
+    "assay": "CHEMBL5037015",
+    "document": "CHEMBL5036320",
+    "stratum": "potentiator",
+    "all": {
+     "compounds": 3,
+     "range": 0.58,
+     "iqr": 0.29,
+     "qualifies": false
+    },
+    "nodup": {
+     "compounds": 2,
+     "range": 0.52,
+     "iqr": 0.26,
+     "qualifies": false
+    }
+   },
+   {
+    "assay": "CHEMBL5037017",
+    "document": "CHEMBL5036320",
+    "stratum": "potentiator",
+    "all": {
+     "compounds": 3,
+     "range": 0.43,
+     "iqr": 0.215,
+     "qualifies": false
+    },
+    "nodup": {
+     "compounds": 3,
+     "range": 0.43,
+     "iqr": 0.215,
+     "qualifies": false
+    }
+   },
+   {
+    "assay": "CHEMBL5037019",
+    "document": "CHEMBL5036320",
+    "stratum": "potentiator",
+    "all": {
+     "compounds": 2,
+     "range": 0.33,
+     "iqr": 0.165,
+     "qualifies": false
+    },
+    "nodup": {
+     "compounds": 2,
+     "range": 0.33,
+     "iqr": 0.165,
+     "qualifies": false
+    }
+   },
+   {
+    "assay": "CHEMBL5114370",
+    "document": "CHEMBL5113380",
+    "stratum": "potentiator",
+    "all": {
+     "compounds": 2,
+     "range": 0.98,
+     "iqr": 0.49,
+     "qualifies": false
+    },
+    "nodup": {
+     "compounds": 0,
+     "range": 0.0,
+     "iqr": 0.0,
+     "qualifies": false
+    }
+   },
+   {
+    "assay": "CHEMBL5116610",
+    "document": "CHEMBL5113437",
+    "stratum": "potentiator",
+    "all": {
+     "compounds": 4,
+     "range": 0.18,
+     "iqr": 0.06,
+     "qualifies": false
+    },
+    "nodup": {
+     "compounds": 1,
+     "range": 0.0,
+     "iqr": 0.0,
+     "qualifies": false
+    }
+   },
+   {
+    "assay": "CHEMBL5116612",
+    "document": "CHEMBL5113437",
+    "stratum": "potentiator",
+    "all": {
+     "compounds": 4,
+     "range": 0.195,
+     "iqr": 0.056,
+     "qualifies": false
+    },
+    "nodup": {
+     "compounds": 1,
+     "range": 0.0,
+     "iqr": 0.0,
+     "qualifies": false
+    }
+   },
+   {
+    "assay": "CHEMBL5116615",
+    "document": "CHEMBL5113437",
+    "stratum": "potentiator",
+    "all": {
+     "compounds": 13,
+     "range": 1.17,
+     "iqr": 0.23,
+     "qualifies": false
+    },
+    "nodup": {
+     "compounds": 13,
+     "range": 1.17,
+     "iqr": 0.23,
+     "qualifies": false
+    }
+   },
+   {
+    "assay": "CHEMBL5131017",
+    "document": "CHEMBL5126647",
+    "stratum": "other",
+    "all": {
+     "compounds": 6,
+     "range": 0.35,
+     "iqr": 0.177,
+     "qualifies": false
+    },
+    "nodup": {
+     "compounds": 6,
+     "range": 0.35,
+     "iqr": 0.177,
+     "qualifies": false
+    }
+   },
+   {
+    "assay": "CHEMBL5210086",
+    "document": "CHEMBL5209897",
+    "stratum": "other",
+    "all": {
+     "compounds": 1,
+     "range": 0.0,
+     "iqr": 0.0,
+     "qualifies": false
+    },
+    "nodup": {
+     "compounds": 1,
+     "range": 0.0,
+     "iqr": 0.0,
+     "qualifies": false
+    }
+   },
+   {
+    "assay": "CHEMBL5210092",
+    "document": "CHEMBL5209897",
+    "stratum": "other",
+    "all": {
+     "compounds": 1,
+     "range": 0.0,
+     "iqr": 0.0,
+     "qualifies": false
+    },
+    "nodup": {
+     "compounds": 1,
+     "range": 0.0,
+     "iqr": 0.0,
+     "qualifies": false
+    }
+   },
+   {
+    "assay": "CHEMBL5210279",
+    "document": "CHEMBL5210121",
+    "stratum": "other",
+    "all": {
+     "compounds": 1,
+     "range": 0.0,
+     "iqr": 0.0,
+     "qualifies": false
+    },
+    "nodup": {
+     "compounds": 1,
+     "range": 0.0,
+     "iqr": 0.0,
+     "qualifies": false
+    }
+   },
+   {
+    "assay": "CHEMBL5214504",
+    "document": "CHEMBL5212743",
+    "stratum": "other",
+    "all": {
+     "compounds": 1,
+     "range": 0.0,
+     "iqr": 0.0,
+     "qualifies": false
+    },
+    "nodup": {
+     "compounds": 1,
+     "range": 0.0,
+     "iqr": 0.0,
+     "qualifies": false
+    }
+   },
+   {
+    "assay": "CHEMBL5231449",
+    "document": "CHEMBL5230114",
+    "stratum": "potentiator",
+    "all": {
+     "compounds": 3,
+     "range": 1.89,
+     "iqr": 0.945,
+     "qualifies": false
+    },
+    "nodup": {
+     "compounds": 3,
+     "range": 1.89,
+     "iqr": 0.945,
+     "qualifies": false
+    }
+   },
+   {
+    "assay": "CHEMBL5231450",
+    "document": "CHEMBL5230114",
+    "stratum": "corrector",
+    "all": {
+     "compounds": 5,
+     "range": 0.36,
+     "iqr": 0.04,
+     "qualifies": false
+    },
+    "nodup": {
+     "compounds": 0,
+     "range": 0.0,
+     "iqr": 0.0,
+     "qualifies": false
+    }
+   },
+   {
+    "assay": "CHEMBL5231452",
+    "document": "CHEMBL5230114",
+    "stratum": "potentiator",
+    "all": {
+     "compounds": 5,
+     "range": 0.6,
+     "iqr": 0.14,
+     "qualifies": false
+    },
+    "nodup": {
+     "compounds": 0,
+     "range": 0.0,
+     "iqr": 0.0,
+     "qualifies": false
+    }
+   },
+   {
+    "assay": "CHEMBL5231454",
+    "document": "CHEMBL5230114",
+    "stratum": "potentiator",
+    "all": {
+     "compounds": 3,
+     "range": 0.22,
+     "iqr": 0.11,
+     "qualifies": false
+    },
+    "nodup": {
+     "compounds": 3,
+     "range": 0.22,
+     "iqr": 0.11,
+     "qualifies": false
+    }
+   },
+   {
+    "assay": "CHEMBL5317398",
+    "document": "CHEMBL5316288",
+    "stratum": "other",
+    "all": {
+     "compounds": 2,
+     "range": 0.97,
+     "iqr": 0.485,
+     "qualifies": false
+    },
+    "nodup": {
+     "compounds": 2,
+     "range": 0.97,
+     "iqr": 0.485,
+     "qualifies": false
+    }
+   },
+   {
+    "assay": "CHEMBL5317399",
+    "document": "CHEMBL5316288",
+    "stratum": "other",
+    "all": {
+     "compounds": 38,
+     "range": 3.45,
+     "iqr": 1.32,
+     "qualifies": true
+    },
+    "nodup": {
+     "compounds": 38,
+     "range": 3.45,
+     "iqr": 1.32,
+     "qualifies": true
+    }
+   },
+   {
+    "assay": "CHEMBL5331964",
+    "document": "CHEMBL5331057",
+    "stratum": "inhibitor",
+    "all": {
+     "compounds": 1,
+     "range": 0.0,
+     "iqr": 0.0,
+     "qualifies": false
+    },
+    "nodup": {
+     "compounds": 1,
+     "range": 0.0,
+     "iqr": 0.0,
+     "qualifies": false
+    }
+   },
+   {
+    "assay": "CHEMBL5331965",
+    "document": "CHEMBL5331057",
+    "stratum": "inhibitor",
+    "all": {
+     "compounds": 1,
+     "range": 0.0,
+     "iqr": 0.0,
+     "qualifies": false
+    },
+    "nodup": {
+     "compounds": 1,
+     "range": 0.0,
+     "iqr": 0.0,
+     "qualifies": false
+    }
+   },
+   {
+    "assay": "CHEMBL5338162",
+    "document": "CHEMBL5335845",
+    "stratum": "corrector",
+    "all": {
+     "compounds": 46,
+     "range": 1.62,
+     "iqr": 0.88,
+     "qualifies": true
+    },
+    "nodup": {
+     "compounds": 46,
+     "range": 1.62,
+     "iqr": 0.88,
+     "qualifies": true
+    }
+   },
+   {
+    "assay": "CHEMBL5338168",
+    "document": "CHEMBL5335845",
+    "stratum": "corrector",
+    "all": {
+     "compounds": 15,
+     "range": 0.82,
+     "iqr": 0.385,
+     "qualifies": false
+    },
+    "nodup": {
+     "compounds": 15,
+     "range": 0.82,
+     "iqr": 0.385,
+     "qualifies": false
+    }
+   },
+   {
+    "assay": "CHEMBL5338170",
+    "document": "CHEMBL5335845",
+    "stratum": "corrector",
+    "all": {
+     "compounds": 5,
+     "range": 0.24,
+     "iqr": 0.12,
+     "qualifies": false
+    },
+    "nodup": {
+     "compounds": 5,
+     "range": 0.24,
+     "iqr": 0.12,
+     "qualifies": false
+    }
+   },
+   {
+    "assay": "CHEMBL5338188",
+    "document": "CHEMBL5335845",
+    "stratum": "potentiator",
+    "all": {
+     "compounds": 4,
+     "range": 0.4,
+     "iqr": 0.299,
+     "qualifies": false
+    },
+    "nodup": {
+     "compounds": 4,
+     "range": 0.4,
+     "iqr": 0.299,
+     "qualifies": false
+    }
+   },
+   {
+    "assay": "CHEMBL5338190",
+    "document": "CHEMBL5335845",
+    "stratum": "corrector",
+    "all": {
+     "compounds": 1,
+     "range": 0.0,
+     "iqr": 0.0,
+     "qualifies": false
+    },
+    "nodup": {
+     "compounds": 1,
+     "range": 0.0,
+     "iqr": 0.0,
+     "qualifies": false
+    }
+   },
+   {
+    "assay": "CHEMBL5351143",
+    "document": "CHEMBL5346963",
+    "stratum": "corrector",
+    "all": {
+     "compounds": 2,
+     "range": 0.12,
+     "iqr": 0.06,
+     "qualifies": false
+    },
+    "nodup": {
+     "compounds": 2,
+     "range": 0.12,
+     "iqr": 0.06,
+     "qualifies": false
+    }
+   },
+   {
+    "assay": "CHEMBL5351144",
+    "document": "CHEMBL5346963",
+    "stratum": "corrector",
+    "all": {
+     "compounds": 1,
+     "range": 0.0,
+     "iqr": 0.0,
+     "qualifies": false
+    },
+    "nodup": {
+     "compounds": 1,
+     "range": 0.0,
+     "iqr": 0.0,
+     "qualifies": false
+    }
+   },
+   {
+    "assay": "CHEMBL5358791",
+    "document": "CHEMBL5356990",
+    "stratum": "other",
+    "all": {
+     "compounds": 2,
+     "range": 0.35,
+     "iqr": 0.175,
+     "qualifies": false
+    },
+    "nodup": {
+     "compounds": 2,
+     "range": 0.35,
+     "iqr": 0.175,
+     "qualifies": false
+    }
+   },
+   {
+    "assay": "CHEMBL5358792",
+    "document": "CHEMBL5356990",
+    "stratum": "other",
+    "all": {
+     "compounds": 3,
+     "range": 0.23,
+     "iqr": 0.115,
+     "qualifies": false
+    },
+    "nodup": {
+     "compounds": 2,
+     "range": 0.14,
+     "iqr": 0.07,
+     "qualifies": false
+    }
+   },
+   {
+    "assay": "CHEMBL5358793",
+    "document": "CHEMBL5356990",
+    "stratum": "other",
+    "all": {
+     "compounds": 1,
+     "range": 0.0,
+     "iqr": 0.0,
+     "qualifies": false
+    },
+    "nodup": {
+     "compounds": 1,
+     "range": 0.0,
+     "iqr": 0.0,
+     "qualifies": false
+    }
+   },
+   {
+    "assay": "CHEMBL5358794",
+    "document": "CHEMBL5356990",
+    "stratum": "inhibitor",
+    "all": {
+     "compounds": 2,
+     "range": 0.45,
+     "iqr": 0.225,
+     "qualifies": false
+    },
+    "nodup": {
+     "compounds": 2,
+     "range": 0.45,
+     "iqr": 0.225,
+     "qualifies": false
+    }
+   },
+   {
+    "assay": "CHEMBL5358795",
+    "document": "CHEMBL5356990",
+    "stratum": "potentiator",
+    "all": {
+     "compounds": 1,
+     "range": 0.0,
+     "iqr": 0.0,
+     "qualifies": false
+    },
+    "nodup": {
+     "compounds": 0,
+     "range": 0.0,
+     "iqr": 0.0,
+     "qualifies": false
+    }
+   },
+   {
+    "assay": "CHEMBL5358797",
+    "document": "CHEMBL5356990",
+    "stratum": "other",
+    "all": {
+     "compounds": 1,
+     "range": 0.0,
+     "iqr": 0.0,
+     "qualifies": false
+    },
+    "nodup": {
+     "compounds": 0,
+     "range": 0.0,
+     "iqr": 0.0,
+     "qualifies": false
+    }
+   },
+   {
+    "assay": "CHEMBL5358802",
+    "document": "CHEMBL5356990",
+    "stratum": "other",
+    "all": {
+     "compounds": 11,
+     "range": 1.46,
+     "iqr": 0.22,
+     "qualifies": false
+    },
+    "nodup": {
+     "compounds": 11,
+     "range": 1.46,
+     "iqr": 0.22,
+     "qualifies": false
+    }
+   },
+   {
+    "assay": "CHEMBL5506224",
+    "document": "CHEMBL5505953",
+    "stratum": "inhibitor",
+    "all": {
+     "compounds": 1,
+     "range": 0.0,
+     "iqr": 0.0,
+     "qualifies": false
+    },
+    "nodup": {
+     "compounds": 1,
+     "range": 0.0,
+     "iqr": 0.0,
+     "qualifies": false
+    }
+   },
+   {
+    "assay": "CHEMBL5524057",
+    "document": "CHEMBL5523680",
+    "stratum": "potentiator",
+    "all": {
+     "compounds": 1,
+     "range": 0.0,
+     "iqr": 0.0,
+     "qualifies": false
+    },
+    "nodup": {
+     "compounds": 0,
+     "range": 0.0,
+     "iqr": 0.0,
+     "qualifies": false
+    }
+   },
+   {
+    "assay": "CHEMBL5524058",
+    "document": "CHEMBL5523680",
+    "stratum": "potentiator",
+    "all": {
+     "compounds": 2,
+     "range": 0.82,
+     "iqr": 0.41,
+     "qualifies": false
+    },
+    "nodup": {
+     "compounds": 0,
+     "range": 0.0,
+     "iqr": 0.0,
+     "qualifies": false
+    }
+   },
+   {
+    "assay": "CHEMBL5524059",
+    "document": "CHEMBL5523680",
+    "stratum": "potentiator",
+    "all": {
+     "compounds": 1,
+     "range": 0.0,
+     "iqr": 0.0,
+     "qualifies": false
+    },
+    "nodup": {
+     "compounds": 1,
+     "range": 0.0,
+     "iqr": 0.0,
+     "qualifies": false
+    }
+   },
+   {
+    "assay": "CHEMBL5524060",
+    "document": "CHEMBL5523680",
+    "stratum": "potentiator",
+    "all": {
+     "compounds": 1,
+     "range": 0.0,
+     "iqr": 0.0,
+     "qualifies": false
+    },
+    "nodup": {
+     "compounds": 1,
+     "range": 0.0,
+     "iqr": 0.0,
+     "qualifies": false
+    }
+   },
+   {
+    "assay": "CHEMBL5524062",
+    "document": "CHEMBL5523680",
+    "stratum": "potentiator",
+    "all": {
+     "compounds": 1,
+     "range": 0.0,
+     "iqr": 0.0,
+     "qualifies": false
+    },
+    "nodup": {
+     "compounds": 1,
+     "range": 0.0,
+     "iqr": 0.0,
+     "qualifies": false
+    }
+   },
+   {
+    "assay": "CHEMBL5524063",
+    "document": "CHEMBL5523680",
+    "stratum": "potentiator",
+    "all": {
+     "compounds": 1,
+     "range": 0.0,
+     "iqr": 0.0,
+     "qualifies": false
+    },
+    "nodup": {
+     "compounds": 1,
+     "range": 0.0,
+     "iqr": 0.0,
+     "qualifies": false
+    }
+   },
+   {
+    "assay": "CHEMBL5524064",
+    "document": "CHEMBL5523680",
+    "stratum": "potentiator",
+    "all": {
+     "compounds": 3,
+     "range": 0.8,
+     "iqr": 0.4,
+     "qualifies": false
+    },
+    "nodup": {
+     "compounds": 3,
+     "range": 0.8,
+     "iqr": 0.4,
+     "qualifies": false
+    }
+   },
+   {
+    "assay": "CHEMBL5524065",
+    "document": "CHEMBL5523680",
+    "stratum": "corrector",
+    "all": {
+     "compounds": 1,
+     "range": 0.0,
+     "iqr": 0.0,
+     "qualifies": false
+    },
+    "nodup": {
+     "compounds": 1,
+     "range": 0.0,
+     "iqr": 0.0,
+     "qualifies": false
+    }
+   },
+   {
+    "assay": "CHEMBL5524066",
+    "document": "CHEMBL5523680",
+    "stratum": "other",
+    "all": {
+     "compounds": 6,
+     "range": 0.65,
+     "iqr": 0.397,
+     "qualifies": false
+    },
+    "nodup": {
+     "compounds": 6,
+     "range": 0.65,
+     "iqr": 0.397,
+     "qualifies": false
+    }
+   },
+   {
+    "assay": "CHEMBL5579476",
+    "document": "CHEMBL5576150",
+    "stratum": "corrector",
+    "all": {
+     "compounds": 5,
+     "range": 0.58,
+     "iqr": 0.31,
+     "qualifies": false
+    },
+    "nodup": {
+     "compounds": 5,
+     "range": 0.58,
+     "iqr": 0.31,
+     "qualifies": false
+    }
+   },
+   {
+    "assay": "CHEMBL5610592",
+    "document": "CHEMBL5608218",
+    "stratum": "corrector",
+    "all": {
+     "compounds": 3,
+     "range": 0.62,
+     "iqr": 0.31,
+     "qualifies": false
+    },
+    "nodup": {
+     "compounds": 3,
+     "range": 0.62,
+     "iqr": 0.31,
+     "qualifies": false
+    }
+   },
+   {
+    "assay": "CHEMBL5610593",
+    "document": "CHEMBL5608218",
+    "stratum": "corrector",
+    "all": {
+     "compounds": 3,
+     "range": 0.68,
+     "iqr": 0.34,
+     "qualifies": false
+    },
+    "nodup": {
+     "compounds": 3,
+     "range": 0.68,
+     "iqr": 0.34,
+     "qualifies": false
+    }
+   },
+   {
+    "assay": "CHEMBL5730587",
+    "document": "CHEMBL5725336",
+    "stratum": "potentiator",
+    "all": {
+     "compounds": 7,
+     "range": 0.0,
+     "iqr": 0.0,
+     "qualifies": false
+    },
+    "nodup": {
+     "compounds": 7,
+     "range": 0.0,
+     "iqr": 0.0,
+     "qualifies": false
+    }
+   },
+   {
+    "assay": "CHEMBL5731269",
+    "document": "CHEMBL5725663",
+    "stratum": "potentiator",
+    "all": {
+     "compounds": 14,
+     "range": 2.08,
+     "iqr": 1.12,
+     "qualifies": false
+    },
+    "nodup": {
+     "compounds": 3,
+     "range": 1.68,
+     "iqr": 0.84,
+     "qualifies": false
+    }
+   },
+   {
+    "assay": "CHEMBL5731607",
+    "document": "CHEMBL5725855",
+    "stratum": "potentiator",
+    "all": {
+     "compounds": 13,
+     "range": 1.355,
+     "iqr": 0.24,
+     "qualifies": false
+    },
+    "nodup": {
+     "compounds": 13,
+     "range": 1.355,
+     "iqr": 0.24,
+     "qualifies": false
+    }
+   },
+   {
+    "assay": "CHEMBL5731659",
+    "document": "CHEMBL5725896",
+    "stratum": "potentiator",
+    "all": {
+     "compounds": 3,
+     "range": 0.69,
+     "iqr": 0.345,
+     "qualifies": false
+    },
+    "nodup": {
+     "compounds": 3,
+     "range": 0.69,
+     "iqr": 0.345,
+     "qualifies": false
+    }
+   },
+   {
+    "assay": "CHEMBL5731660",
+    "document": "CHEMBL5725896",
+    "stratum": "other",
+    "all": {
+     "compounds": 3,
+     "range": 1.02,
+     "iqr": 0.51,
+     "qualifies": false
+    },
+    "nodup": {
+     "compounds": 3,
+     "range": 1.02,
+     "iqr": 0.51,
+     "qualifies": false
+    }
+   },
+   {
+    "assay": "CHEMBL5731661",
+    "document": "CHEMBL5725896",
+    "stratum": "potentiator",
+    "all": {
+     "compounds": 2,
+     "range": 2.69,
+     "iqr": 1.345,
+     "qualifies": false
+    },
+    "nodup": {
+     "compounds": 2,
+     "range": 2.69,
+     "iqr": 1.345,
+     "qualifies": false
+    }
+   },
+   {
+    "assay": "CHEMBL5731677",
+    "document": "CHEMBL5725906",
+    "stratum": "potentiator",
+    "all": {
+     "compounds": 36,
+     "range": 2.67,
+     "iqr": 0.877,
+     "qualifies": true
+    },
+    "nodup": {
+     "compounds": 36,
+     "range": 2.67,
+     "iqr": 0.877,
+     "qualifies": true
+    }
+   },
+   {
+    "assay": "CHEMBL5731678",
+    "document": "CHEMBL5725906",
+    "stratum": "potentiator",
+    "all": {
+     "compounds": 34,
+     "range": 3.11,
+     "iqr": 0.819,
+     "qualifies": true
+    },
+    "nodup": {
+     "compounds": 34,
+     "range": 3.11,
+     "iqr": 0.819,
+     "qualifies": true
+    }
+   },
+   {
+    "assay": "CHEMBL5737578",
+    "document": "CHEMBL5728838",
+    "stratum": "other",
+    "all": {
+     "compounds": 48,
+     "range": 1.465,
+     "iqr": 1.035,
+     "qualifies": true
+    },
+    "nodup": {
+     "compounds": 48,
+     "range": 1.465,
+     "iqr": 1.035,
+     "qualifies": true
+    }
+   },
+   {
+    "assay": "CHEMBL6075110",
+    "document": "CHEMBL6074626",
+    "stratum": "other",
+    "all": {
+     "compounds": 1,
+     "range": 0.0,
+     "iqr": 0.0,
+     "qualifies": false
+    },
+    "nodup": {
+     "compounds": 1,
+     "range": 0.0,
+     "iqr": 0.0,
+     "qualifies": false
+    }
+   },
+   {
+    "assay": "CHEMBL6126616",
+    "document": "CHEMBL6121060",
+    "stratum": "other",
+    "all": {
+     "compounds": 46,
+     "range": 3.58,
+     "iqr": 1.362,
+     "qualifies": true
+    },
+    "nodup": {
+     "compounds": 33,
+     "range": 3.06,
+     "iqr": 1.42,
+     "qualifies": true
+    }
+   },
+   {
+    "assay": "CHEMBL6126623",
+    "document": "CHEMBL6121060",
+    "stratum": "potentiator",
+    "all": {
+     "compounds": 3,
+     "range": 0.24,
+     "iqr": 0.12,
+     "qualifies": false
+    },
+    "nodup": {
+     "compounds": 3,
+     "range": 0.24,
+     "iqr": 0.12,
+     "qualifies": false
+    }
+   },
+   {
+    "assay": "CHEMBL6126626",
+    "document": "CHEMBL6121060",
+    "stratum": "potentiator",
+    "all": {
+     "compounds": 9,
+     "range": 2.27,
+     "iqr": 1.4,
+     "qualifies": false
+    },
+    "nodup": {
+     "compounds": 6,
+     "range": 2.27,
+     "iqr": 1.38,
+     "qualifies": false
+    }
+   },
+   {
+    "assay": "CHEMBL6126646",
+    "document": "CHEMBL6121060",
+    "stratum": "potentiator",
+    "all": {
+     "compounds": 3,
+     "range": 0.58,
+     "iqr": 0.29,
+     "qualifies": false
+    },
+    "nodup": {
+     "compounds": 0,
+     "range": 0.0,
+     "iqr": 0.0,
+     "qualifies": false
+    }
+   },
+   {
+    "assay": "CHEMBL6126647",
+    "document": "CHEMBL6121060",
+    "stratum": "potentiator",
+    "all": {
+     "compounds": 7,
+     "range": 2.0,
+     "iqr": 0.56,
+     "qualifies": false
+    },
+    "nodup": {
+     "compounds": 6,
+     "range": 1.4,
+     "iqr": 0.42,
+     "qualifies": false
+    }
+   },
+   {
+    "assay": "CHEMBL6126652",
+    "document": "CHEMBL6121060",
+    "stratum": "potentiator",
+    "all": {
+     "compounds": 6,
+     "range": 0.5,
+     "iqr": 0.21,
+     "qualifies": false
+    },
+    "nodup": {
+     "compounds": 6,
+     "range": 0.5,
+     "iqr": 0.21,
+     "qualifies": false
+    }
+   },
+   {
+    "assay": "CHEMBL6157282",
+    "document": "CHEMBL6153119",
+    "stratum": "corrector",
+    "all": {
+     "compounds": 5,
+     "range": 2.16,
+     "iqr": 1.2,
+     "qualifies": false
+    },
+    "nodup": {
+     "compounds": 5,
+     "range": 2.16,
+     "iqr": 1.2,
+     "qualifies": false
+    }
+   },
+   {
+    "assay": "CHEMBL665292",
+    "document": "CHEMBL1148470",
+    "stratum": "other",
+    "all": {
+     "compounds": 6,
+     "range": 2.1,
+     "iqr": 0.293,
+     "qualifies": false
+    },
+    "nodup": {
+     "compounds": 6,
+     "range": 2.1,
+     "iqr": 0.293,
+     "qualifies": false
+    }
+   },
+   {
+    "assay": "CHEMBL665293",
+    "document": "CHEMBL1148470",
+    "stratum": "other",
+    "all": {
+     "compounds": 6,
+     "range": 1.62,
+     "iqr": 0.32,
+     "qualifies": false
+    },
+    "nodup": {
+     "compounds": 6,
+     "range": 1.62,
+     "iqr": 0.32,
+     "qualifies": false
+    }
+   },
+   {
+    "assay": "CHEMBL833631",
+    "document": "CHEMBL1143534",
+    "stratum": "other",
+    "all": {
+     "compounds": 43,
+     "range": 2.23,
+     "iqr": 1.065,
+     "qualifies": true
+    },
+    "nodup": {
+     "compounds": 43,
+     "range": 2.23,
+     "iqr": 1.065,
+     "qualifies": true
+    }
+   },
+   {
+    "assay": "CHEMBL928176",
+    "document": "CHEMBL1144813",
+    "stratum": "corrector",
+    "all": {
+     "compounds": 9,
+     "range": 0.2,
+     "iqr": 0.14,
+     "qualifies": false
+    },
+    "nodup": {
+     "compounds": 9,
+     "range": 0.2,
+     "iqr": 0.14,
+     "qualifies": false
+    }
+   },
+   {
+    "assay": "CHEMBL936826",
+    "document": "CHEMBL1145498",
+    "stratum": "other",
+    "all": {
+     "compounds": 1,
+     "range": 0.0,
+     "iqr": 0.0,
+     "qualifies": false
+    },
+    "nodup": {
+     "compounds": 1,
+     "range": 0.0,
+     "iqr": 0.0,
+     "qualifies": false
+    }
+   },
+   {
+    "assay": "CHEMBL939223",
+    "document": "CHEMBL1145498",
+    "stratum": "other",
+    "all": {
+     "compounds": 1,
+     "range": 0.0,
+     "iqr": 0.0,
+     "qualifies": false
+    },
+    "nodup": {
+     "compounds": 1,
+     "range": 0.0,
+     "iqr": 0.0,
+     "qualifies": false
+    }
+   },
+   {
+    "assay": "CHEMBL939224",
+    "document": "CHEMBL1145498",
+    "stratum": "other",
+    "all": {
+     "compounds": 1,
+     "range": 0.0,
+     "iqr": 0.0,
+     "qualifies": false
+    },
+    "nodup": {
+     "compounds": 1,
+     "range": 0.0,
+     "iqr": 0.0,
+     "qualifies": false
+    }
+   },
+   {
+    "assay": "CHEMBL976298",
+    "document": "CHEMBL1139397",
+    "stratum": "inhibitor",
+    "all": {
+     "compounds": 43,
+     "range": 2.12,
+     "iqr": 0.56,
+     "qualifies": true
+    },
+    "nodup": {
+     "compounds": 43,
+     "range": 2.12,
+     "iqr": 0.56,
+     "qualifies": true
+    }
+   },
+   {
+    "assay": "CHEMBL982872",
+    "document": "CHEMBL1155125",
+    "stratum": "other",
+    "all": {
+     "compounds": 2,
+     "range": 0.1,
+     "iqr": 0.05,
+     "qualifies": false
+    },
+    "nodup": {
+     "compounds": 2,
+     "range": 0.1,
+     "iqr": 0.05,
+     "qualifies": false
+    }
+   }
+  ],
+  "assays_by_stratum": {
+   "other": 39,
+   "inhibitor": 15,
+   "corrector": 32,
+   "potentiator": 56
+  }
+ },
+ "strata": {
+  "potentiator": {
+   "qualifying_assays": 7,
+   "qualifying_assays_with_iqr_at_least_0_5": 7,
+   "qualifying_assays_counting_duplicates": 7,
+   "qualifying_publication_documents": 5,
+   "distinct_first_authors": 5,
+   "qualifying_non_publication_documents": 1
+  },
+  "corrector": {
+   "qualifying_assays": 3,
+   "qualifying_assays_with_iqr_at_least_0_5": 2,
+   "qualifying_assays_counting_duplicates": 3,
+   "qualifying_publication_documents": 3,
+   "distinct_first_authors": 3,
+   "qualifying_non_publication_documents": 0
+  },
+  "inhibitor": {
+   "qualifying_assays": 3,
+   "qualifying_assays_with_iqr_at_least_0_5": 2,
+   "qualifying_assays_counting_duplicates": 3,
+   "qualifying_publication_documents": 3,
+   "distinct_first_authors": 3,
+   "qualifying_non_publication_documents": 0
+  },
+  "other": {
+   "qualifying_assays": 7,
+   "qualifying_assays_with_iqr_at_least_0_5": 7,
+   "qualifying_assays_counting_duplicates": 7,
+   "qualifying_publication_documents": 6,
+   "distinct_first_authors": 6,
+   "qualifying_non_publication_documents": 1
+  },
+  "no description": {
+   "qualifying_assays": 0,
+   "qualifying_assays_with_iqr_at_least_0_5": 0,
+   "qualifying_assays_counting_duplicates": 0,
+   "qualifying_publication_documents": 0,
+   "distinct_first_authors": 0,
+   "qualifying_non_publication_documents": 0
+  }
+ },
+ "largest_stratum_qualifying_publication_documents": 5,
+ "reading": "borderline"
+}
