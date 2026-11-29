@@ -1,0 +1,4370 @@
+{
+ "source": "clinicaltrials-gov (ClinicalTrials.gov API v2, GET studies)",
+ "query": {
+  "query.cond": "cystic fibrosis",
+  "filter.advanced": "AREA[StudyType]INTERVENTIONAL AND AREA[LocationCountry]\"United States\" AND AREA[PrimaryCompletionDate]RANGE[2017-01-01,2024-06-30]",
+  "pageSize": "50"
+ },
+ "fetched_on_utc": "2026-11-29T05:21:11+00:00",
+ "pages": 5,
+ "done_sha256": "3977ab2a19ec363fa1a049ecedcc307536d1e0372361f83a14c75541eb6c4246",
+ "nlm_disclaimer": "ClinicalTrials.gov does not evaluate safety or efficacy; listing on the registry does not denote government endorsement.",
+ "studies": [
+  {
+   "nctId": "NCT00589745",
+   "studyType": "INTERVENTIONAL",
+   "conditions": [
+    "Cystic Fibrosis"
+   ],
+   "phases": [
+    "NA"
+   ],
+   "overallStatus": "COMPLETED",
+   "primaryCompletionDate": "2019-12-18",
+   "leadSponsorClass": "OTHER",
+   "isFdaRegulatedDrug": null,
+   "hasResults": false,
+   "countries": [
+    "United States"
+   ]
+  },
+  {
+   "nctId": "NCT00928135",
+   "studyType": "INTERVENTIONAL",
+   "conditions": [
+    "Cystic Fibrosis"
+   ],
+   "phases": [
+    "PHASE1",
+    "PHASE2"
+   ],
+   "overallStatus": "COMPLETED",
+   "primaryCompletionDate": "2018-04-09",
+   "leadSponsorClass": "OTHER",
+   "isFdaRegulatedDrug": true,
+   "hasResults": true,
+   "countries": [
+    "United States"
+   ]
+  },
+  {
+   "nctId": "NCT00967798",
+   "studyType": "INTERVENTIONAL",
+   "conditions": [
+    "Cystic Fibrosis",
+    "Prediabetes"
+   ],
+   "phases": [
+    "PHASE3"
+   ],
+   "overallStatus": "TERMINATED",
+   "primaryCompletionDate": "2017-03-31",
+   "leadSponsorClass": "OTHER",
+   "isFdaRegulatedDrug": true,
+   "hasResults": true,
+   "countries": [
+    "United States"
+   ]
+  },
+  {
+   "nctId": "NCT01100892",
+   "studyType": "INTERVENTIONAL",
+   "conditions": [
+    "Cystic Fibrosis",
+    "Diabetes"
+   ],
+   "phases": [
+    "PHASE3"
+   ],
+   "overallStatus": "COMPLETED",
+   "primaryCompletionDate": "2023-02",
+   "leadSponsorClass": "OTHER",
+   "isFdaRegulatedDrug": null,
+   "hasResults": false,
+   "countries": [
+    "Australia",
+    "United States"
+   ]
+  },
+  {
+   "nctId": "NCT01132482",
+   "studyType": "INTERVENTIONAL",
+   "conditions": [
+    "Cystic Fibrosis"
+   ],
+   "phases": [
+    "PHASE2"
+   ],
+   "overallStatus": "COMPLETED",
+   "primaryCompletionDate": "2017-05",
+   "leadSponsorClass": "OTHER",
+   "isFdaRegulatedDrug": null,
+   "hasResults": true,
+   "countries": [
+    "United States"
+   ]
+  },
+  {
+   "nctId": "NCT01426256",
+   "studyType": "INTERVENTIONAL",
+   "conditions": [
+    "Cystic Fibrosis",
+    "Respiratory Tract Infections"
+   ],
+   "phases": [
+    "PHASE3"
+   ],
+   "overallStatus": "COMPLETED",
+   "primaryCompletionDate": "2017-04",
+   "leadSponsorClass": "OTHER",
+   "isFdaRegulatedDrug": null,
+   "hasResults": false,
+   "countries": [
+    "United States"
+   ]
+  },
+  {
+   "nctId": "NCT01509339",
+   "studyType": "INTERVENTIONAL",
+   "conditions": [
+    "Cystic Fibrosis",
+    "Methicillin-resistant Staphylococcus Aureus"
+   ],
+   "phases": [
+    "PHASE1"
+   ],
+   "overallStatus": "WITHDRAWN",
+   "primaryCompletionDate": "2021-12-23",
+   "leadSponsorClass": "OTHER",
+   "isFdaRegulatedDrug": null,
+   "hasResults": false,
+   "countries": [
+    "United States"
+   ]
+  },
+  {
+   "nctId": "NCT01594827",
+   "studyType": "INTERVENTIONAL",
+   "conditions": [
+    "Cystic Fibrosis"
+   ],
+   "phases": [
+    "PHASE2"
+   ],
+   "overallStatus": "COMPLETED",
+   "primaryCompletionDate": "2017-12-30",
+   "leadSponsorClass": "OTHER",
+   "isFdaRegulatedDrug": null,
+   "hasResults": true,
+   "countries": [
+    "United States"
+   ]
+  },
+  {
+   "nctId": "NCT01744561",
+   "studyType": "INTERVENTIONAL",
+   "conditions": [
+    "Cystic Fibrosis"
+   ],
+   "phases": [
+    "NA"
+   ],
+   "overallStatus": "COMPLETED",
+   "primaryCompletionDate": "2018-10-15",
+   "leadSponsorClass": "OTHER",
+   "isFdaRegulatedDrug": false,
+   "hasResults": false,
+   "countries": [
+    "Austria",
+    "Canada",
+    "France",
+    "Germany",
+    "Netherlands",
+    "Switzerland",
+    "United Kingdom",
+    "United States"
+   ]
+  },
+  {
+   "nctId": "NCT01879228",
+   "studyType": "INTERVENTIONAL",
+   "conditions": [
+    "Cystic Fibrosis",
+    "Pancreatic Insufficiency"
+   ],
+   "phases": [
+    "NA"
+   ],
+   "overallStatus": "COMPLETED",
+   "primaryCompletionDate": "2019-12",
+   "leadSponsorClass": "OTHER",
+   "isFdaRegulatedDrug": null,
+   "hasResults": true,
+   "countries": [
+    "United States"
+   ]
+  },
+  {
+   "nctId": "NCT01887197",
+   "studyType": "INTERVENTIONAL",
+   "conditions": [
+    "Cystic Fibrosis"
+   ],
+   "phases": [
+    "PHASE1"
+   ],
+   "overallStatus": "COMPLETED",
+   "primaryCompletionDate": "2017-12",
+   "leadSponsorClass": "OTHER",
+   "isFdaRegulatedDrug": null,
+   "hasResults": false,
+   "countries": [
+    "United States"
+   ]
+  },
+  {
+   "nctId": "NCT01916577",
+   "studyType": "INTERVENTIONAL",
+   "conditions": [
+    "COPD",
+    "Cystic Fibrosis",
+    "Pulmonary Fibrosis"
+   ],
+   "phases": [
+    "PHASE1"
+   ],
+   "overallStatus": "COMPLETED",
+   "primaryCompletionDate": "2017-10",
+   "leadSponsorClass": "OTHER",
+   "isFdaRegulatedDrug": null,
+   "hasResults": false,
+   "countries": [
+    "United States"
+   ]
+  },
+  {
+   "nctId": "NCT02036879",
+   "studyType": "INTERVENTIONAL",
+   "conditions": [
+    "Cystic Fibrosis (CF)"
+   ],
+   "phases": [
+    "EARLY_PHASE1"
+   ],
+   "overallStatus": "COMPLETED",
+   "primaryCompletionDate": "2018-08",
+   "leadSponsorClass": "OTHER",
+   "isFdaRegulatedDrug": true,
+   "hasResults": false,
+   "countries": [
+    "United States"
+   ]
+  },
+  {
+   "nctId": "NCT02054156",
+   "studyType": "INTERVENTIONAL",
+   "conditions": [
+    "Cystic Fibrosis"
+   ],
+   "phases": [
+    "PHASE3"
+   ],
+   "overallStatus": "COMPLETED",
+   "primaryCompletionDate": "2018-08-23",
+   "leadSponsorClass": "OTHER",
+   "isFdaRegulatedDrug": null,
+   "hasResults": true,
+   "countries": [
+    "United States"
+   ]
+  },
+  {
+   "nctId": "NCT02057458",
+   "studyType": "INTERVENTIONAL",
+   "conditions": [
+    "Cystic Fibrosis"
+   ],
+   "phases": [
+    "PHASE2"
+   ],
+   "overallStatus": "COMPLETED",
+   "primaryCompletionDate": "2018-07",
+   "leadSponsorClass": "OTHER",
+   "isFdaRegulatedDrug": null,
+   "hasResults": true,
+   "countries": [
+    "United States"
+   ]
+  },
+  {
+   "nctId": "NCT02107859",
+   "studyType": "INTERVENTIONAL",
+   "conditions": [
+    "Cystic Fibrosis"
+   ],
+   "phases": [
+    "PHASE3"
+   ],
+   "overallStatus": "TERMINATED",
+   "primaryCompletionDate": "2017-06-05",
+   "leadSponsorClass": "INDUSTRY",
+   "isFdaRegulatedDrug": null,
+   "hasResults": true,
+   "countries": [
+    "Belgium",
+    "France",
+    "Israel",
+    "Italy",
+    "Spain",
+    "Sweden",
+    "United States"
+   ]
+  },
+  {
+   "nctId": "NCT02129803",
+   "studyType": "INTERVENTIONAL",
+   "conditions": [
+    "Cystic Fibrosis"
+   ],
+   "phases": [
+    "NA"
+   ],
+   "overallStatus": "COMPLETED",
+   "primaryCompletionDate": "2019-05-29",
+   "leadSponsorClass": "OTHER",
+   "isFdaRegulatedDrug": false,
+   "hasResults": true,
+   "countries": [
+    "United States"
+   ]
+  },
+  {
+   "nctId": "NCT02134353",
+   "studyType": "INTERVENTIONAL",
+   "conditions": [
+    "Cystic Fibrosis"
+   ],
+   "phases": [
+    "PHASE3"
+   ],
+   "overallStatus": "COMPLETED",
+   "primaryCompletionDate": "2017-02",
+   "leadSponsorClass": "INDUSTRY",
+   "isFdaRegulatedDrug": null,
+   "hasResults": true,
+   "countries": [
+    "Argentina",
+    "Australia",
+    "Belgium",
+    "Canada",
+    "Czechia",
+    "Hungary",
+    "Israel",
+    "Italy",
+    "Mexico",
+    "New Zealand",
+    "Poland",
+    "Romania",
+    "Russia",
+    "Slovakia",
+    "South Africa",
+    "Spain",
+    "Ukraine",
+    "United States"
+   ]
+  },
+  {
+   "nctId": "NCT02163681",
+   "studyType": "INTERVENTIONAL",
+   "conditions": [
+    "Healthy",
+    "Cystic Fibrosis (CF)",
+    "Asthma",
+    "Bronchopulmonary Dysplasia (BPD)"
+   ],
+   "phases": [
+    "NA"
+   ],
+   "overallStatus": "COMPLETED",
+   "primaryCompletionDate": "2018-06-30",
+   "leadSponsorClass": "OTHER",
+   "isFdaRegulatedDrug": null,
+   "hasResults": true,
+   "countries": [
+    "United States"
+   ]
+  },
+  {
+   "nctId": "NCT02170025",
+   "studyType": "INTERVENTIONAL",
+   "conditions": [
+    "Cystic Fibrosis"
+   ],
+   "phases": [
+    "PHASE2"
+   ],
+   "overallStatus": "TERMINATED",
+   "primaryCompletionDate": "2017-01-17",
+   "leadSponsorClass": "INDUSTRY",
+   "isFdaRegulatedDrug": true,
+   "hasResults": true,
+   "countries": [
+    "Belgium",
+    "Canada",
+    "France",
+    "Germany",
+    "Netherlands",
+    "United Kingdom",
+    "United States"
+   ]
+  },
+  {
+   "nctId": "NCT02202876",
+   "studyType": "INTERVENTIONAL",
+   "conditions": [
+    "Diabetes Mellitus, Type 2",
+    "Cystic Fibrosis"
+   ],
+   "phases": [
+    "NA"
+   ],
+   "overallStatus": "COMPLETED",
+   "primaryCompletionDate": "2018-09-09",
+   "leadSponsorClass": "OTHER",
+   "isFdaRegulatedDrug": false,
+   "hasResults": false,
+   "countries": [
+    "United States"
+   ]
+  },
+  {
+   "nctId": "NCT02239874",
+   "studyType": "INTERVENTIONAL",
+   "conditions": [
+    "Benign Breast Disease"
+   ],
+   "phases": [
+    "NA"
+   ],
+   "overallStatus": "UNKNOWN",
+   "primaryCompletionDate": "2022-03",
+   "leadSponsorClass": "OTHER",
+   "isFdaRegulatedDrug": null,
+   "hasResults": false,
+   "countries": [
+    "United States"
+   ]
+  },
+  {
+   "nctId": "NCT02277860",
+   "studyType": "INTERVENTIONAL",
+   "conditions": [
+    "Cystic Fibrosis"
+   ],
+   "phases": [
+    "NA"
+   ],
+   "overallStatus": "COMPLETED",
+   "primaryCompletionDate": "2017-12",
+   "leadSponsorClass": "OTHER",
+   "isFdaRegulatedDrug": null,
+   "hasResults": false,
+   "countries": [
+    "United States"
+   ]
+  },
+  {
+   "nctId": "NCT02323100",
+   "studyType": "INTERVENTIONAL",
+   "conditions": [
+    "Cystic Fibrosis"
+   ],
+   "phases": [
+    "PHASE1",
+    "PHASE2"
+   ],
+   "overallStatus": "TERMINATED",
+   "primaryCompletionDate": "2022-03-01",
+   "leadSponsorClass": "OTHER",
+   "isFdaRegulatedDrug": true,
+   "hasResults": true,
+   "countries": [
+    "United States"
+   ]
+  },
+  {
+   "nctId": "NCT02347657",
+   "studyType": "INTERVENTIONAL",
+   "conditions": [
+    "Cystic Fibrosis"
+   ],
+   "phases": [
+    "PHASE3"
+   ],
+   "overallStatus": "COMPLETED",
+   "primaryCompletionDate": "2017-01-20",
+   "leadSponsorClass": "INDUSTRY",
+   "isFdaRegulatedDrug": null,
+   "hasResults": true,
+   "countries": [
+    "Canada",
+    "Denmark",
+    "France",
+    "Germany",
+    "Ireland",
+    "Italy",
+    "Netherlands",
+    "Spain",
+    "Sweden",
+    "Switzerland",
+    "United Kingdom",
+    "United States"
+   ]
+  },
+  {
+   "nctId": "NCT02354859",
+   "studyType": "INTERVENTIONAL",
+   "conditions": [
+    "Cystic Fibrosis"
+   ],
+   "phases": [
+    "PHASE2"
+   ],
+   "overallStatus": "COMPLETED",
+   "primaryCompletionDate": "2018-02-01",
+   "leadSponsorClass": "OTHER",
+   "isFdaRegulatedDrug": null,
+   "hasResults": true,
+   "countries": [
+    "United States"
+   ]
+  },
+  {
+   "nctId": "NCT02378467",
+   "studyType": "INTERVENTIONAL",
+   "conditions": [
+    "Cystic Fibrosis"
+   ],
+   "phases": [
+    "NA"
+   ],
+   "overallStatus": "COMPLETED",
+   "primaryCompletionDate": "2018-08-31",
+   "leadSponsorClass": "OTHER",
+   "isFdaRegulatedDrug": null,
+   "hasResults": false,
+   "countries": [
+    "Canada",
+    "United States"
+   ]
+  },
+  {
+   "nctId": "NCT02392234",
+   "studyType": "INTERVENTIONAL",
+   "conditions": [
+    "Cystic Fibrosis"
+   ],
+   "phases": [
+    "PHASE3"
+   ],
+   "overallStatus": "COMPLETED",
+   "primaryCompletionDate": "2017-02",
+   "leadSponsorClass": "INDUSTRY",
+   "isFdaRegulatedDrug": null,
+   "hasResults": true,
+   "countries": [
+    "Australia",
+    "Belgium",
+    "Canada",
+    "France",
+    "Germany",
+    "Israel",
+    "Italy",
+    "Netherlands",
+    "Switzerland",
+    "United Kingdom",
+    "United States"
+   ]
+  },
+  {
+   "nctId": "NCT02398383",
+   "studyType": "INTERVENTIONAL",
+   "conditions": [
+    "Cystic Fibrosis",
+    "Cystic Fibrosis Related Diabetes"
+   ],
+   "phases": [
+    "EARLY_PHASE1"
+   ],
+   "overallStatus": "COMPLETED",
+   "primaryCompletionDate": "2017-06-22",
+   "leadSponsorClass": "OTHER",
+   "isFdaRegulatedDrug": null,
+   "hasResults": false,
+   "countries": [
+    "United States"
+   ]
+  },
+  {
+   "nctId": "NCT02412111",
+   "studyType": "INTERVENTIONAL",
+   "conditions": [
+    "Cystic Fibrosis"
+   ],
+   "phases": [
+    "PHASE3"
+   ],
+   "overallStatus": "COMPLETED",
+   "primaryCompletionDate": "2017-09",
+   "leadSponsorClass": "INDUSTRY",
+   "isFdaRegulatedDrug": null,
+   "hasResults": true,
+   "countries": [
+    "Australia",
+    "Austria",
+    "Belgium",
+    "Canada",
+    "France",
+    "Germany",
+    "Ireland",
+    "Italy",
+    "United Kingdom",
+    "United States"
+   ]
+  },
+  {
+   "nctId": "NCT02443688",
+   "studyType": "INTERVENTIONAL",
+   "conditions": [
+    "Cystic Fibrosis"
+   ],
+   "phases": [
+    "PHASE2"
+   ],
+   "overallStatus": "COMPLETED",
+   "primaryCompletionDate": "2018-04-20",
+   "leadSponsorClass": "OTHER",
+   "isFdaRegulatedDrug": null,
+   "hasResults": true,
+   "countries": [
+    "Belgium",
+    "Canada",
+    "France",
+    "Germany",
+    "Italy",
+    "United Kingdom",
+    "United States"
+   ]
+  },
+  {
+   "nctId": "NCT02444234",
+   "studyType": "INTERVENTIONAL",
+   "conditions": [
+    "Cystic Fibrosis"
+   ],
+   "phases": [
+    "PHASE4"
+   ],
+   "overallStatus": "COMPLETED",
+   "primaryCompletionDate": "2017-12-31",
+   "leadSponsorClass": "OTHER",
+   "isFdaRegulatedDrug": null,
+   "hasResults": true,
+   "countries": [
+    "United States"
+   ]
+  },
+  {
+   "nctId": "NCT02456103",
+   "studyType": "INTERVENTIONAL",
+   "conditions": [
+    "Cystic Fibrosis"
+   ],
+   "phases": [
+    "PHASE3"
+   ],
+   "overallStatus": "TERMINATED",
+   "primaryCompletionDate": "2017-06-02",
+   "leadSponsorClass": "INDUSTRY",
+   "isFdaRegulatedDrug": null,
+   "hasResults": true,
+   "countries": [
+    "Argentina",
+    "Australia",
+    "Belgium",
+    "Brazil",
+    "Bulgaria",
+    "Canada",
+    "France",
+    "Germany",
+    "Greece",
+    "Israel",
+    "Italy",
+    "Netherlands",
+    "Poland",
+    "Spain",
+    "United Kingdom",
+    "United States"
+   ]
+  },
+  {
+   "nctId": "NCT02496780",
+   "studyType": "INTERVENTIONAL",
+   "conditions": [
+    "Cystic Fibrosis"
+   ],
+   "phases": [
+    "PHASE2",
+    "PHASE3"
+   ],
+   "overallStatus": "TERMINATED",
+   "primaryCompletionDate": "2022-07",
+   "leadSponsorClass": "OTHER",
+   "isFdaRegulatedDrug": null,
+   "hasResults": true,
+   "countries": [
+    "United States"
+   ]
+  },
+  {
+   "nctId": "NCT02498535",
+   "studyType": "INTERVENTIONAL",
+   "conditions": [
+    "Cystic Fibrosis"
+   ],
+   "phases": [
+    "PHASE2"
+   ],
+   "overallStatus": "TERMINATED",
+   "primaryCompletionDate": "2020-06-01",
+   "leadSponsorClass": "INDUSTRY",
+   "isFdaRegulatedDrug": true,
+   "hasResults": false,
+   "countries": [
+    "Canada",
+    "United States"
+   ]
+  },
+  {
+   "nctId": "NCT02508207",
+   "studyType": "INTERVENTIONAL",
+   "conditions": [
+    "Cystic Fibrosis"
+   ],
+   "phases": [
+    "PHASE2"
+   ],
+   "overallStatus": "COMPLETED",
+   "primaryCompletionDate": "2017-06",
+   "leadSponsorClass": "INDUSTRY",
+   "isFdaRegulatedDrug": null,
+   "hasResults": true,
+   "countries": [
+    "United States"
+   ]
+  },
+  {
+   "nctId": "NCT02532764",
+   "studyType": "INTERVENTIONAL",
+   "conditions": [
+    "Cystic Fibrosis"
+   ],
+   "phases": [
+    "PHASE1",
+    "PHASE2"
+   ],
+   "overallStatus": "COMPLETED",
+   "primaryCompletionDate": "2017-09-14",
+   "leadSponsorClass": "INDUSTRY",
+   "isFdaRegulatedDrug": null,
+   "hasResults": true,
+   "countries": [
+    "Belgium",
+    "Canada",
+    "Czechia",
+    "Denmark",
+    "France",
+    "Germany",
+    "Italy",
+    "Spain",
+    "United Kingdom",
+    "United States"
+   ]
+  },
+  {
+   "nctId": "NCT02544451",
+   "studyType": "INTERVENTIONAL",
+   "conditions": [
+    "Cystic Fibrosis"
+   ],
+   "phases": [
+    "PHASE3"
+   ],
+   "overallStatus": "COMPLETED",
+   "primaryCompletionDate": "2018-08",
+   "leadSponsorClass": "INDUSTRY",
+   "isFdaRegulatedDrug": null,
+   "hasResults": true,
+   "countries": [
+    "Australia",
+    "Belgium",
+    "Canada",
+    "Denmark",
+    "France",
+    "Germany",
+    "Sweden",
+    "United Kingdom",
+    "United States"
+   ]
+  },
+  {
+   "nctId": "NCT02547116",
+   "studyType": "INTERVENTIONAL",
+   "conditions": [
+    "Cystic Fibrosis",
+    "MRSA"
+   ],
+   "phases": [
+    "PHASE4"
+   ],
+   "overallStatus": "WITHDRAWN",
+   "primaryCompletionDate": "2021-12",
+   "leadSponsorClass": "OTHER",
+   "isFdaRegulatedDrug": true,
+   "hasResults": false,
+   "countries": [
+    "United States"
+   ]
+  },
+  {
+   "nctId": "NCT02565914",
+   "studyType": "INTERVENTIONAL",
+   "conditions": [
+    "Cystic Fibrosis"
+   ],
+   "phases": [
+    "PHASE3"
+   ],
+   "overallStatus": "COMPLETED",
+   "primaryCompletionDate": "2019-05",
+   "leadSponsorClass": "INDUSTRY",
+   "isFdaRegulatedDrug": null,
+   "hasResults": true,
+   "countries": [
+    "Australia",
+    "Austria",
+    "Belgium",
+    "Canada",
+    "Denmark",
+    "France",
+    "Germany",
+    "Ireland",
+    "Israel",
+    "Italy",
+    "Netherlands",
+    "Spain",
+    "Sweden",
+    "Switzerland",
+    "United Kingdom",
+    "United States"
+   ]
+  },
+  {
+   "nctId": "NCT02566044",
+   "studyType": "INTERVENTIONAL",
+   "conditions": [
+    "Pulmonary Cystic Fibrosis"
+   ],
+   "phases": [
+    "PHASE1",
+    "PHASE2"
+   ],
+   "overallStatus": "COMPLETED",
+   "primaryCompletionDate": "2018-04-24",
+   "leadSponsorClass": "INDUSTRY",
+   "isFdaRegulatedDrug": true,
+   "hasResults": true,
+   "countries": [
+    "Germany",
+    "United States"
+   ]
+  },
+  {
+   "nctId": "NCT02589444",
+   "studyType": "INTERVENTIONAL",
+   "conditions": [
+    "Vitamin D Deficiency",
+    "Cystic Fibrosis"
+   ],
+   "phases": [
+    "NA"
+   ],
+   "overallStatus": "COMPLETED",
+   "primaryCompletionDate": "2017-02",
+   "leadSponsorClass": "OTHER",
+   "isFdaRegulatedDrug": null,
+   "hasResults": false,
+   "countries": [
+    "United States"
+   ]
+  },
+  {
+   "nctId": "NCT02613884",
+   "studyType": "INTERVENTIONAL",
+   "conditions": [
+    "Vitamin D Deficiency"
+   ],
+   "phases": [
+    "PHASE2"
+   ],
+   "overallStatus": "COMPLETED",
+   "primaryCompletionDate": "2019-11-25",
+   "leadSponsorClass": "OTHER",
+   "isFdaRegulatedDrug": true,
+   "hasResults": true,
+   "countries": [
+    "United States"
+   ]
+  },
+  {
+   "nctId": "NCT02625246",
+   "studyType": "INTERVENTIONAL",
+   "conditions": [
+    "Bronchiectasis"
+   ],
+   "phases": [
+    "PHASE1"
+   ],
+   "overallStatus": "COMPLETED",
+   "primaryCompletionDate": "2019-05-15",
+   "leadSponsorClass": "OTHER",
+   "isFdaRegulatedDrug": null,
+   "hasResults": false,
+   "countries": [
+    "United States"
+   ]
+  },
+  {
+   "nctId": "NCT02626182",
+   "studyType": "INTERVENTIONAL",
+   "conditions": [
+    "Cystic Fibrosis"
+   ],
+   "phases": [
+    "PHASE1",
+    "PHASE2"
+   ],
+   "overallStatus": "COMPLETED",
+   "primaryCompletionDate": "2018-01-18",
+   "leadSponsorClass": "OTHER",
+   "isFdaRegulatedDrug": null,
+   "hasResults": true,
+   "countries": [
+    "United States"
+   ]
+  },
+  {
+   "nctId": "NCT02668575",
+   "studyType": "INTERVENTIONAL",
+   "conditions": [
+    "Cystic Fibrosis"
+   ],
+   "phases": [
+    "NA"
+   ],
+   "overallStatus": "COMPLETED",
+   "primaryCompletionDate": "2018-11-29",
+   "leadSponsorClass": "OTHER",
+   "isFdaRegulatedDrug": null,
+   "hasResults": false,
+   "countries": [
+    "United States"
+   ]
+  },
+  {
+   "nctId": "NCT02677701",
+   "studyType": "INTERVENTIONAL",
+   "conditions": [
+    "Cystic Fibrosis"
+   ],
+   "phases": [
+    "PHASE4"
+   ],
+   "overallStatus": "COMPLETED",
+   "primaryCompletionDate": "2020-02-13",
+   "leadSponsorClass": "OTHER",
+   "isFdaRegulatedDrug": null,
+   "hasResults": true,
+   "countries": [
+    "United States"
+   ]
+  },
+  {
+   "nctId": "NCT02694393",
+   "studyType": "INTERVENTIONAL",
+   "conditions": [
+    "Cystic Fibrosis"
+   ],
+   "phases": [
+    "PHASE1",
+    "PHASE2"
+   ],
+   "overallStatus": "TERMINATED",
+   "primaryCompletionDate": "2022-07-21",
+   "leadSponsorClass": "INDIV",
+   "isFdaRegulatedDrug": null,
+   "hasResults": true,
+   "countries": [
+    "United States"
+   ]
+  },
+  {
+   "nctId": "NCT02709109",
+   "studyType": "INTERVENTIONAL",
+   "conditions": [
+    "Cystic Fibrosis"
+   ],
+   "phases": [
+    "PHASE2"
+   ],
+   "overallStatus": "COMPLETED",
+   "primaryCompletionDate": "2017-09",
+   "leadSponsorClass": "INDUSTRY",
+   "isFdaRegulatedDrug": true,
+   "hasResults": true,
+   "countries": [
+    "France",
+    "Ireland",
+    "United Kingdom",
+    "United States"
+   ]
+  },
+  {
+   "nctId": "NCT02715921",
+   "studyType": "INTERVENTIONAL",
+   "conditions": [
+    "Cystic Fibrosis"
+   ],
+   "phases": [
+    "NA"
+   ],
+   "overallStatus": "COMPLETED",
+   "primaryCompletionDate": "2019-04-25",
+   "leadSponsorClass": "OTHER",
+   "isFdaRegulatedDrug": false,
+   "hasResults": false,
+   "countries": [
+    "United States"
+   ]
+  },
+  {
+   "nctId": "NCT02718495",
+   "studyType": "INTERVENTIONAL",
+   "conditions": [
+    "Cystic Fibrosis"
+   ],
+   "phases": [
+    "PHASE1",
+    "PHASE2"
+   ],
+   "overallStatus": "COMPLETED",
+   "primaryCompletionDate": "2017-11-28",
+   "leadSponsorClass": "INDUSTRY",
+   "isFdaRegulatedDrug": null,
+   "hasResults": false,
+   "countries": [
+    "Canada",
+    "Denmark",
+    "France",
+    "Germany",
+    "United States"
+   ]
+  },
+  {
+   "nctId": "NCT02724527",
+   "studyType": "INTERVENTIONAL",
+   "conditions": [
+    "Cystic Fibrosis"
+   ],
+   "phases": [
+    "PHASE2"
+   ],
+   "overallStatus": "UNKNOWN",
+   "primaryCompletionDate": "2017-04",
+   "leadSponsorClass": "INDUSTRY",
+   "isFdaRegulatedDrug": null,
+   "hasResults": false,
+   "countries": [
+    "United States"
+   ]
+  },
+  {
+   "nctId": "NCT02725567",
+   "studyType": "INTERVENTIONAL",
+   "conditions": [
+    "Cystic Fibrosis"
+   ],
+   "phases": [
+    "PHASE3"
+   ],
+   "overallStatus": "COMPLETED",
+   "primaryCompletionDate": "2022-06-28",
+   "leadSponsorClass": "INDUSTRY",
+   "isFdaRegulatedDrug": null,
+   "hasResults": true,
+   "countries": [
+    "Australia",
+    "Canada",
+    "Ireland",
+    "United Kingdom",
+    "United States"
+   ]
+  },
+  {
+   "nctId": "NCT02730793",
+   "studyType": "INTERVENTIONAL",
+   "conditions": [
+    "Cystic Fibrosis"
+   ],
+   "phases": [
+    "PHASE2"
+   ],
+   "overallStatus": "TERMINATED",
+   "primaryCompletionDate": "2019-09-19",
+   "leadSponsorClass": "OTHER",
+   "isFdaRegulatedDrug": true,
+   "hasResults": true,
+   "countries": [
+    "United States"
+   ]
+  },
+  {
+   "nctId": "NCT02750501",
+   "studyType": "INTERVENTIONAL",
+   "conditions": [
+    "Cystic Fibrosis"
+   ],
+   "phases": [
+    "NA"
+   ],
+   "overallStatus": "COMPLETED",
+   "primaryCompletionDate": "2017-03-30",
+   "leadSponsorClass": "INDUSTRY",
+   "isFdaRegulatedDrug": false,
+   "hasResults": true,
+   "countries": [
+    "United States"
+   ]
+  },
+  {
+   "nctId": "NCT02781610",
+   "studyType": "INTERVENTIONAL",
+   "conditions": [
+    "Pulmonary Cystic Fibrosis"
+   ],
+   "phases": [
+    "PHASE4"
+   ],
+   "overallStatus": "COMPLETED",
+   "primaryCompletionDate": "2020-03-06",
+   "leadSponsorClass": "OTHER",
+   "isFdaRegulatedDrug": null,
+   "hasResults": true,
+   "countries": [
+    "Canada",
+    "United States"
+   ]
+  },
+  {
+   "nctId": "NCT02797132",
+   "studyType": "INTERVENTIONAL",
+   "conditions": [
+    "Cystic Fibrosis"
+   ],
+   "phases": [
+    "PHASE3"
+   ],
+   "overallStatus": "COMPLETED",
+   "primaryCompletionDate": "2017-09",
+   "leadSponsorClass": "INDUSTRY",
+   "isFdaRegulatedDrug": null,
+   "hasResults": true,
+   "countries": [
+    "Canada",
+    "United States"
+   ]
+  },
+  {
+   "nctId": "NCT02819856",
+   "studyType": "INTERVENTIONAL",
+   "conditions": [
+    "Ototoxicity"
+   ],
+   "phases": [
+    "PHASE2"
+   ],
+   "overallStatus": "COMPLETED",
+   "primaryCompletionDate": "2023-04-07",
+   "leadSponsorClass": "INDUSTRY",
+   "isFdaRegulatedDrug": true,
+   "hasResults": true,
+   "countries": [
+    "United States"
+   ]
+  },
+  {
+   "nctId": "NCT02823470",
+   "studyType": "INTERVENTIONAL",
+   "conditions": [
+    "Cystic Fibrosis"
+   ],
+   "phases": [
+    "PHASE4"
+   ],
+   "overallStatus": "TERMINATED",
+   "primaryCompletionDate": "2017-08",
+   "leadSponsorClass": "INDUSTRY",
+   "isFdaRegulatedDrug": null,
+   "hasResults": true,
+   "countries": [
+    "Canada",
+    "United States"
+   ]
+  },
+  {
+   "nctId": "NCT02823964",
+   "studyType": "INTERVENTIONAL",
+   "conditions": [
+    "Exocrine Pancreatic Insufficiency",
+    "Cystic Fibrosis"
+   ],
+   "phases": [
+    "PHASE4"
+   ],
+   "overallStatus": "COMPLETED",
+   "primaryCompletionDate": "2018-03",
+   "leadSponsorClass": "INDUSTRY",
+   "isFdaRegulatedDrug": null,
+   "hasResults": true,
+   "countries": [
+    "Czechia",
+    "Hungary",
+    "Israel",
+    "Poland",
+    "Spain",
+    "United States"
+   ]
+  },
+  {
+   "nctId": "NCT02866721",
+   "studyType": "INTERVENTIONAL",
+   "conditions": [
+    "Cystic Fibrosis"
+   ],
+   "phases": [
+    "PHASE1"
+   ],
+   "overallStatus": "COMPLETED",
+   "primaryCompletionDate": "2020-08",
+   "leadSponsorClass": "OTHER",
+   "isFdaRegulatedDrug": null,
+   "hasResults": true,
+   "countries": [
+    "United States"
+   ]
+  },
+  {
+   "nctId": "NCT02918409",
+   "studyType": "INTERVENTIONAL",
+   "conditions": [
+    "Cystic Fibrosis"
+   ],
+   "phases": [
+    "PHASE4"
+   ],
+   "overallStatus": "COMPLETED",
+   "primaryCompletionDate": "2020-09-10",
+   "leadSponsorClass": "OTHER",
+   "isFdaRegulatedDrug": null,
+   "hasResults": true,
+   "countries": [
+    "United States"
+   ]
+  },
+  {
+   "nctId": "NCT02947126",
+   "studyType": "INTERVENTIONAL",
+   "conditions": [
+    "Cystic Fibrosis"
+   ],
+   "phases": [
+    "PHASE1"
+   ],
+   "overallStatus": "COMPLETED",
+   "primaryCompletionDate": "2020-02",
+   "leadSponsorClass": "OTHER",
+   "isFdaRegulatedDrug": null,
+   "hasResults": false,
+   "countries": [
+    "United States"
+   ]
+  },
+  {
+   "nctId": "NCT02950805",
+   "studyType": "INTERVENTIONAL",
+   "conditions": [
+    "Pulmonary/Respiratory Diseases"
+   ],
+   "phases": [
+    "PHASE1"
+   ],
+   "overallStatus": "COMPLETED",
+   "primaryCompletionDate": "2018-04-12",
+   "leadSponsorClass": "INDUSTRY",
+   "isFdaRegulatedDrug": true,
+   "hasResults": false,
+   "countries": [
+    "United States"
+   ]
+  },
+  {
+   "nctId": "NCT02950883",
+   "studyType": "INTERVENTIONAL",
+   "conditions": [
+    "Cystic Fibrosis"
+   ],
+   "phases": [
+    "PHASE2",
+    "PHASE3"
+   ],
+   "overallStatus": "COMPLETED",
+   "primaryCompletionDate": "2020-12-15",
+   "leadSponsorClass": "OTHER",
+   "isFdaRegulatedDrug": null,
+   "hasResults": false,
+   "countries": [
+    "Australia",
+    "Belgium",
+    "Canada",
+    "Denmark",
+    "France",
+    "Italy",
+    "Netherlands",
+    "Spain",
+    "United States"
+   ]
+  },
+  {
+   "nctId": "NCT02951182",
+   "studyType": "INTERVENTIONAL",
+   "conditions": [
+    "Cystic Fibrosis"
+   ],
+   "phases": [
+    "PHASE2"
+   ],
+   "overallStatus": "COMPLETED",
+   "primaryCompletionDate": "2017-08",
+   "leadSponsorClass": "INDUSTRY",
+   "isFdaRegulatedDrug": null,
+   "hasResults": true,
+   "countries": [
+    "Australia",
+    "Austria",
+    "Belgium",
+    "Canada",
+    "Denmark",
+    "Germany",
+    "Italy",
+    "Spain",
+    "United Kingdom",
+    "United States"
+   ]
+  },
+  {
+   "nctId": "NCT02951195",
+   "studyType": "INTERVENTIONAL",
+   "conditions": [
+    "Cystic Fibrosis"
+   ],
+   "phases": [
+    "PHASE2"
+   ],
+   "overallStatus": "COMPLETED",
+   "primaryCompletionDate": "2018-01",
+   "leadSponsorClass": "INDUSTRY",
+   "isFdaRegulatedDrug": null,
+   "hasResults": true,
+   "countries": [
+    "United States"
+   ]
+  },
+  {
+   "nctId": "NCT02953314",
+   "studyType": "INTERVENTIONAL",
+   "conditions": [
+    "Cystic Fibrosis"
+   ],
+   "phases": [
+    "PHASE3"
+   ],
+   "overallStatus": "COMPLETED",
+   "primaryCompletionDate": "2018-09",
+   "leadSponsorClass": "INDUSTRY",
+   "isFdaRegulatedDrug": null,
+   "hasResults": true,
+   "countries": [
+    "Canada",
+    "United States"
+   ]
+  },
+  {
+   "nctId": "NCT02971839",
+   "studyType": "INTERVENTIONAL",
+   "conditions": [
+    "Cystic Fibrosis"
+   ],
+   "phases": [
+    "PHASE2"
+   ],
+   "overallStatus": "TERMINATED",
+   "primaryCompletionDate": "2017-08",
+   "leadSponsorClass": "INDUSTRY",
+   "isFdaRegulatedDrug": null,
+   "hasResults": true,
+   "countries": [
+    "United States"
+   ]
+  },
+  {
+   "nctId": "NCT03000348",
+   "studyType": "INTERVENTIONAL",
+   "conditions": [
+    "Cystic Fibrosis"
+   ],
+   "phases": [
+    "PHASE2"
+   ],
+   "overallStatus": "COMPLETED",
+   "primaryCompletionDate": "2018-04",
+   "leadSponsorClass": "INDUSTRY",
+   "isFdaRegulatedDrug": null,
+   "hasResults": true,
+   "countries": [
+    "Italy",
+    "United Kingdom",
+    "United States"
+   ]
+  },
+  {
+   "nctId": "NCT03020719",
+   "studyType": "INTERVENTIONAL",
+   "conditions": [
+    "Cystic Fibrosis"
+   ],
+   "phases": [
+    "PHASE2"
+   ],
+   "overallStatus": "COMPLETED",
+   "primaryCompletionDate": "2018-12-12",
+   "leadSponsorClass": "OTHER",
+   "isFdaRegulatedDrug": true,
+   "hasResults": true,
+   "countries": [
+    "United States"
+   ]
+  },
+  {
+   "nctId": "NCT03051490",
+   "studyType": "INTERVENTIONAL",
+   "conditions": [
+    "Exocrine Pancreatic Insufficiency",
+    "Cystic Fibrosis"
+   ],
+   "phases": [
+    "PHASE3"
+   ],
+   "overallStatus": "UNKNOWN",
+   "primaryCompletionDate": "2018-02-28",
+   "leadSponsorClass": "INDUSTRY",
+   "isFdaRegulatedDrug": true,
+   "hasResults": false,
+   "countries": [
+    "Hungary",
+    "Israel",
+    "Lithuania",
+    "Poland",
+    "Spain",
+    "United Kingdom",
+    "United States"
+   ]
+  },
+  {
+   "nctId": "NCT03052231",
+   "studyType": "INTERVENTIONAL",
+   "conditions": [
+    "Medication Adherence",
+    "Cystic Fibrosis"
+   ],
+   "phases": [
+    "NA"
+   ],
+   "overallStatus": "COMPLETED",
+   "primaryCompletionDate": "2017-02",
+   "leadSponsorClass": "OTHER",
+   "isFdaRegulatedDrug": null,
+   "hasResults": false,
+   "countries": [
+    "United States"
+   ]
+  },
+  {
+   "nctId": "NCT03078088",
+   "studyType": "INTERVENTIONAL",
+   "conditions": [
+    "Healthy Subjects",
+    "Cystic Fibrosis"
+   ],
+   "phases": [
+    "PHASE1"
+   ],
+   "overallStatus": "COMPLETED",
+   "primaryCompletionDate": "2019-02-27",
+   "leadSponsorClass": "OTHER",
+   "isFdaRegulatedDrug": true,
+   "hasResults": false,
+   "countries": [
+    "United States"
+   ]
+  },
+  {
+   "nctId": "NCT03078127",
+   "studyType": "INTERVENTIONAL",
+   "conditions": [
+    "Cystic Fibrosis",
+    "Mucociliary Clearance Defect"
+   ],
+   "phases": [
+    "NA"
+   ],
+   "overallStatus": "COMPLETED",
+   "primaryCompletionDate": "2018-01-10",
+   "leadSponsorClass": "OTHER",
+   "isFdaRegulatedDrug": false,
+   "hasResults": true,
+   "countries": [
+    "United States"
+   ]
+  },
+  {
+   "nctId": "NCT03104855",
+   "studyType": "INTERVENTIONAL",
+   "conditions": [
+    "Cystic Fibrosis"
+   ],
+   "phases": [
+    "PHASE1"
+   ],
+   "overallStatus": "COMPLETED",
+   "primaryCompletionDate": "2018-10-09",
+   "leadSponsorClass": "OTHER",
+   "isFdaRegulatedDrug": true,
+   "hasResults": true,
+   "countries": [
+    "United States"
+   ]
+  },
+  {
+   "nctId": "NCT03119649",
+   "studyType": "INTERVENTIONAL",
+   "conditions": [
+    "Cystic Fibrosis"
+   ],
+   "phases": [
+    "PHASE2"
+   ],
+   "overallStatus": "COMPLETED",
+   "primaryCompletionDate": "2017-10-19",
+   "leadSponsorClass": "INDUSTRY",
+   "isFdaRegulatedDrug": true,
+   "hasResults": true,
+   "countries": [
+    "Belgium",
+    "Netherlands",
+    "Serbia",
+    "Spain",
+    "United Kingdom",
+    "United States"
+   ]
+  },
+  {
+   "nctId": "NCT03122418",
+   "studyType": "INTERVENTIONAL",
+   "conditions": [
+    "Quality of Life"
+   ],
+   "phases": [
+    "NA"
+   ],
+   "overallStatus": "COMPLETED",
+   "primaryCompletionDate": "2019-02-01",
+   "leadSponsorClass": "OTHER",
+   "isFdaRegulatedDrug": false,
+   "hasResults": false,
+   "countries": [
+    "United States"
+   ]
+  },
+  {
+   "nctId": "NCT03125395",
+   "studyType": "INTERVENTIONAL",
+   "conditions": [
+    "Cystic Fibrosis"
+   ],
+   "phases": [
+    "PHASE3"
+   ],
+   "overallStatus": "COMPLETED",
+   "primaryCompletionDate": "2019-07-17",
+   "leadSponsorClass": "INDUSTRY",
+   "isFdaRegulatedDrug": true,
+   "hasResults": true,
+   "countries": [
+    "Canada",
+    "United States"
+   ]
+  },
+  {
+   "nctId": "NCT03139266",
+   "studyType": "INTERVENTIONAL",
+   "conditions": [
+    "Cystic Fibrosis",
+    "Anxiety",
+    "Depression"
+   ],
+   "phases": [
+    "NA"
+   ],
+   "overallStatus": "COMPLETED",
+   "primaryCompletionDate": "2022-08-02",
+   "leadSponsorClass": "OTHER",
+   "isFdaRegulatedDrug": false,
+   "hasResults": false,
+   "countries": [
+    "United States"
+   ]
+  },
+  {
+   "nctId": "NCT03140527",
+   "studyType": "INTERVENTIONAL",
+   "conditions": [
+    "Healthy Volunteer",
+    "Cystic Fibrosis"
+   ],
+   "phases": [
+    "PHASE1"
+   ],
+   "overallStatus": "COMPLETED",
+   "primaryCompletionDate": "2020-02-27",
+   "leadSponsorClass": "INDUSTRY",
+   "isFdaRegulatedDrug": true,
+   "hasResults": false,
+   "countries": [
+    "Canada",
+    "Denmark",
+    "Germany",
+    "Sweden",
+    "United States"
+   ]
+  },
+  {
+   "nctId": "NCT03150719",
+   "studyType": "INTERVENTIONAL",
+   "conditions": [
+    "Cystic Fibrosis"
+   ],
+   "phases": [
+    "PHASE3"
+   ],
+   "overallStatus": "COMPLETED",
+   "primaryCompletionDate": "2018-08-09",
+   "leadSponsorClass": "INDUSTRY",
+   "isFdaRegulatedDrug": true,
+   "hasResults": true,
+   "countries": [
+    "France",
+    "Germany",
+    "United States"
+   ]
+  },
+  {
+   "nctId": "NCT03154541",
+   "studyType": "INTERVENTIONAL",
+   "conditions": [
+    "Sinusitis, Chronic",
+    "Cystic Fibrosis With Other Manifestations"
+   ],
+   "phases": [
+    "PHASE1",
+    "PHASE2"
+   ],
+   "overallStatus": "COMPLETED",
+   "primaryCompletionDate": "2018-05-30",
+   "leadSponsorClass": "OTHER",
+   "isFdaRegulatedDrug": false,
+   "hasResults": false,
+   "countries": [
+    "United States"
+   ]
+  },
+  {
+   "nctId": "NCT03172793",
+   "studyType": "INTERVENTIONAL",
+   "conditions": [
+    "Cystic Fibrosis"
+   ],
+   "phases": [
+    "PHASE4"
+   ],
+   "overallStatus": "COMPLETED",
+   "primaryCompletionDate": "2019-04-17",
+   "leadSponsorClass": "OTHER",
+   "isFdaRegulatedDrug": true,
+   "hasResults": false,
+   "countries": [
+    "United States"
+   ]
+  },
+  {
+   "nctId": "NCT03181932",
+   "studyType": "INTERVENTIONAL",
+   "conditions": [
+    "MRSA",
+    "Cystic Fibrosis"
+   ],
+   "phases": [
+    "PHASE3"
+   ],
+   "overallStatus": "COMPLETED",
+   "primaryCompletionDate": "2020-07-28",
+   "leadSponsorClass": "INDUSTRY",
+   "isFdaRegulatedDrug": true,
+   "hasResults": true,
+   "countries": [
+    "Canada",
+    "United States"
+   ]
+  },
+  {
+   "nctId": "NCT03206788",
+   "studyType": "INTERVENTIONAL",
+   "conditions": [
+    "Cystic Fibrosis"
+   ],
+   "phases": [
+    "PHASE2"
+   ],
+   "overallStatus": "TERMINATED",
+   "primaryCompletionDate": "2019-10-24",
+   "leadSponsorClass": "OTHER",
+   "isFdaRegulatedDrug": true,
+   "hasResults": true,
+   "countries": [
+    "United States"
+   ]
+  },
+  {
+   "nctId": "NCT03218917",
+   "studyType": "INTERVENTIONAL",
+   "conditions": [
+    "Non-Cystic Fibrosis Bronchiectasis"
+   ],
+   "phases": [
+    "PHASE2"
+   ],
+   "overallStatus": "COMPLETED",
+   "primaryCompletionDate": "2019-12-12",
+   "leadSponsorClass": "INDUSTRY",
+   "isFdaRegulatedDrug": true,
+   "hasResults": true,
+   "countries": [
+    "Australia",
+    "Belgium",
+    "Bulgaria",
+    "Denmark",
+    "Germany",
+    "Italy",
+    "Netherlands",
+    "New Zealand",
+    "Poland",
+    "Singapore",
+    "South Korea",
+    "Spain",
+    "United Kingdom",
+    "United States"
+   ]
+  },
+  {
+   "nctId": "NCT03219164",
+   "studyType": "INTERVENTIONAL",
+   "conditions": [
+    "Pseudomonas Aeruginosa Respiratory Tract Infection/Colonization",
+    "Cystic Fibrosis"
+   ],
+   "phases": [
+    "PHASE3"
+   ],
+   "overallStatus": "TERMINATED",
+   "primaryCompletionDate": "2020-05-27",
+   "leadSponsorClass": "INDUSTRY",
+   "isFdaRegulatedDrug": true,
+   "hasResults": true,
+   "countries": [
+    "Austria",
+    "Belgium",
+    "Denmark",
+    "France",
+    "Germany",
+    "Greece",
+    "Israel",
+    "Italy",
+    "Netherlands",
+    "Spain",
+    "United Kingdom",
+    "United States"
+   ]
+  },
+  {
+   "nctId": "NCT03224351",
+   "studyType": "INTERVENTIONAL",
+   "conditions": [
+    "Cystic Fibrosis"
+   ],
+   "phases": [
+    "PHASE2"
+   ],
+   "overallStatus": "COMPLETED",
+   "primaryCompletionDate": "2018-02-28",
+   "leadSponsorClass": "INDUSTRY",
+   "isFdaRegulatedDrug": true,
+   "hasResults": true,
+   "countries": [
+    "Ireland",
+    "Israel",
+    "United Kingdom",
+    "United States"
+   ]
+  },
+  {
+   "nctId": "NCT03227471",
+   "studyType": "INTERVENTIONAL",
+   "conditions": [
+    "Cystic Fibrosis"
+   ],
+   "phases": [
+    "PHASE1",
+    "PHASE2"
+   ],
+   "overallStatus": "COMPLETED",
+   "primaryCompletionDate": "2018-03-27",
+   "leadSponsorClass": "INDUSTRY",
+   "isFdaRegulatedDrug": true,
+   "hasResults": true,
+   "countries": [
+    "Australia",
+    "Belgium",
+    "Netherlands",
+    "United States"
+   ]
+  },
+  {
+   "nctId": "NCT03251092",
+   "studyType": "INTERVENTIONAL",
+   "conditions": [
+    "Healthy Volunteer - Complete",
+    "Cystic Fibrosis - Complete"
+   ],
+   "phases": [
+    "PHASE1",
+    "PHASE2"
+   ],
+   "overallStatus": "COMPLETED",
+   "primaryCompletionDate": "2019-12-23",
+   "leadSponsorClass": "INDUSTRY",
+   "isFdaRegulatedDrug": true,
+   "hasResults": false,
+   "countries": [
+    "Australia",
+    "Belgium",
+    "Canada",
+    "Denmark",
+    "France",
+    "Germany",
+    "New Zealand",
+    "United Kingdom",
+    "United States"
+   ]
+  },
+  {
+   "nctId": "NCT03256799",
+   "studyType": "INTERVENTIONAL",
+   "conditions": [
+    "Cystic Fibrosis"
+   ],
+   "phases": [
+    "PHASE4"
+   ],
+   "overallStatus": "COMPLETED",
+   "primaryCompletionDate": "2017-07-10",
+   "leadSponsorClass": "OTHER",
+   "isFdaRegulatedDrug": true,
+   "hasResults": true,
+   "countries": [
+    "United States"
+   ]
+  },
+  {
+   "nctId": "NCT03256968",
+   "studyType": "INTERVENTIONAL",
+   "conditions": [
+    "Cystic Fibrosis"
+   ],
+   "phases": [
+    "PHASE4"
+   ],
+   "overallStatus": "COMPLETED",
+   "primaryCompletionDate": "2018-12-01",
+   "leadSponsorClass": "OTHER",
+   "isFdaRegulatedDrug": true,
+   "hasResults": true,
+   "countries": [
+    "United States"
+   ]
+  },
+  {
+   "nctId": "NCT03258853",
+   "studyType": "INTERVENTIONAL",
+   "conditions": [
+    "Cystic Fibrosis-related Diabetes"
+   ],
+   "phases": [
+    "NA"
+   ],
+   "overallStatus": "COMPLETED",
+   "primaryCompletionDate": "2022-06-29",
+   "leadSponsorClass": "OTHER",
+   "isFdaRegulatedDrug": false,
+   "hasResults": true,
+   "countries": [
+    "United States"
+   ]
+  },
+  {
+   "nctId": "NCT03265288",
+   "studyType": "INTERVENTIONAL",
+   "conditions": [
+    "Cystic Fibrosis"
+   ],
+   "phases": [
+    "PHASE2"
+   ],
+   "overallStatus": "COMPLETED",
+   "primaryCompletionDate": "2021-09-15",
+   "leadSponsorClass": "INDUSTRY",
+   "isFdaRegulatedDrug": true,
+   "hasResults": true,
+   "countries": [
+    "Australia",
+    "Canada",
+    "United States"
+   ]
+  },
+  {
+   "nctId": "NCT03277196",
+   "studyType": "INTERVENTIONAL",
+   "conditions": [
+    "Cystic Fibrosis"
+   ],
+   "phases": [
+    "PHASE3"
+   ],
+   "overallStatus": "COMPLETED",
+   "primaryCompletionDate": "2023-10-02",
+   "leadSponsorClass": "INDUSTRY",
+   "isFdaRegulatedDrug": true,
+   "hasResults": true,
+   "countries": [
+    "Australia",
+    "Canada",
+    "Germany",
+    "Ireland",
+    "United Kingdom",
+    "United States"
+   ]
+  },
+  {
+   "nctId": "NCT03367494",
+   "studyType": "INTERVENTIONAL",
+   "conditions": [
+    "Cystic Fibrosis"
+   ],
+   "phases": [
+    "NA"
+   ],
+   "overallStatus": "TERMINATED",
+   "primaryCompletionDate": "2020-06-01",
+   "leadSponsorClass": "OTHER",
+   "isFdaRegulatedDrug": false,
+   "hasResults": false,
+   "countries": [
+    "United States"
+   ]
+  },
+  {
+   "nctId": "NCT03375047",
+   "studyType": "INTERVENTIONAL",
+   "conditions": [
+    "Cystic Fibrosis"
+   ],
+   "phases": [
+    "PHASE1",
+    "PHASE2"
+   ],
+   "overallStatus": "COMPLETED",
+   "primaryCompletionDate": "2022-03-15",
+   "leadSponsorClass": "INDUSTRY",
+   "isFdaRegulatedDrug": true,
+   "hasResults": true,
+   "countries": [
+    "United States"
+   ]
+  },
+  {
+   "nctId": "NCT03447249",
+   "studyType": "INTERVENTIONAL",
+   "conditions": [
+    "Cystic Fibrosis"
+   ],
+   "phases": [
+    "PHASE3"
+   ],
+   "overallStatus": "COMPLETED",
+   "primaryCompletionDate": "2019-02-05",
+   "leadSponsorClass": "INDUSTRY",
+   "isFdaRegulatedDrug": true,
+   "hasResults": true,
+   "countries": [
+    "Australia",
+    "Canada",
+    "Denmark",
+    "Germany",
+    "Ireland",
+    "Israel",
+    "Poland",
+    "Spain",
+    "Switzerland",
+    "United Kingdom",
+    "United States"
+   ]
+  },
+  {
+   "nctId": "NCT03447262",
+   "studyType": "INTERVENTIONAL",
+   "conditions": [
+    "Cystic Fibrosis"
+   ],
+   "phases": [
+    "PHASE3"
+   ],
+   "overallStatus": "TERMINATED",
+   "primaryCompletionDate": "2020-09-09",
+   "leadSponsorClass": "INDUSTRY",
+   "isFdaRegulatedDrug": true,
+   "hasResults": true,
+   "countries": [
+    "Australia",
+    "Canada",
+    "Denmark",
+    "Germany",
+    "Ireland",
+    "Israel",
+    "Poland",
+    "Spain",
+    "Switzerland",
+    "United Kingdom",
+    "United States"
+   ]
+  },
+  {
+   "nctId": "NCT03451045",
+   "studyType": "INTERVENTIONAL",
+   "conditions": [
+    "Cystic Fibrosis"
+   ],
+   "phases": [
+    "PHASE2"
+   ],
+   "overallStatus": "COMPLETED",
+   "primaryCompletionDate": "2020-06-17",
+   "leadSponsorClass": "INDUSTRY",
+   "isFdaRegulatedDrug": true,
+   "hasResults": true,
+   "countries": [
+    "Austria",
+    "Belgium",
+    "Bulgaria",
+    "Canada",
+    "Czechia",
+    "France",
+    "Germany",
+    "Greece",
+    "Hungary",
+    "Italy",
+    "Netherlands",
+    "Poland",
+    "Portugal",
+    "Romania",
+    "Russia",
+    "Serbia",
+    "Slovakia",
+    "Spain",
+    "Sweden",
+    "United Kingdom",
+    "United States"
+   ]
+  },
+  {
+   "nctId": "NCT03460704",
+   "studyType": "INTERVENTIONAL",
+   "conditions": [
+    "Non Cystic Fibrosis Bronchiectasis"
+   ],
+   "phases": [
+    "PHASE3"
+   ],
+   "overallStatus": "TERMINATED",
+   "primaryCompletionDate": "2022-03-15",
+   "leadSponsorClass": "INDUSTRY",
+   "isFdaRegulatedDrug": true,
+   "hasResults": true,
+   "countries": [
+    "Argentina",
+    "Australia",
+    "Canada",
+    "France",
+    "Germany",
+    "Greece",
+    "Israel",
+    "Italy",
+    "New Zealand",
+    "Poland",
+    "Portugal",
+    "United States"
+   ]
+  },
+  {
+   "nctId": "NCT03460990",
+   "studyType": "INTERVENTIONAL",
+   "conditions": [
+    "Cystic Fibrosis"
+   ],
+   "phases": [
+    "PHASE3"
+   ],
+   "overallStatus": "COMPLETED",
+   "primaryCompletionDate": "2018-09-26",
+   "leadSponsorClass": "INDUSTRY",
+   "isFdaRegulatedDrug": true,
+   "hasResults": true,
+   "countries": [
+    "Australia",
+    "Germany",
+    "Ireland",
+    "Spain",
+    "United Kingdom",
+    "United States"
+   ]
+  },
+  {
+   "nctId": "NCT03462056",
+   "studyType": "INTERVENTIONAL",
+   "conditions": [
+    "Cystic Fibrosis"
+   ],
+   "phases": [
+    "PHASE1",
+    "PHASE2"
+   ],
+   "overallStatus": "COMPLETED",
+   "primaryCompletionDate": "2019-04-30",
+   "leadSponsorClass": "OTHER",
+   "isFdaRegulatedDrug": false,
+   "hasResults": false,
+   "countries": [
+    "United States"
+   ]
+  },
+  {
+   "nctId": "NCT03482960",
+   "studyType": "INTERVENTIONAL",
+   "conditions": [
+    "Cystic Fibrosis"
+   ],
+   "phases": [
+    "EARLY_PHASE1"
+   ],
+   "overallStatus": "COMPLETED",
+   "primaryCompletionDate": "2019-04-09",
+   "leadSponsorClass": "OTHER",
+   "isFdaRegulatedDrug": true,
+   "hasResults": false,
+   "countries": [
+    "United States"
+   ]
+  },
+  {
+   "nctId": "NCT03489590",
+   "studyType": "INTERVENTIONAL",
+   "conditions": [
+    "Cystic Fibrosis"
+   ],
+   "phases": [
+    "EARLY_PHASE1"
+   ],
+   "overallStatus": "COMPLETED",
+   "primaryCompletionDate": "2018-12-31",
+   "leadSponsorClass": "OTHER",
+   "isFdaRegulatedDrug": null,
+   "hasResults": false,
+   "countries": [
+    "United States"
+   ]
+  },
+  {
+   "nctId": "NCT03497117",
+   "studyType": "INTERVENTIONAL",
+   "conditions": [
+    "Cystic Fibrosis"
+   ],
+   "phases": [
+    "EARLY_PHASE1"
+   ],
+   "overallStatus": "TERMINATED",
+   "primaryCompletionDate": "2019-09-13",
+   "leadSponsorClass": "OTHER",
+   "isFdaRegulatedDrug": true,
+   "hasResults": false,
+   "countries": [
+    "United States"
+   ]
+  },
+  {
+   "nctId": "NCT03502070",
+   "studyType": "INTERVENTIONAL",
+   "conditions": [
+    "Cystic Fibrosis"
+   ],
+   "phases": [
+    "PHASE4"
+   ],
+   "overallStatus": "COMPLETED",
+   "primaryCompletionDate": "2019-03-19",
+   "leadSponsorClass": "INDUSTRY",
+   "isFdaRegulatedDrug": true,
+   "hasResults": true,
+   "countries": [
+    "United States"
+   ]
+  },
+  {
+   "nctId": "NCT03506061",
+   "studyType": "INTERVENTIONAL",
+   "conditions": [
+    "Cystic Fibrosis"
+   ],
+   "phases": [
+    "PHASE2"
+   ],
+   "overallStatus": "COMPLETED",
+   "primaryCompletionDate": "2024-02-13",
+   "leadSponsorClass": "OTHER",
+   "isFdaRegulatedDrug": true,
+   "hasResults": true,
+   "countries": [
+    "United States"
+   ]
+  },
+  {
+   "nctId": "NCT03522480",
+   "studyType": "INTERVENTIONAL",
+   "conditions": [
+    "Cystic Fibrosis in Children"
+   ],
+   "phases": [
+    "NA"
+   ],
+   "overallStatus": "WITHDRAWN",
+   "primaryCompletionDate": "2019-08-31",
+   "leadSponsorClass": "INDUSTRY",
+   "isFdaRegulatedDrug": false,
+   "hasResults": false,
+   "countries": [
+    "United States"
+   ]
+  },
+  {
+   "nctId": "NCT03525444",
+   "studyType": "INTERVENTIONAL",
+   "conditions": [
+    "Cystic Fibrosis"
+   ],
+   "phases": [
+    "PHASE3"
+   ],
+   "overallStatus": "COMPLETED",
+   "primaryCompletionDate": "2019-04-24",
+   "leadSponsorClass": "INDUSTRY",
+   "isFdaRegulatedDrug": true,
+   "hasResults": true,
+   "countries": [
+    "Australia",
+    "Austria",
+    "Belgium",
+    "Canada",
+    "Czechia",
+    "France",
+    "Germany",
+    "Greece",
+    "Italy",
+    "Netherlands",
+    "Sweden",
+    "United Kingdom",
+    "United States"
+   ]
+  },
+  {
+   "nctId": "NCT03525548",
+   "studyType": "INTERVENTIONAL",
+   "conditions": [
+    "Cystic Fibrosis"
+   ],
+   "phases": [
+    "PHASE3"
+   ],
+   "overallStatus": "COMPLETED",
+   "primaryCompletionDate": "2018-12-28",
+   "leadSponsorClass": "INDUSTRY",
+   "isFdaRegulatedDrug": true,
+   "hasResults": true,
+   "countries": [
+    "Belgium",
+    "Netherlands",
+    "United Kingdom",
+    "United States"
+   ]
+  },
+  {
+   "nctId": "NCT03525574",
+   "studyType": "INTERVENTIONAL",
+   "conditions": [
+    "Cystic Fibrosis"
+   ],
+   "phases": [
+    "PHASE3"
+   ],
+   "overallStatus": "COMPLETED",
+   "primaryCompletionDate": "2023-01-09",
+   "leadSponsorClass": "INDUSTRY",
+   "isFdaRegulatedDrug": true,
+   "hasResults": true,
+   "countries": [
+    "Australia",
+    "Austria",
+    "Belgium",
+    "Canada",
+    "Czechia",
+    "France",
+    "Germany",
+    "Greece",
+    "Italy",
+    "Netherlands",
+    "Sweden",
+    "United Kingdom",
+    "United States"
+   ]
+  },
+  {
+   "nctId": "NCT03534986",
+   "studyType": "INTERVENTIONAL",
+   "conditions": [
+    "Cystic Fibrosis",
+    "Bronchiectasis"
+   ],
+   "phases": [
+    "NA"
+   ],
+   "overallStatus": "COMPLETED",
+   "primaryCompletionDate": "2018-03-16",
+   "leadSponsorClass": "INDUSTRY",
+   "isFdaRegulatedDrug": false,
+   "hasResults": true,
+   "countries": [
+    "United States"
+   ]
+  },
+  {
+   "nctId": "NCT03537651",
+   "studyType": "INTERVENTIONAL",
+   "conditions": [
+    "Cystic Fibrosis"
+   ],
+   "phases": [
+    "PHASE3"
+   ],
+   "overallStatus": "COMPLETED",
+   "primaryCompletionDate": "2020-10-28",
+   "leadSponsorClass": "INDUSTRY",
+   "isFdaRegulatedDrug": true,
+   "hasResults": true,
+   "countries": [
+    "Australia",
+    "Belgium",
+    "Canada",
+    "Denmark",
+    "France",
+    "Germany",
+    "Ireland",
+    "Poland",
+    "Switzerland",
+    "United Kingdom",
+    "United States"
+   ]
+  },
+  {
+   "nctId": "NCT03551691",
+   "studyType": "INTERVENTIONAL",
+   "conditions": [
+    "Pancreatic Insufficiency",
+    "Cystic Fibrosis"
+   ],
+   "phases": [
+    "PHASE2"
+   ],
+   "overallStatus": "COMPLETED",
+   "primaryCompletionDate": "2022-11-02",
+   "leadSponsorClass": "OTHER",
+   "isFdaRegulatedDrug": true,
+   "hasResults": true,
+   "countries": [
+    "United States"
+   ]
+  },
+  {
+   "nctId": "NCT03560726",
+   "studyType": "INTERVENTIONAL",
+   "conditions": [
+    "Anxiety",
+    "Depression",
+    "Stress",
+    "Coping Skills",
+    "Cystic Fibrosis"
+   ],
+   "phases": [
+    "NA"
+   ],
+   "overallStatus": "COMPLETED",
+   "primaryCompletionDate": "2020-06-01",
+   "leadSponsorClass": "OTHER",
+   "isFdaRegulatedDrug": false,
+   "hasResults": false,
+   "countries": [
+    "United States"
+   ]
+  },
+  {
+   "nctId": "NCT03591094",
+   "studyType": "INTERVENTIONAL",
+   "conditions": [
+    "Cystic Fibrosis"
+   ],
+   "phases": [
+    "PHASE2"
+   ],
+   "overallStatus": "COMPLETED",
+   "primaryCompletionDate": "2019-02-18",
+   "leadSponsorClass": "INDUSTRY",
+   "isFdaRegulatedDrug": true,
+   "hasResults": false,
+   "countries": [
+    "United States"
+   ]
+  },
+  {
+   "nctId": "NCT03597347",
+   "studyType": "INTERVENTIONAL",
+   "conditions": [
+    "Mycobacterium Infections, Nontuberculous",
+    "Cystic Fibrosis (CF)"
+   ],
+   "phases": [
+    "PHASE2"
+   ],
+   "overallStatus": "TERMINATED",
+   "primaryCompletionDate": "2020-10-02",
+   "leadSponsorClass": "INDUSTRY",
+   "isFdaRegulatedDrug": true,
+   "hasResults": true,
+   "countries": [
+    "United States"
+   ]
+  },
+  {
+   "nctId": "NCT03601637",
+   "studyType": "INTERVENTIONAL",
+   "conditions": [
+    "Cystic Fibrosis"
+   ],
+   "phases": [
+    "PHASE3"
+   ],
+   "overallStatus": "COMPLETED",
+   "primaryCompletionDate": "2021-10-29",
+   "leadSponsorClass": "INDUSTRY",
+   "isFdaRegulatedDrug": true,
+   "hasResults": true,
+   "countries": [
+    "Canada",
+    "United States"
+   ]
+  },
+  {
+   "nctId": "NCT03624101",
+   "studyType": "INTERVENTIONAL",
+   "conditions": [
+    "Cystic Fibrosis"
+   ],
+   "phases": [
+    "PHASE4"
+   ],
+   "overallStatus": "TERMINATED",
+   "primaryCompletionDate": "2019-10-03",
+   "leadSponsorClass": "OTHER",
+   "isFdaRegulatedDrug": true,
+   "hasResults": true,
+   "countries": [
+    "United States"
+   ]
+  },
+  {
+   "nctId": "NCT03628456",
+   "studyType": "INTERVENTIONAL",
+   "conditions": [
+    "Cystic Fibrosis",
+    "Bronchiectasis"
+   ],
+   "phases": [
+    "NA"
+   ],
+   "overallStatus": "COMPLETED",
+   "primaryCompletionDate": "2018-09-21",
+   "leadSponsorClass": "INDUSTRY",
+   "isFdaRegulatedDrug": false,
+   "hasResults": true,
+   "countries": [
+    "United States"
+   ]
+  },
+  {
+   "nctId": "NCT03633526",
+   "studyType": "INTERVENTIONAL",
+   "conditions": [
+    "Cystic Fibrosis"
+   ],
+   "phases": [
+    "PHASE3"
+   ],
+   "overallStatus": "TERMINATED",
+   "primaryCompletionDate": "2019-01-18",
+   "leadSponsorClass": "INDUSTRY",
+   "isFdaRegulatedDrug": true,
+   "hasResults": true,
+   "countries": [
+    "United States"
+   ]
+  },
+  {
+   "nctId": "NCT03635762",
+   "studyType": "INTERVENTIONAL",
+   "conditions": [
+    "Cystic Fibrosis in Children"
+   ],
+   "phases": [
+    "NA"
+   ],
+   "overallStatus": "COMPLETED",
+   "primaryCompletionDate": "2020-08-31",
+   "leadSponsorClass": "OTHER",
+   "isFdaRegulatedDrug": false,
+   "hasResults": false,
+   "countries": [
+    "United States"
+   ]
+  },
+  {
+   "nctId": "NCT03637504",
+   "studyType": "INTERVENTIONAL",
+   "conditions": [
+    "Cystic Fibrosis",
+    "Cystic Fibrosis in Children"
+   ],
+   "phases": [
+    "NA"
+   ],
+   "overallStatus": "COMPLETED",
+   "primaryCompletionDate": "2020-12-31",
+   "leadSponsorClass": "OTHER",
+   "isFdaRegulatedDrug": false,
+   "hasResults": false,
+   "countries": [
+    "United States"
+   ]
+  },
+  {
+   "nctId": "NCT03650712",
+   "studyType": "INTERVENTIONAL",
+   "conditions": [
+    "Cystic Fibrosis-related Diabetes"
+   ],
+   "phases": [
+    "NA"
+   ],
+   "overallStatus": "COMPLETED",
+   "primaryCompletionDate": "2023-08-31",
+   "leadSponsorClass": "OTHER",
+   "isFdaRegulatedDrug": false,
+   "hasResults": false,
+   "countries": [
+    "United States"
+   ]
+  },
+  {
+   "nctId": "NCT03669614",
+   "studyType": "INTERVENTIONAL",
+   "conditions": [
+    "Cystic Fibrosis"
+   ],
+   "phases": [
+    "PHASE1",
+    "PHASE2"
+   ],
+   "overallStatus": "UNKNOWN",
+   "primaryCompletionDate": "2023-07",
+   "leadSponsorClass": "INDUSTRY",
+   "isFdaRegulatedDrug": true,
+   "hasResults": false,
+   "countries": [
+    "United States"
+   ]
+  },
+  {
+   "nctId": "NCT03691779",
+   "studyType": "INTERVENTIONAL",
+   "conditions": [
+    "Cystic Fibrosis"
+   ],
+   "phases": [
+    "PHASE3"
+   ],
+   "overallStatus": "COMPLETED",
+   "primaryCompletionDate": "2020-08-07",
+   "leadSponsorClass": "INDUSTRY",
+   "isFdaRegulatedDrug": true,
+   "hasResults": true,
+   "countries": [
+    "Australia",
+    "Canada",
+    "Ireland",
+    "United Kingdom",
+    "United States"
+   ]
+  },
+  {
+   "nctId": "NCT03699982",
+   "studyType": "INTERVENTIONAL",
+   "conditions": [
+    "Cystic Fibrosis"
+   ],
+   "phases": [
+    "NA"
+   ],
+   "overallStatus": "TERMINATED",
+   "primaryCompletionDate": "2020-01-20",
+   "leadSponsorClass": "OTHER",
+   "isFdaRegulatedDrug": false,
+   "hasResults": false,
+   "countries": [
+    "United States"
+   ]
+  },
+  {
+   "nctId": "NCT03724955",
+   "studyType": "INTERVENTIONAL",
+   "conditions": [
+    "Cystic Fibrosis Related Bone Disease"
+   ],
+   "phases": [
+    "PHASE4"
+   ],
+   "overallStatus": "WITHDRAWN",
+   "primaryCompletionDate": "2021-06",
+   "leadSponsorClass": "OTHER",
+   "isFdaRegulatedDrug": true,
+   "hasResults": false,
+   "countries": [
+    "United States"
+   ]
+  },
+  {
+   "nctId": "NCT03734744",
+   "studyType": "INTERVENTIONAL",
+   "conditions": [
+    "Vitamin D Deficiency",
+    "Cystic Fibrosis"
+   ],
+   "phases": [
+    "NA"
+   ],
+   "overallStatus": "TERMINATED",
+   "primaryCompletionDate": "2022-05-16",
+   "leadSponsorClass": "OTHER",
+   "isFdaRegulatedDrug": false,
+   "hasResults": false,
+   "countries": [
+    "United States"
+   ]
+  },
+  {
+   "nctId": "NCT03734822",
+   "studyType": "INTERVENTIONAL",
+   "conditions": [
+    "Cystic Fibrosis"
+   ],
+   "phases": [
+    "NA"
+   ],
+   "overallStatus": "COMPLETED",
+   "primaryCompletionDate": "2017-12-20",
+   "leadSponsorClass": "OTHER",
+   "isFdaRegulatedDrug": false,
+   "hasResults": true,
+   "countries": [
+    "United States"
+   ]
+  },
+  {
+   "nctId": "NCT03746483",
+   "studyType": "INTERVENTIONAL",
+   "conditions": [
+    "Exocrine Pancreatic Insufficiency (EPI)",
+    "Cystic Fibrosis (CF)"
+   ],
+   "phases": [
+    "PHASE2"
+   ],
+   "overallStatus": "COMPLETED",
+   "primaryCompletionDate": "2019-07-13",
+   "leadSponsorClass": "INDUSTRY",
+   "isFdaRegulatedDrug": true,
+   "hasResults": true,
+   "countries": [
+    "Poland",
+    "United States"
+   ]
+  },
+  {
+   "nctId": "NCT03797677",
+   "studyType": "INTERVENTIONAL",
+   "conditions": [
+    "Cystic Fibrosis",
+    "Motor Neuron Disease",
+    "Airway Clearance Impairment"
+   ],
+   "phases": [
+    "NA"
+   ],
+   "overallStatus": "COMPLETED",
+   "primaryCompletionDate": "2017-11-30",
+   "leadSponsorClass": "INDUSTRY",
+   "isFdaRegulatedDrug": false,
+   "hasResults": true,
+   "countries": [
+    "United States"
+   ]
+  },
+  {
+   "nctId": "NCT03910881",
+   "studyType": "INTERVENTIONAL",
+   "conditions": [
+    "Cystic Fibrosis"
+   ],
+   "phases": [
+    "NA"
+   ],
+   "overallStatus": "COMPLETED",
+   "primaryCompletionDate": "2021-01-31",
+   "leadSponsorClass": "OTHER",
+   "isFdaRegulatedDrug": false,
+   "hasResults": false,
+   "countries": [
+    "United States"
+   ]
+  },
+  {
+   "nctId": "NCT03911713",
+   "studyType": "INTERVENTIONAL",
+   "conditions": [
+    "Cystic Fibrosis"
+   ],
+   "phases": [
+    "PHASE2"
+   ],
+   "overallStatus": "COMPLETED",
+   "primaryCompletionDate": "2020-08-20",
+   "leadSponsorClass": "INDUSTRY",
+   "isFdaRegulatedDrug": true,
+   "hasResults": true,
+   "countries": [
+    "Australia",
+    "Belgium",
+    "Germany",
+    "Ireland",
+    "Netherlands",
+    "United Kingdom",
+    "United States"
+   ]
+  },
+  {
+   "nctId": "NCT03912233",
+   "studyType": "INTERVENTIONAL",
+   "conditions": [
+    "Cystic Fibrosis"
+   ],
+   "phases": [
+    "PHASE2"
+   ],
+   "overallStatus": "COMPLETED",
+   "primaryCompletionDate": "2019-12-10",
+   "leadSponsorClass": "INDUSTRY",
+   "isFdaRegulatedDrug": true,
+   "hasResults": true,
+   "countries": [
+    "Germany",
+    "Netherlands",
+    "Portugal",
+    "United Kingdom",
+    "United States"
+   ]
+  },
+  {
+   "nctId": "NCT03921229",
+   "studyType": "INTERVENTIONAL",
+   "conditions": [
+    "Cystic Fibrosis"
+   ],
+   "phases": [
+    "NA"
+   ],
+   "overallStatus": "COMPLETED",
+   "primaryCompletionDate": "2023-01-31",
+   "leadSponsorClass": "OTHER",
+   "isFdaRegulatedDrug": false,
+   "hasResults": false,
+   "countries": [
+    "United States"
+   ]
+  },
+  {
+   "nctId": "NCT03924947",
+   "studyType": "INTERVENTIONAL",
+   "conditions": [
+    "Cystic Fibrosis"
+   ],
+   "phases": [
+    "PHASE4"
+   ],
+   "overallStatus": "COMPLETED",
+   "primaryCompletionDate": "2022-07-11",
+   "leadSponsorClass": "INDUSTRY",
+   "isFdaRegulatedDrug": true,
+   "hasResults": true,
+   "countries": [
+    "United States"
+   ]
+  },
+  {
+   "nctId": "NCT03931252",
+   "studyType": "INTERVENTIONAL",
+   "conditions": [
+    "Cystic Fibrosis"
+   ],
+   "phases": [
+    "NA"
+   ],
+   "overallStatus": "WITHDRAWN",
+   "primaryCompletionDate": "2022-12",
+   "leadSponsorClass": "OTHER",
+   "isFdaRegulatedDrug": false,
+   "hasResults": false,
+   "countries": [
+    "United States"
+   ]
+  },
+  {
+   "nctId": "NCT03938324",
+   "studyType": "INTERVENTIONAL",
+   "conditions": [
+    "Sickle Cell Disease",
+    "Chronic Kidney Diseases",
+    "Systemic Lupus Erythematosus",
+    "Childhood Cancer",
+    "Inflammatory Bowel Diseases",
+    "Stem Cell Transplant",
+    "Organ Transplant",
+    "Diabetes Mellitus, Type 1",
+    "Cystic Fibrosis"
+   ],
+   "phases": [
+    "NA"
+   ],
+   "overallStatus": "COMPLETED",
+   "primaryCompletionDate": "2024-06-19",
+   "leadSponsorClass": "OTHER",
+   "isFdaRegulatedDrug": false,
+   "hasResults": true,
+   "countries": [
+    "United States"
+   ]
+  },
+  {
+   "nctId": "NCT03939065",
+   "studyType": "INTERVENTIONAL",
+   "conditions": [
+    "Cystic Fibrosis-related Diabetes",
+    "Cystic Fibrosis Pulmonary Exacerbation",
+    "Cystic Fibrosis in Children"
+   ],
+   "phases": [
+    "NA"
+   ],
+   "overallStatus": "TERMINATED",
+   "primaryCompletionDate": "2022-06-30",
+   "leadSponsorClass": "OTHER",
+   "isFdaRegulatedDrug": false,
+   "hasResults": false,
+   "countries": [
+    "United States"
+   ]
+  },
+  {
+   "nctId": "NCT03969888",
+   "studyType": "INTERVENTIONAL",
+   "conditions": [
+    "Cystic Fibrosis"
+   ],
+   "phases": [
+    "PHASE2"
+   ],
+   "overallStatus": "COMPLETED",
+   "primaryCompletionDate": "2022-06-09",
+   "leadSponsorClass": "INDUSTRY",
+   "isFdaRegulatedDrug": true,
+   "hasResults": true,
+   "countries": [
+    "Belgium",
+    "Canada",
+    "Czechia",
+    "France",
+    "Hungary",
+    "Netherlands",
+    "New Zealand",
+    "Poland",
+    "Serbia",
+    "Slovakia",
+    "United Kingdom",
+    "United States"
+   ]
+  },
+  {
+   "nctId": "NCT03992027",
+   "studyType": "INTERVENTIONAL",
+   "conditions": [
+    "Depression",
+    "Anxiety"
+   ],
+   "phases": [
+    "NA"
+   ],
+   "overallStatus": "COMPLETED",
+   "primaryCompletionDate": "2022-10-31",
+   "leadSponsorClass": "OTHER",
+   "isFdaRegulatedDrug": false,
+   "hasResults": false,
+   "countries": [
+    "United States"
+   ]
+  },
+  {
+   "nctId": "NCT04039087",
+   "studyType": "INTERVENTIONAL",
+   "conditions": [
+    "Cystic Fibrosis"
+   ],
+   "phases": [
+    "PHASE2",
+    "PHASE3"
+   ],
+   "overallStatus": "COMPLETED",
+   "primaryCompletionDate": "2024-06-30",
+   "leadSponsorClass": "OTHER",
+   "isFdaRegulatedDrug": true,
+   "hasResults": true,
+   "countries": [
+    "United States"
+   ]
+  },
+  {
+   "nctId": "NCT04043806",
+   "studyType": "INTERVENTIONAL",
+   "conditions": [
+    "Cystic Fibrosis"
+   ],
+   "phases": [
+    "PHASE3"
+   ],
+   "overallStatus": "COMPLETED",
+   "primaryCompletionDate": "2022-12-14",
+   "leadSponsorClass": "INDUSTRY",
+   "isFdaRegulatedDrug": true,
+   "hasResults": true,
+   "countries": [
+    "Australia",
+    "Canada",
+    "Denmark",
+    "Germany",
+    "Ireland",
+    "Israel",
+    "Poland",
+    "Spain",
+    "Switzerland",
+    "United Kingdom",
+    "United States"
+   ]
+  },
+  {
+   "nctId": "NCT04058353",
+   "studyType": "INTERVENTIONAL",
+   "conditions": [
+    "Cystic Fibrosis"
+   ],
+   "phases": [
+    "PHASE3"
+   ],
+   "overallStatus": "COMPLETED",
+   "primaryCompletionDate": "2020-06-12",
+   "leadSponsorClass": "INDUSTRY",
+   "isFdaRegulatedDrug": true,
+   "hasResults": true,
+   "countries": [
+    "Australia",
+    "Belgium",
+    "Canada",
+    "Denmark",
+    "France",
+    "Germany",
+    "Ireland",
+    "Israel",
+    "Italy",
+    "Netherlands",
+    "Spain",
+    "United Kingdom",
+    "United States"
+   ]
+  },
+  {
+   "nctId": "NCT04058366",
+   "studyType": "INTERVENTIONAL",
+   "conditions": [
+    "Cystic Fibrosis"
+   ],
+   "phases": [
+    "PHASE3"
+   ],
+   "overallStatus": "COMPLETED",
+   "primaryCompletionDate": "2022-12-16",
+   "leadSponsorClass": "INDUSTRY",
+   "isFdaRegulatedDrug": true,
+   "hasResults": true,
+   "countries": [
+    "Australia",
+    "Belgium",
+    "Canada",
+    "Denmark",
+    "France",
+    "Germany",
+    "Ireland",
+    "Italy",
+    "Netherlands",
+    "Spain",
+    "United Kingdom",
+    "United States"
+   ]
+  },
+  {
+   "nctId": "NCT04058548",
+   "studyType": "INTERVENTIONAL",
+   "conditions": [
+    "Cystic Fibrosis"
+   ],
+   "phases": [
+    "NA"
+   ],
+   "overallStatus": "COMPLETED",
+   "primaryCompletionDate": "2021-05-12",
+   "leadSponsorClass": "OTHER",
+   "isFdaRegulatedDrug": false,
+   "hasResults": false,
+   "countries": [
+    "United States"
+   ]
+  },
+  {
+   "nctId": "NCT04059094",
+   "studyType": "INTERVENTIONAL",
+   "conditions": [
+    "Cystic Fibrosis"
+   ],
+   "phases": [
+    "PHASE2"
+   ],
+   "overallStatus": "TERMINATED",
+   "primaryCompletionDate": "2020-04-16",
+   "leadSponsorClass": "INDUSTRY",
+   "isFdaRegulatedDrug": true,
+   "hasResults": true,
+   "countries": [
+    "Belgium",
+    "Canada",
+    "France",
+    "Germany",
+    "Spain",
+    "Sweden",
+    "United Kingdom",
+    "United States"
+   ]
+  },
+  {
+   "nctId": "NCT04060329",
+   "studyType": "INTERVENTIONAL",
+   "conditions": [
+    "Cystic Fibrosis",
+    "Chronic Disease"
+   ],
+   "phases": [
+    "NA"
+   ],
+   "overallStatus": "TERMINATED",
+   "primaryCompletionDate": "2020-03-16",
+   "leadSponsorClass": "OTHER",
+   "isFdaRegulatedDrug": false,
+   "hasResults": false,
+   "countries": [
+    "United States"
+   ]
+  },
+  {
+   "nctId": "NCT04114227",
+   "studyType": "INTERVENTIONAL",
+   "conditions": [
+    "Cystic Fibrosis"
+   ],
+   "phases": [
+    "NA"
+   ],
+   "overallStatus": "COMPLETED",
+   "primaryCompletionDate": "2023-07-31",
+   "leadSponsorClass": "OTHER",
+   "isFdaRegulatedDrug": false,
+   "hasResults": false,
+   "countries": [
+    "United States"
+   ]
+  },
+  {
+   "nctId": "NCT04118010",
+   "studyType": "INTERVENTIONAL",
+   "conditions": [
+    "Cystic Fibrosis",
+    "Dysbiosis"
+   ],
+   "phases": [
+    "PHASE4"
+   ],
+   "overallStatus": "COMPLETED",
+   "primaryCompletionDate": "2022-12-31",
+   "leadSponsorClass": "OTHER",
+   "isFdaRegulatedDrug": true,
+   "hasResults": true,
+   "countries": [
+    "United States"
+   ]
+  },
+  {
+   "nctId": "NCT04135495",
+   "studyType": "INTERVENTIONAL",
+   "conditions": [
+    "Cystic Fibrosis"
+   ],
+   "phases": [
+    "PHASE2"
+   ],
+   "overallStatus": "COMPLETED",
+   "primaryCompletionDate": "2022-10-03",
+   "leadSponsorClass": "INDUSTRY",
+   "isFdaRegulatedDrug": true,
+   "hasResults": false,
+   "countries": [
+    "Canada",
+    "United States"
+   ]
+  },
+  {
+   "nctId": "NCT04183790",
+   "studyType": "INTERVENTIONAL",
+   "conditions": [
+    "Cystic Fibrosis"
+   ],
+   "phases": [
+    "PHASE3"
+   ],
+   "overallStatus": "COMPLETED",
+   "primaryCompletionDate": "2024-02-24",
+   "leadSponsorClass": "INDUSTRY",
+   "isFdaRegulatedDrug": true,
+   "hasResults": true,
+   "countries": [
+    "Australia",
+    "Canada",
+    "Ireland",
+    "United Kingdom",
+    "United States"
+   ]
+  },
+  {
+   "nctId": "NCT04210427",
+   "studyType": "INTERVENTIONAL",
+   "conditions": [
+    "Cystic Fibrosis Gastrointestinal Disease"
+   ],
+   "phases": [
+    "PHASE4"
+   ],
+   "overallStatus": "COMPLETED",
+   "primaryCompletionDate": "2023-06-06",
+   "leadSponsorClass": "OTHER",
+   "isFdaRegulatedDrug": true,
+   "hasResults": true,
+   "countries": [
+    "United States"
+   ]
+  },
+  {
+   "nctId": "NCT04235140",
+   "studyType": "INTERVENTIONAL",
+   "conditions": [
+    "Cystic Fibrosis"
+   ],
+   "phases": [
+    "PHASE3"
+   ],
+   "overallStatus": "COMPLETED",
+   "primaryCompletionDate": "2023-08-22",
+   "leadSponsorClass": "INDUSTRY",
+   "isFdaRegulatedDrug": true,
+   "hasResults": true,
+   "countries": [
+    "Canada",
+    "United States"
+   ]
+  },
+  {
+   "nctId": "NCT04279769",
+   "studyType": "INTERVENTIONAL",
+   "conditions": [
+    "Cystic Fibrosis"
+   ],
+   "phases": [
+    "PHASE1"
+   ],
+   "overallStatus": "COMPLETED",
+   "primaryCompletionDate": "2021-11-23",
+   "leadSponsorClass": "INDUSTRY",
+   "isFdaRegulatedDrug": true,
+   "hasResults": false,
+   "countries": [
+    "Canada",
+    "United States"
+   ]
+  },
+  {
+   "nctId": "NCT04375878",
+   "studyType": "INTERVENTIONAL",
+   "conditions": [
+    "Exocrine Pancreatic Insufficiency (EPI)",
+    "Cystic Fibrosis (CF)"
+   ],
+   "phases": [
+    "PHASE2"
+   ],
+   "overallStatus": "COMPLETED",
+   "primaryCompletionDate": "2021-04-08",
+   "leadSponsorClass": "INDUSTRY",
+   "isFdaRegulatedDrug": true,
+   "hasResults": true,
+   "countries": [
+    "Poland",
+    "United States"
+   ]
+  },
+  {
+   "nctId": "NCT04460586",
+   "studyType": "INTERVENTIONAL",
+   "conditions": [
+    "Cystic Fibrosis"
+   ],
+   "phases": [
+    "PHASE4"
+   ],
+   "overallStatus": "COMPLETED",
+   "primaryCompletionDate": "2023-12-01",
+   "leadSponsorClass": "OTHER",
+   "isFdaRegulatedDrug": true,
+   "hasResults": true,
+   "countries": [
+    "United States"
+   ]
+  },
+  {
+   "nctId": "NCT04489186",
+   "studyType": "INTERVENTIONAL",
+   "conditions": [
+    "Cystic Fibrosis"
+   ],
+   "phases": [
+    "NA"
+   ],
+   "overallStatus": "COMPLETED",
+   "primaryCompletionDate": "2019-12-31",
+   "leadSponsorClass": "INDUSTRY",
+   "isFdaRegulatedDrug": false,
+   "hasResults": false,
+   "countries": [
+    "United States"
+   ]
+  },
+  {
+   "nctId": "NCT04519853",
+   "studyType": "INTERVENTIONAL",
+   "conditions": [
+    "Cystic Fibrosis",
+    "Cystic Fibrosis-related Diabetes",
+    "Cystic Fibrosis With Intestinal Manifestations"
+   ],
+   "phases": [
+    "NA"
+   ],
+   "overallStatus": "COMPLETED",
+   "primaryCompletionDate": "2023-07-01",
+   "leadSponsorClass": "OTHER",
+   "isFdaRegulatedDrug": false,
+   "hasResults": false,
+   "countries": [
+    "United States"
+   ]
+  },
+  {
+   "nctId": "NCT04533646",
+   "studyType": "INTERVENTIONAL",
+   "conditions": [
+    "Cystic Fibrosis-related Diabetes"
+   ],
+   "phases": [
+    "PHASE4"
+   ],
+   "overallStatus": "COMPLETED",
+   "primaryCompletionDate": "2023-07-31",
+   "leadSponsorClass": "OTHER",
+   "isFdaRegulatedDrug": true,
+   "hasResults": true,
+   "countries": [
+    "United States"
+   ]
+  },
+  {
+   "nctId": "NCT04537793",
+   "studyType": "INTERVENTIONAL",
+   "conditions": [
+    "Cystic Fibrosis"
+   ],
+   "phases": [
+    "PHASE3"
+   ],
+   "overallStatus": "COMPLETED",
+   "primaryCompletionDate": "2022-06-03",
+   "leadSponsorClass": "INDUSTRY",
+   "isFdaRegulatedDrug": true,
+   "hasResults": true,
+   "countries": [
+    "Australia",
+    "Canada",
+    "Germany",
+    "United Kingdom",
+    "United States"
+   ]
+  },
+  {
+   "nctId": "NCT04543929",
+   "studyType": "INTERVENTIONAL",
+   "conditions": [
+    "Cystic Fibrosis"
+   ],
+   "phases": [
+    "NA"
+   ],
+   "overallStatus": "COMPLETED",
+   "primaryCompletionDate": "2020-06-23",
+   "leadSponsorClass": "OTHER",
+   "isFdaRegulatedDrug": false,
+   "hasResults": false,
+   "countries": [
+    "United States"
+   ]
+  },
+  {
+   "nctId": "NCT04579939",
+   "studyType": "INTERVENTIONAL",
+   "conditions": [
+    "Cystic Fibrosis"
+   ],
+   "phases": [
+    "NA"
+   ],
+   "overallStatus": "COMPLETED",
+   "primaryCompletionDate": "2021-12-30",
+   "leadSponsorClass": "OTHER",
+   "isFdaRegulatedDrug": false,
+   "hasResults": false,
+   "countries": [
+    "United States"
+   ]
+  },
+  {
+   "nctId": "NCT04596319",
+   "studyType": "INTERVENTIONAL",
+   "conditions": [
+    "Cystic Fibrosis",
+    "Pseudomonas Aeruginosa",
+    "Pseudomonas",
+    "Lung Infection",
+    "Lung Infection Pseudomonal"
+   ],
+   "phases": [
+    "PHASE1",
+    "PHASE2"
+   ],
+   "overallStatus": "COMPLETED",
+   "primaryCompletionDate": "2022-12-14",
+   "leadSponsorClass": "INDUSTRY",
+   "isFdaRegulatedDrug": true,
+   "hasResults": true,
+   "countries": [
+    "United States"
+   ]
+  },
+  {
+   "nctId": "NCT04608019",
+   "studyType": "INTERVENTIONAL",
+   "conditions": [
+    "Cystic Fibrosis"
+   ],
+   "phases": [
+    "NA"
+   ],
+   "overallStatus": "COMPLETED",
+   "primaryCompletionDate": "2022-08-18",
+   "leadSponsorClass": "OTHER",
+   "isFdaRegulatedDrug": false,
+   "hasResults": false,
+   "countries": [
+    "United States"
+   ]
+  },
+  {
+   "nctId": "NCT04684641",
+   "studyType": "INTERVENTIONAL",
+   "conditions": [
+    "Cystic Fibrosis"
+   ],
+   "phases": [
+    "PHASE1",
+    "PHASE2"
+   ],
+   "overallStatus": "COMPLETED",
+   "primaryCompletionDate": "2023-05-26",
+   "leadSponsorClass": "OTHER",
+   "isFdaRegulatedDrug": true,
+   "hasResults": true,
+   "countries": [
+    "United States"
+   ]
+  },
+  {
+   "nctId": "NCT04684823",
+   "studyType": "INTERVENTIONAL",
+   "conditions": [
+    "Cystic Fibrosis",
+    "Adherence, Medication"
+   ],
+   "phases": [
+    "NA"
+   ],
+   "overallStatus": "COMPLETED",
+   "primaryCompletionDate": "2021-12-27",
+   "leadSponsorClass": "OTHER",
+   "isFdaRegulatedDrug": false,
+   "hasResults": false,
+   "countries": [
+    "United States"
+   ]
+  },
+  {
+   "nctId": "NCT04696484",
+   "studyType": "INTERVENTIONAL",
+   "conditions": [
+    "Cystic Fibrosis",
+    "Chronic Disease"
+   ],
+   "phases": [
+    "NA"
+   ],
+   "overallStatus": "COMPLETED",
+   "primaryCompletionDate": "2021-09-03",
+   "leadSponsorClass": "OTHER",
+   "isFdaRegulatedDrug": false,
+   "hasResults": false,
+   "countries": [
+    "United States"
+   ]
+  },
+  {
+   "nctId": "NCT04732195",
+   "studyType": "INTERVENTIONAL",
+   "conditions": [
+    "Cystic Fibrosis"
+   ],
+   "phases": [
+    "NA"
+   ],
+   "overallStatus": "COMPLETED",
+   "primaryCompletionDate": "2022-03-17",
+   "leadSponsorClass": "OTHER",
+   "isFdaRegulatedDrug": false,
+   "hasResults": true,
+   "countries": [
+    "United States"
+   ]
+  },
+  {
+   "nctId": "NCT04743206",
+   "studyType": "INTERVENTIONAL",
+   "conditions": [
+    "Cystic Fibrosis"
+   ],
+   "phases": [
+    "NA"
+   ],
+   "overallStatus": "TERMINATED",
+   "primaryCompletionDate": "2021-07-31",
+   "leadSponsorClass": "OTHER",
+   "isFdaRegulatedDrug": false,
+   "hasResults": true,
+   "countries": [
+    "United States"
+   ]
+  },
+  {
+   "nctId": "NCT04777344",
+   "studyType": "INTERVENTIONAL",
+   "conditions": [
+    "Cystic Fibrosis"
+   ],
+   "phases": [
+    "NA"
+   ],
+   "overallStatus": "COMPLETED",
+   "primaryCompletionDate": "2022-09-27",
+   "leadSponsorClass": "OTHER",
+   "isFdaRegulatedDrug": false,
+   "hasResults": false,
+   "countries": [
+    "United States"
+   ]
+  },
+  {
+   "nctId": "NCT04809207",
+   "studyType": "INTERVENTIONAL",
+   "conditions": [
+    "Cystic Fibrosis",
+    "Fatigue"
+   ],
+   "phases": [
+    "NA"
+   ],
+   "overallStatus": "COMPLETED",
+   "primaryCompletionDate": "2023-07-25",
+   "leadSponsorClass": "OTHER",
+   "isFdaRegulatedDrug": false,
+   "hasResults": false,
+   "countries": [
+    "United States"
+   ]
+  },
+  {
+   "nctId": "NCT04825067",
+   "studyType": "INTERVENTIONAL",
+   "conditions": [
+    "Congestive Heart Failure",
+    "Asthma",
+    "Chronic Obstructive Pulmonary Disease",
+    "Cystic Fibrosis"
+   ],
+   "phases": [
+    "NA"
+   ],
+   "overallStatus": "UNKNOWN",
+   "primaryCompletionDate": "2022-12",
+   "leadSponsorClass": "OTHER_GOV",
+   "isFdaRegulatedDrug": false,
+   "hasResults": false,
+   "countries": [
+    "United States"
+   ]
+  },
+  {
+   "nctId": "NCT04825236",
+   "studyType": "INTERVENTIONAL",
+   "conditions": [
+    "Cystic Fibrosis",
+    "Contraception",
+    "Physician-Patient Relations",
+    "Pregnancy Complications"
+   ],
+   "phases": [
+    "NA"
+   ],
+   "overallStatus": "COMPLETED",
+   "primaryCompletionDate": "2023-02-03",
+   "leadSponsorClass": "OTHER",
+   "isFdaRegulatedDrug": false,
+   "hasResults": false,
+   "countries": [
+    "United States"
+   ]
+  },
+  {
+   "nctId": "NCT04853368",
+   "studyType": "INTERVENTIONAL",
+   "conditions": [
+    "Cystic Fibrosis (CF)"
+   ],
+   "phases": [
+    "PHASE2"
+   ],
+   "overallStatus": "TERMINATED",
+   "primaryCompletionDate": "2023-06-05",
+   "leadSponsorClass": "INDUSTRY",
+   "isFdaRegulatedDrug": true,
+   "hasResults": true,
+   "countries": [
+    "Australia",
+    "Belgium",
+    "Hungary",
+    "Netherlands",
+    "New Zealand",
+    "Slovakia",
+    "United States"
+   ]
+  },
+  {
+   "nctId": "NCT04884308",
+   "studyType": "INTERVENTIONAL",
+   "conditions": [
+    "Cystic Fibrosis",
+    "Bronchiectasis Adult",
+    "Non-Tuberculous Mycobacteria"
+   ],
+   "phases": [
+    "PHASE2"
+   ],
+   "overallStatus": "COMPLETED",
+   "primaryCompletionDate": "2023-12-30",
+   "leadSponsorClass": "OTHER",
+   "isFdaRegulatedDrug": true,
+   "hasResults": true,
+   "countries": [
+    "United States"
+   ]
+  },
+  {
+   "nctId": "NCT04921332",
+   "studyType": "INTERVENTIONAL",
+   "conditions": [
+    "Cystic Fibrosis",
+    "Depressive Symptoms",
+    "Chronic Obstructive Pulmonary Disease"
+   ],
+   "phases": [
+    "NA"
+   ],
+   "overallStatus": "TERMINATED",
+   "primaryCompletionDate": "2022-03-22",
+   "leadSponsorClass": "OTHER",
+   "isFdaRegulatedDrug": false,
+   "hasResults": true,
+   "countries": [
+    "United States"
+   ]
+  },
+  {
+   "nctId": "NCT04922255",
+   "studyType": "INTERVENTIONAL",
+   "conditions": [
+    "Urinary Incontinence",
+    "Cystic Fibrosis"
+   ],
+   "phases": [
+    "NA"
+   ],
+   "overallStatus": "TERMINATED",
+   "primaryCompletionDate": "2023-10-01",
+   "leadSponsorClass": "OTHER",
+   "isFdaRegulatedDrug": false,
+   "hasResults": true,
+   "countries": [
+    "United States"
+   ]
+  },
+  {
+   "nctId": "NCT04938726",
+   "studyType": "INTERVENTIONAL",
+   "conditions": [
+    "Cystic Fibrosis"
+   ],
+   "phases": [
+    "NA"
+   ],
+   "overallStatus": "COMPLETED",
+   "primaryCompletionDate": "2023-04-30",
+   "leadSponsorClass": "OTHER",
+   "isFdaRegulatedDrug": false,
+   "hasResults": true,
+   "countries": [
+    "United States"
+   ]
+  },
+  {
+   "nctId": "NCT04966897",
+   "studyType": "INTERVENTIONAL",
+   "conditions": [
+    "Cystic Fibrosis",
+    "Exocrine Pancreatic Insufficiency"
+   ],
+   "phases": [
+    "NA"
+   ],
+   "overallStatus": "COMPLETED",
+   "primaryCompletionDate": "2019-05-31",
+   "leadSponsorClass": "INDUSTRY",
+   "isFdaRegulatedDrug": false,
+   "hasResults": false,
+   "countries": [
+    "United States"
+   ]
+  },
+  {
+   "nctId": "NCT05006573",
+   "studyType": "INTERVENTIONAL",
+   "conditions": [
+    "Non-cystic Fibrosis Bronchiectasis"
+   ],
+   "phases": [
+    "PHASE3"
+   ],
+   "overallStatus": "TERMINATED",
+   "primaryCompletionDate": "2024-04-16",
+   "leadSponsorClass": "INDUSTRY",
+   "isFdaRegulatedDrug": true,
+   "hasResults": true,
+   "countries": [
+    "Argentina",
+    "Australia",
+    "Canada",
+    "China",
+    "Denmark",
+    "Germany",
+    "India",
+    "Italy",
+    "Philippines",
+    "Poland",
+    "Russia",
+    "South Korea",
+    "Spain",
+    "United Kingdom",
+    "United States",
+    "Vietnam"
+   ]
+  },
+  {
+   "nctId": "NCT05010577",
+   "studyType": "INTERVENTIONAL",
+   "conditions": [
+    "Chronic Pseudomonas Aeruginosa Infection",
+    "Cystic Fibrosis"
+   ],
+   "phases": [
+    "PHASE1",
+    "PHASE2"
+   ],
+   "overallStatus": "COMPLETED",
+   "primaryCompletionDate": "2024-03-10",
+   "leadSponsorClass": "INDUSTRY",
+   "isFdaRegulatedDrug": true,
+   "hasResults": false,
+   "countries": [
+    "Czechia",
+    "Israel",
+    "Netherlands",
+    "Spain",
+    "United States"
+   ]
+  },
+  {
+   "nctId": "NCT05033080",
+   "studyType": "INTERVENTIONAL",
+   "conditions": [
+    "Cystic Fibrosis"
+   ],
+   "phases": [
+    "PHASE3"
+   ],
+   "overallStatus": "COMPLETED",
+   "primaryCompletionDate": "2023-05-12",
+   "leadSponsorClass": "INDUSTRY",
+   "isFdaRegulatedDrug": true,
+   "hasResults": true,
+   "countries": [
+    "Australia",
+    "Czechia",
+    "Germany",
+    "Hungary",
+    "Ireland",
+    "Israel",
+    "New Zealand",
+    "Portugal",
+    "Spain",
+    "Sweden",
+    "United Kingdom",
+    "United States"
+   ]
+  },
+  {
+   "nctId": "NCT05069597",
+   "studyType": "INTERVENTIONAL",
+   "conditions": [
+    "Cystic Fibrosis",
+    "Chronic Pancreatitis"
+   ],
+   "phases": [
+    "PHASE4"
+   ],
+   "overallStatus": "COMPLETED",
+   "primaryCompletionDate": "2023-07-07",
+   "leadSponsorClass": "INDUSTRY",
+   "isFdaRegulatedDrug": true,
+   "hasResults": true,
+   "countries": [
+    "United States"
+   ]
+  },
+  {
+   "nctId": "NCT05076149",
+   "studyType": "INTERVENTIONAL",
+   "conditions": [
+    "Cystic Fibrosis"
+   ],
+   "phases": [
+    "PHASE3"
+   ],
+   "overallStatus": "COMPLETED",
+   "primaryCompletionDate": "2023-05-18",
+   "leadSponsorClass": "INDUSTRY",
+   "isFdaRegulatedDrug": true,
+   "hasResults": true,
+   "countries": [
+    "Australia",
+    "Austria",
+    "Belgium",
+    "Canada",
+    "Denmark",
+    "France",
+    "Germany",
+    "Greece",
+    "Hungary",
+    "Ireland",
+    "Israel",
+    "Italy",
+    "Netherlands",
+    "New Zealand",
+    "Norway",
+    "Poland",
+    "Sweden",
+    "Switzerland",
+    "United Kingdom",
+    "United States"
+   ]
+  },
+  {
+   "nctId": "NCT05090904",
+   "studyType": "INTERVENTIONAL",
+   "conditions": [
+    "Cystic Fibrosis"
+   ],
+   "phases": [
+    "PHASE2"
+   ],
+   "overallStatus": "COMPLETED",
+   "primaryCompletionDate": "2022-11-01",
+   "leadSponsorClass": "INDUSTRY",
+   "isFdaRegulatedDrug": true,
+   "hasResults": true,
+   "countries": [
+    "United States"
+   ]
+  },
+  {
+   "nctId": "NCT05135156",
+   "studyType": "INTERVENTIONAL",
+   "conditions": [
+    "Cystic Fibrosis"
+   ],
+   "phases": [
+    "NA"
+   ],
+   "overallStatus": "COMPLETED",
+   "primaryCompletionDate": "2022-11-01",
+   "leadSponsorClass": "OTHER",
+   "isFdaRegulatedDrug": false,
+   "hasResults": true,
+   "countries": [
+    "United States"
+   ]
+  },
+  {
+   "nctId": "NCT05157646",
+   "studyType": "INTERVENTIONAL",
+   "conditions": [
+    "Cystic Fibrosis"
+   ],
+   "phases": [
+    "NA"
+   ],
+   "overallStatus": "WITHDRAWN",
+   "primaryCompletionDate": "2022-11",
+   "leadSponsorClass": "OTHER",
+   "isFdaRegulatedDrug": false,
+   "hasResults": false,
+   "countries": [
+    "United States"
+   ]
+  },
+  {
+   "nctId": "NCT05225805",
+   "studyType": "INTERVENTIONAL",
+   "conditions": [
+    "Cystic Fibrosis"
+   ],
+   "phases": [
+    "PHASE1"
+   ],
+   "overallStatus": "COMPLETED",
+   "primaryCompletionDate": "2022-09-20",
+   "leadSponsorClass": "INDUSTRY",
+   "isFdaRegulatedDrug": true,
+   "hasResults": true,
+   "countries": [
+    "United States"
+   ]
+  },
+  {
+   "nctId": "NCT05229640",
+   "studyType": "INTERVENTIONAL",
+   "conditions": [
+    "CF - Cystic Fibrosis",
+    "Cystic Fibrosis-related Diabetes",
+    "Cystic Fibrosis Liver Disease"
+   ],
+   "phases": [
+    "NA"
+   ],
+   "overallStatus": "WITHDRAWN",
+   "primaryCompletionDate": "2023-06",
+   "leadSponsorClass": "OTHER",
+   "isFdaRegulatedDrug": false,
+   "hasResults": false,
+   "countries": [
+    "United States"
+   ]
+  },
+  {
+   "nctId": "NCT05239611",
+   "studyType": "INTERVENTIONAL",
+   "conditions": [
+    "Cystic Fibrosis"
+   ],
+   "phases": [
+    "PHASE2"
+   ],
+   "overallStatus": "COMPLETED",
+   "primaryCompletionDate": "2023-08-03",
+   "leadSponsorClass": "OTHER",
+   "isFdaRegulatedDrug": true,
+   "hasResults": true,
+   "countries": [
+    "United States"
+   ]
+  },
+  {
+   "nctId": "NCT05271643",
+   "studyType": "INTERVENTIONAL",
+   "conditions": [
+    "Cystic Fibrosis",
+    "Depression",
+    "Anxiety"
+   ],
+   "phases": [
+    "NA"
+   ],
+   "overallStatus": "COMPLETED",
+   "primaryCompletionDate": "2024-04-17",
+   "leadSponsorClass": "OTHER",
+   "isFdaRegulatedDrug": false,
+   "hasResults": false,
+   "countries": [
+    "United States"
+   ]
+  },
+  {
+   "nctId": "NCT05314764",
+   "studyType": "INTERVENTIONAL",
+   "conditions": [
+    "Cystic Fibrosis",
+    "Pneumonia, Bacterial"
+   ],
+   "phases": [
+    "PHASE4"
+   ],
+   "overallStatus": "COMPLETED",
+   "primaryCompletionDate": "2024-06-01",
+   "leadSponsorClass": "OTHER",
+   "isFdaRegulatedDrug": true,
+   "hasResults": false,
+   "countries": [
+    "United States"
+   ]
+  },
+  {
+   "nctId": "NCT05420844",
+   "studyType": "INTERVENTIONAL",
+   "conditions": [
+    "Cystic Fibrosis"
+   ],
+   "phases": [
+    "NA"
+   ],
+   "overallStatus": "COMPLETED",
+   "primaryCompletionDate": "2024-04-16",
+   "leadSponsorClass": "OTHER",
+   "isFdaRegulatedDrug": false,
+   "hasResults": false,
+   "countries": [
+    "United States"
+   ]
+  },
+  {
+   "nctId": "NCT05437120",
+   "studyType": "INTERVENTIONAL",
+   "conditions": [
+    "Cystic Fibrosis"
+   ],
+   "phases": [
+    "PHASE1"
+   ],
+   "overallStatus": "COMPLETED",
+   "primaryCompletionDate": "2023-03-16",
+   "leadSponsorClass": "INDUSTRY",
+   "isFdaRegulatedDrug": true,
+   "hasResults": false,
+   "countries": [
+    "United States"
+   ]
+  },
+  {
+   "nctId": "NCT05495243",
+   "studyType": "INTERVENTIONAL",
+   "conditions": [
+    "Non-cystic Fibrosis Bronchiectasis"
+   ],
+   "phases": [
+    "PHASE2"
+   ],
+   "overallStatus": "COMPLETED",
+   "primaryCompletionDate": "2024-02-01",
+   "leadSponsorClass": "INDUSTRY",
+   "isFdaRegulatedDrug": true,
+   "hasResults": false,
+   "countries": [
+    "United States"
+   ]
+  },
+  {
+   "nctId": "NCT05515250",
+   "studyType": "INTERVENTIONAL",
+   "conditions": [
+    "Cystic Fibrosis",
+    "Irritable Bowel Syndrome",
+    "Chronic Pain"
+   ],
+   "phases": [
+    "NA"
+   ],
+   "overallStatus": "TERMINATED",
+   "primaryCompletionDate": "2023-07-25",
+   "leadSponsorClass": "OTHER",
+   "isFdaRegulatedDrug": false,
+   "hasResults": true,
+   "countries": [
+    "United States"
+   ]
+  },
+  {
+   "nctId": "NCT05523180",
+   "studyType": "INTERVENTIONAL",
+   "conditions": [
+    "Chronic Obstructive Pulmonary Disease",
+    "Non-cystic Fibrosis Bronchiectasis"
+   ],
+   "phases": [
+    "NA"
+   ],
+   "overallStatus": "COMPLETED",
+   "primaryCompletionDate": "2023-09-12",
+   "leadSponsorClass": "INDUSTRY",
+   "isFdaRegulatedDrug": false,
+   "hasResults": false,
+   "countries": [
+    "United States"
+   ]
+  },
+  {
+   "nctId": "NCT05530278",
+   "studyType": "INTERVENTIONAL",
+   "conditions": [
+    "Healthy Volunteers"
+   ],
+   "phases": [
+    "PHASE1"
+   ],
+   "overallStatus": "COMPLETED",
+   "primaryCompletionDate": "2022-11-29",
+   "leadSponsorClass": "INDUSTRY",
+   "isFdaRegulatedDrug": true,
+   "hasResults": false,
+   "countries": [
+    "United States"
+   ]
+  },
+  {
+   "nctId": "NCT05535959",
+   "studyType": "INTERVENTIONAL",
+   "conditions": [
+    "Cystic Fibrosis"
+   ],
+   "phases": [
+    "PHASE1"
+   ],
+   "overallStatus": "COMPLETED",
+   "primaryCompletionDate": "2022-11-09",
+   "leadSponsorClass": "INDUSTRY",
+   "isFdaRegulatedDrug": true,
+   "hasResults": false,
+   "countries": [
+    "United States"
+   ]
+  },
+  {
+   "nctId": "NCT05641298",
+   "studyType": "INTERVENTIONAL",
+   "conditions": [
+    "Cystic Fibrosis",
+    "Cystic Fibrosis Pulmonary Exacerbation"
+   ],
+   "phases": [
+    "PHASE2"
+   ],
+   "overallStatus": "WITHDRAWN",
+   "primaryCompletionDate": "2023-09",
+   "leadSponsorClass": "INDUSTRY",
+   "isFdaRegulatedDrug": true,
+   "hasResults": false,
+   "countries": [
+    "United States"
+   ]
+  },
+  {
+   "nctId": "NCT05719311",
+   "studyType": "INTERVENTIONAL",
+   "conditions": [
+    "Exocrine Pancreatic Insufficiency",
+    "Cystic Fibrosis"
+   ],
+   "phases": [
+    "PHASE2"
+   ],
+   "overallStatus": "COMPLETED",
+   "primaryCompletionDate": "2023-06-20",
+   "leadSponsorClass": "INDUSTRY",
+   "isFdaRegulatedDrug": true,
+   "hasResults": true,
+   "countries": [
+    "United States"
+   ]
+  },
+  {
+   "nctId": "NCT05867147",
+   "studyType": "INTERVENTIONAL",
+   "conditions": [
+    "Cystic Fibrosis"
+   ],
+   "phases": [
+    "PHASE1"
+   ],
+   "overallStatus": "COMPLETED",
+   "primaryCompletionDate": "2023-06-14",
+   "leadSponsorClass": "INDUSTRY",
+   "isFdaRegulatedDrug": true,
+   "hasResults": false,
+   "countries": [
+    "United States"
+   ]
+  },
+  {
+   "nctId": "NCT06299696",
+   "studyType": "INTERVENTIONAL",
+   "conditions": [
+    "Cystic Fibrosis"
+   ],
+   "phases": [
+    "PHASE1"
+   ],
+   "overallStatus": "COMPLETED",
+   "primaryCompletionDate": "2024-04-16",
+   "leadSponsorClass": "INDUSTRY",
+   "isFdaRegulatedDrug": true,
+   "hasResults": false,
+   "countries": [
+    "United States"
+   ]
+  },
+  {
+   "nctId": "NCT06299709",
+   "studyType": "INTERVENTIONAL",
+   "conditions": [
+    "Cystic Fibrosis"
+   ],
+   "phases": [
+    "PHASE1"
+   ],
+   "overallStatus": "COMPLETED",
+   "primaryCompletionDate": "2024-05-23",
+   "leadSponsorClass": "INDUSTRY",
+   "isFdaRegulatedDrug": true,
+   "hasResults": false,
+   "countries": [
+    "United States"
+   ]
+  },
+  {
+   "nctId": "NCT06312787",
+   "studyType": "INTERVENTIONAL",
+   "conditions": [
+    "Cystic Fibrosis"
+   ],
+   "phases": [
+    "PHASE1"
+   ],
+   "overallStatus": "COMPLETED",
+   "primaryCompletionDate": "2024-05-04",
+   "leadSponsorClass": "INDUSTRY",
+   "isFdaRegulatedDrug": true,
+   "hasResults": false,
+   "countries": [
+    "United States"
+   ]
+  },
+  {
+   "nctId": "NCT06350461",
+   "studyType": "INTERVENTIONAL",
+   "conditions": [
+    "Cystic Fibrosis"
+   ],
+   "phases": [
+    "NA"
+   ],
+   "overallStatus": "COMPLETED",
+   "primaryCompletionDate": "2022-07-11",
+   "leadSponsorClass": "OTHER",
+   "isFdaRegulatedDrug": false,
+   "hasResults": true,
+   "countries": [
+    "United States"
+   ]
+  },
+  {
+   "nctId": "NCT06350474",
+   "studyType": "INTERVENTIONAL",
+   "conditions": [
+    "Cystic Fibrosis"
+   ],
+   "phases": [
+    "NA"
+   ],
+   "overallStatus": "COMPLETED",
+   "primaryCompletionDate": "2022-07-11",
+   "leadSponsorClass": "OTHER",
+   "isFdaRegulatedDrug": false,
+   "hasResults": true,
+   "countries": [
+    "United States"
+   ]
+  }
+ ]
+}
