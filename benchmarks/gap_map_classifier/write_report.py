@@ -47,10 +47,10 @@ def mass_section():
         cap_txt = "The unclassified-mass cap is not exceeded (%.1f%%, cap 15%%)." % m["unclassified_mass_share_primary_joint_filter_pass_only"]
     out += ["", cap_txt,
             "Scope: the cap and the coverage figure refer to variants inside the export window that pass the joint filter. "
-            "Records excluded by the frozen object-type rule (for example the repeat-notation I507del and the 5T tract) are on neither side of the table.",
+            "Records excluded by the frozen object-type rule (for example I507del, which ClinVar writes in repeat notation) are on neither side of the table. The c.1210-12T[5] record is **included** (ClinVar classification on the fetched record: Pathogenic/Likely pathogenic) and is unclassified by the rules.",
             "Largest mass contributors (F508del removed): %s." % top,
             "D (count share minus mass share, Band A, F508del removed) = %.1f points; leave-one-out for the top 5: %s; with the top k removed (k=1,3,5): %s. "
-            "Carried by named alleles (removing any one of %d records moves D across 15 points): %s." % (
+            "Carried by named alleles (removing any single one of %d records puts D on the other side of the value 15; the cap rule, not this check, is what withheld the reading): %s." % (
                 m["D_primary"], {k: round(v, 1) for k, v in m["D_leave_one_out_top5"].items()},
                 {k: round(v, 1) for k, v in m["D_top_k_removed"].items()}, m["carried_checked_records"], m["carried_by_named_alleles"]),
             "Reading rule (top 5 plus F508del removed from both sides, n=%d): Band A count share %.1f%%, mass share %.1f%%, gap %.1f points. %s" % (
@@ -71,7 +71,7 @@ def mass_section():
                 m["AF_column_vs_AC_over_AN_max_abs_diff"]),
             "Per-ancestry shares (groups with fewer than 20 included alleles are suppressed), F508del removed and included, are in the JSON.",
             ""]
-    return ["- Mass comparison: ran once as look 4; see the section below."], out
+    return ["- Mass comparison: ran once as look 4; see the section above."], out
 
 
 def finding_lines(r3):
@@ -79,21 +79,22 @@ def finding_lines(r3):
     a = r3["all_plp"]
     cs = {b: 100.0 * a[b] / a["total"] for b in ("A", "B", "C", "unclassified")}
     out = ["## Finding, in plain words (T0; not read by a person outside the lab)",
-           "- Of %d ClinVar CFTR records classified pathogenic or likely pathogenic that the rules could read, %.0f%% are predicted by notation to make no protein "
-           "(Band A), %.0f%% fall in an overlap group (Band B), %.0f%% make protein by consequence (Band C) and %.0f%% could not be classed. "
-           "These are counts of what laboratories submitted to ClinVar. They are not people, not cases, not how common any variant is, and they do not "
-           "say that most people with CF carry a variant that makes no protein." % (a["total"], cs["A"], cs["B"], cs["C"], cs["unclassified"])]
+           "- These are counts of ClinVar **records**, not people: they say what laboratories submitted, not how common any variant is, and they do not say that most "
+           "people with CF carry a variant that makes no protein. Of the %d ClinVar CFTR records that were classed pathogenic or likely pathogenic and included by the "
+           "rules (%d fetched; the rest were excluded, see below), the rules sort %.0f%% into Band A (predicted no protein), %.0f%% into Band B (overlap, uncertain), "
+           "%.0f%% into Band C (makes protein by consequence) and could not class %.0f%%. Records written in repeat notation (for example I507del) are excluded, so "
+           "Bands A and C leave out a known class of pathogenic records." % (a["total"], r3["records_fetched"], cs["A"], cs["B"], cs["C"], cs["unclassified"])]
     if os.path.exists(p):
         m = json.load(open(p, encoding="utf8"))
         if m.get("status") == "ran":
             t = m["top10"][0]
             out.append("- Weighted by gnomAD allele frequency (gnomAD v4.1.2, mostly people not selected for CF), one record, %s (band %s, AF %.3f), carries %.0f%% "
-                       "of the F508del-removed mass. A web snippet (unchecked) describes it as the 5T poly-T tract variant, which ClinVar lists as a pathogenic "
-                       "susceptibility variant with variable penetrance. The pre-registered 15%% cap on unclassified mass was therefore exceeded, and by the rule the "
-                       "mass shares are reported, **not interpreted**." % ((t["title"] or "").split(":", 1)[-1], t["band"], t["AF"],
+                       "of the F508del-removed mass. In our fetch it is an ordinary Pathogenic/Likely pathogenic record that the rules could not classify. A web snippet we have "
+                       "**not checked** describes it as the 5T poly-T tract variant, listed by ClinVar as a pathogenic susceptibility variant with variable penetrance. "
+                       "The pre-registered 15%% cap on unclassified mass was therefore exceeded, and by the rule the mass shares are reported, **not interpreted**." % ((t["title"] or "").split(":", 1)[-1], t["band"], t["AF"],
                                                                          m["unclassified_mass_share_primary_joint_filter_pass_only"]))
     out += ["- What this means: this approach cannot give a people-level figure. That needs genotype counts from people with CF (for example CFTR2 or a registry), "
-            "which the lab may read and cite but may not compute on without written permission; asking is a decision for the maintainer.",
+            "which the lab may read and cite but, per the `cftr2` catalog entry (terms read 2026-10-05), may not copy or re-host without written permission; asking is a decision for the maintainer.",
             "- A fifth look (a separate group for variable-penetrance records) was considered and **not run**: written after seeing why the fourth look failed, it "
             "would look like a result and carry no people-level meaning. The option is recorded in `done.md` (Addendum 4).",
             "- Not yet: a reader outside the lab (see `READER_PACKET.md`), a review by a non-Anthropic model family, and a check of the unchecked T0 statements.",
@@ -145,7 +146,7 @@ def main():
         row("Unclassified", r3, "unclassified"),
         row("Total", r3, "total"),
         "",
-        "Unclassified, all P/LP: %s (%.1f%% of included records)." % (un, 100.0 * a["unclassified"] / a["total"]),
+        "Unclassified, all P/LP (all %d unclassified records): %s (%.1f%% of included records)." % (a["unclassified"], un, 100.0 * a["unclassified"] / a["total"]),
         "Excluded before banding (%d): %s." % (r3["excluded_total"], ex),
         "Whole-exon deletion rule banded %d records. Records in the last-junction window (c.4193 onward, where the "
         "position rule is least certain): %d." % (r3["whole_exon_rule_banded"], len(r3["in_last_junction_window"])),
@@ -170,13 +171,14 @@ def main():
         "- Named alleles: " + "; ".join(named(k) for k in ("W1282X", "G542X", "R553X", "G551D", "F508del", "I507del")) + ".",
         "",
         *MASS_LINES,
-        "## Three looks, all kept",
+        "## The looks, all kept",
         "- **Run 1** (frozen inclusion rule): %d records. Defective inclusion (dropped records titled under NM_000492.3, "
         "including F508del, and records with an empty `cdna_change`). Not a usable table." % r1["all_plp"]["total"],
         "- **Run 2** (inclusion corrected, Addendum 1): %d records. Superseded: it still had the defects listed in "
         "Addendum 2 (a substring-matched review column, `delins` read as `del`, uncertain-endpoint deletions unparsed, a "
         "whole-exon rule order that differed from `done.md`)." % r2["all_plp"]["total"],
-        "- **Run 3** (look 3, Addendum 2, written before the run): the table below.",
+        "- **Run 3** (look 3, Addendum 2, written before the run): the table above.",
+        "- **Look 4** (Addendum 3 and 3b, written before any frequency was read): the gnomAD mass comparison above; its code was re-emitted twice after blind reviews, with old and new values in `failures.jsonl`.",
         "",
         "## Known gaps, not fixed (each would change counts and so needs a new, labelled look; recorded in `failures.jsonl`)",
         "- The whole-exon rule needs both range ends intronic; a deletion that ends in the 5' or 3' UTR is not banded by notation.",
