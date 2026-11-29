@@ -28,6 +28,27 @@ Whole-exon deletion rule banded 50 records. Records in the last-junction window 
 - Excluded by object type: Microsatellite records (repeat notation, for example `c.1516ATC[1]`, which is how ClinVar writes I507del) by classification: {'Pathogenic': 25, 'Pathogenic/Likely pathogenic': 5, 'Likely pathogenic': 3, 'Benign/Likely benign': 1, 'Uncertain significance': 1, 'not provided': 1, 'Conflicting classifications of pathogenicity': 1}. Some are real in-frame or frameshift changes, so bands A and C leave out a known class of P/LP records; this follows the frozen inclusion rule.
 - Named alleles: W1282X: included, band A (NM_000492.4(CFTR):c.3846G>A (p.Trp1282Ter)); G542X: included, band A (NM_000492.4(CFTR):c.1624G>T (p.Gly542Ter)); R553X: included, band A (NM_000492.4(CFTR):c.1657C>T (p.Arg553Ter)); G551D: included, band C (NM_000492.4(CFTR):c.1652G>A (p.Gly551Asp)); F508del: included, band C (NM_000492.3(CFTR):c.1521_1523del (p.Phe508del)); I507del: in the fetch but not included (NM_000492.4(CFTR):c.1516ATC[1] (p.Ile507del); Pathogenic; Microsatellite).
 
+
+## gnomAD mass comparison (look 4, Addendum 3 and 3b; gnomAD v4.1.2 export, 5883 rows, file SHA-256 e657edd598a2cfd6...)
+Allele-frequency mass of the included ClinVar P/LP records, by band. Population allele frequency, **not people with CF** and not carriers of CF risk. Band C mass includes alleles with variable penetrance, and gnomAD is mostly people not selected for CF and is European-heavy; this table cannot be compared with registry genotype shares or eligibility figures, and is not people with CF.
+
+| Band | Count share, F508del removed (1490 records) | Mass share, F508del removed | Count share, F508del included (1491) | Mass share, F508del included |
+|-|-|-|-|-|
+| A, predicted no protein | 70.9% | 6.8% | 70.8% | 5.1% |
+| B, overlap | 5.2% | 0.5% | 5.2% | 0.4% |
+| C, makes protein | 19.7% | 10.9% | 19.7% | 33.1% |
+| Unclassified | 4.3% | 81.8% | 4.3% | 61.4% |
+
+**The unclassified-mass cap is EXCEEDED** (unclassified mass share 81.8% of variants passing the joint filter, cap 15%): by the pre-registered rule the shares are reported and **not interpreted**.
+Scope: the cap and the coverage figure refer to variants inside the export window that pass the joint filter. Records excluded by the frozen object-type rule (for example the repeat-notation I507del and the 5T tract) are on neither side of the table.
+Largest mass contributors (F508del removed): unclassified c.1210-12T[5] AF 0.02927 (AC 45303 of AN 1547804); C c.350G>A (p.Arg117His) AF 0.00214 (AC 3445 of AN 1613574); C c.1652G>A (p.Gly551Asp) AF 0.00039 (AC 631 of AN 1609586); A c.1624G>T (p.Gly542Ter) AF 0.00036 (AC 585 of AN 1612120); A c.3846G>A (p.Trp1282Ter) AF 0.00026 (AC 421 of AN 1613376); A c.489+1G>T AF 0.00019 (AC 313 of AN 1606712); A c.3528del (p.Lys1177fs) AF 0.00017 (AC 276 of AN 1613238); C c.3909C>G (p.Asn1303Lys) AF 0.00016 (AC 252 of AN 1598060); A c.1585-1G>A AF 0.00014 (AC 224 of AN 1586158); A c.262_263del (p.Leu88fs) AF 0.00012 (AC 193 of AN 1579474).
+D (count share minus mass share, Band A, F508del removed) = 64.1 points; leave-one-out for the top 5: {'242535': 34.2, '7109': 63.7, '7120': 64.0, '7115': 65.0, '7129': 64.7}; with the top k removed (k=1,3,5): {'1': 34.2, '3': 11.7, '5': 18.9}. Carried by named alleles (removing any one of 1490 records moves D across 15 points): False.
+Reading rule (top 5 plus F508del removed from both sides, n=1485): Band A count share 71.0%, mass share 52.0%, gap 18.9 points. No verdict (not interpreted: unclassified-mass cap exceeded).
+Sampling error in gnomAD counts only (Poisson resample of allele counts, count share fixed; not a confidence interval): D 63.9 to 64.3.
+Join: 433 of 433 gnomAD rows tagged P/LP by gnomAD matched a fetched record (100.0%); 425 of 1491 included records have a gnomAD row. Records without a gnomAD row: {'outside_export_window': 35, 'inside_window_absent': 1031, 'allele_count_zero': 0}. gnomAD's ClinVar tags are a snapshot from an earlier ClinVar release than the 2026-11-29 fetch.
+Coverage (variants passing the joint filter): mass of included records 0.04784; mass of gnomAD P/LP-tagged records outside the included set 0.00023. Rows joined with Allele Number under half the maximum: 0 (summed AF 0.00000). Joined rows not passing the joint filter: 1. Largest gap between the exported Allele Frequency and AC/AN: 0.00e+00.
+Per-ancestry shares (groups with fewer than 20 included alleles are suppressed), F508del removed and included, are in the JSON.
+
 ## Known gaps, not fixed (each would change counts and so needs a new, labelled look; recorded in `failures.jsonl`)
 - The whole-exon rule needs both range ends intronic; a deletion that ends in the 5' or 3' UTR is not banded by notation.
 - The intron rule reads only the start offset of a range.
@@ -35,6 +56,6 @@ Whole-exon deletion rule banded 50 records. Records in the last-junction window 
 - The terms rule ignores unmapped terms when another band applies (done.md rule 5 is last in the order).
 
 ## Not done / not claimed
-- Mass comparison: **could_not_test** (no gnomAD extract; `gnomad` is manual access).
+- Mass comparison: ran once as look 4; see the section below.
 - No prediction row. Nothing about people, eligibility, treatment, or what a band means for response.
 - Not yet: a person's read; a review by a non-Anthropic model family (a local gemma4 attempt hit its output-token limit and produced nothing; two rounds were done by one Opus-family seat); a hand check of the window positions and of the remaining unparsable notations; a check of NM_000492.3 numbering on records that can test it.
