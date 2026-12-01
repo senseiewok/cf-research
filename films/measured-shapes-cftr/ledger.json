@@ -1,0 +1,251 @@
+{
+  "schema_version": 1,
+  "work": "Claims behind the planned film 'Measured Shapes: A CFTR Gallery'. Every statement about what a structure shows is someone else's and stays external. The lab's own claims are a count, a set of F508del entries, and a search result.",
+  "done_file": "done.md",
+  "done_sha256": "dc3596b73c43eb8ac7664f0ffb6f6988c425ad2d3a4f5ead7ade266ce658df74",
+  "failure_log": "failures.jsonl",
+  "sources_read": {
+    "https://search.rcsb.org/rcsbsearch/v2/query": "RCSB Search API, queried 2026-11-28 (hits.json)",
+    "https://data.rcsb.org/graphql": "RCSB Data API, queried 2026-11-28 (entries.json, entities.json)",
+    "https://rest.uniprot.org/uniprotkb/P13569": "UniProt REST: FASTA and PDB cross-references, 2026-11-28",
+    "https://www.wwpdb.org/about/usage-policies": "read by a fetch agent 2026-11-28",
+    "PMC6294961": "Europe PMC full text, Zhang et al. PNAS 2018 (6MSM)",
+    "PMC11573500": "Europe PMC full text, Fiedorczuk et al. PNAS 2024 (9DW4-9DW9)",
+    "10.1016/j.cell.2017.02.024": "Europe PMC abstract only, Liu et al. Cell 2017 (5UAK)"
+  },
+  "claims": [
+    {
+      "id": "count-rcsb",
+      "statement": "On 2026-11-28 the RCSB PDB search (UniProt P13569, method electron microscopy) returned 24 entries: 5UAK 6MSM 6O1V 6O2P 7SV7 7SVD 7SVR 8EIG 8EIO 8EIQ 8EJ1 8FZQ 8GLS 8UBR 8V7Z 8V81 9DW4 9DW5 9DW7 9DW8 9DW9 9MXL 9Y1Q 9Y4T.",
+      "kind": "measured",
+      "origin": "lab",
+      "dataset": "RCSB Search API response, hits.json, 2026-11-28",
+      "standing": "open",
+      "checks": [
+        {
+          "type": "own_script",
+          "ref": "hits.json (query in ../q.json)"
+        }
+      ],
+      "headline": false,
+      "note": "The done file's second method disagreed (count-uniprot), so this count failed its success test. It may be spoken only as 'the PDB's own search listed 24 on <date>', never as an exhaustive total.",
+      "checked_on": "2026-11-28"
+    },
+    {
+      "id": "count-uniprot",
+      "statement": "On 2026-11-28 UniProt's PDB cross-references for P13569, kept where the method is EM, listed 22 entries: the same set without 9Y1Q and 9Y4T, the two entries released in 2026.",
+      "kind": "measured",
+      "origin": "lab",
+      "dataset": "UniProt REST cross-references, count_uniprot.json, 2026-11-28",
+      "standing": "open",
+      "checks": [
+        {
+          "type": "own_script",
+          "ref": "count_uniprot.py"
+        }
+      ],
+      "headline": false,
+      "checked_on": "2026-11-28"
+    },
+    {
+      "id": "f508del-set",
+      "statement": "Exactly four of the 24 entries lack residue F508 in their CFTR chain: 8EIG, 8EIO, 8EIQ and 8EJ1. The other 20 carry phenylalanine at the residue-508 window of the UniProt P13569 sequence.",
+      "kind": "measured",
+      "origin": "lab",
+      "dataset": "Entity sequences and titles from the RCSB Data API (entities.json, entries.json) and the UniProt P13569 FASTA, 2026-11-28",
+      "standing": "open",
+      "checks": [
+        {
+          "type": "own_script",
+          "ref": "build_sheet.py"
+        },
+        {
+          "type": "own_script",
+          "ref": "f508_titles.py"
+        }
+      ],
+      "methods": [
+        {
+          "name": "sequence window",
+          "script": "build_sheet.py",
+          "difference": "searches each CFTR entity sequence for the UniProt 501-516 window with residue 508 removed",
+          "value": 4
+        },
+        {
+          "name": "entry titles",
+          "script": "f508_titles.py",
+          "difference": "reads only the deposited entry titles for 'delta F508' or 'F508del'; never looks at a sequence",
+          "value": 4
+        }
+      ],
+      "tolerance": 0,
+      "headline": false,
+      "note": "Both methods return the same four IDs, not only the same number. Not a headline: the film names no variant in narration (DECISIONS.md 2).",
+      "checked_on": "2026-11-28"
+    },
+    {
+      "id": "novelty-search",
+      "statement": "In four fixed web searches on 2026-11-28 we found no film, video or animation that shows ten or more of these entries in sequence. The nearest were a Columbia lab cryo-EM movie of one corrector, the RCSB Molecule of the Month interactive views (5UAK, 6MSM, 8EIQ), Proteopedia's CFTR page, and per-paper figures.",
+      "kind": "measured",
+      "origin": "lab",
+      "dataset": "Results of the four searches fixed in done.md, run once on 2026-11-28 (near-misses in failures.jsonl)",
+      "standing": "open",
+      "checks": [
+        {
+          "type": "own_script",
+          "ref": "done.md stopping rule (fixed queries)"
+        }
+      ],
+      "headline": false,
+      "note": "Allowed public wording only: 'As of 2026-11-28 we have not found another film that walks through the cryo-EM entries of human CFTR in the PDB.' Never 'first', 'complete' or 'no one has ever seen'.",
+      "checked_on": "2026-11-28"
+    },
+    {
+      "id": "6msm-pore",
+      "statement": "In the phosphorylated, ATP-bound structure (6MSM, with the engineered E1371Q change) the two NBDs form a closed dimer, and the extracellular opening is about 1.2 Å in radius, too small to permit ion or water permeation.",
+      "kind": "measured",
+      "origin": "external",
+      "attributed_to": "Zhang, Liu and Chen, PNAS 2018",
+      "source": "10.1073/pnas.1815287115",
+      "standing": "open",
+      "checks": [
+        {
+          "type": "source_quote",
+          "ref": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6294961/"
+        },
+        {
+          "type": "peer_review",
+          "ref": "10.1073/pnas.1815287115"
+        }
+      ],
+      "headline": false,
+      "checked_on": "2026-11-28"
+    },
+    {
+      "id": "9dw9-open",
+      "statement": "With protein kinase A bound, phosphorylated E1371Q CFTR was resolved at 2.8 Å in a conformation the authors call channel-open, with a continuous ion pathway and putative chloride densities in the selectivity filter (9DW9). A dephosphorylated E1371Q complex with an ATP analog took the same open-pore structure (9DW8).",
+      "kind": "measured",
+      "origin": "external",
+      "attributed_to": "Fiedorczuk, Iordanov, Mihályi, Szöllősi, Csanády and Chen, PNAS 2024",
+      "source": "10.1073/pnas.2409049121",
+      "standing": "open",
+      "checks": [
+        {
+          "type": "source_quote",
+          "ref": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11573500/"
+        },
+        {
+          "type": "peer_review",
+          "ref": "10.1073/pnas.2409049121"
+        }
+      ],
+      "headline": false,
+      "note": "The open state is still debated. An eLife reviewed preprint (105722) writes that NBD-dimerized structures appear closed at the bottleneck. The film therefore says 'its authors describe it as open', not 'the open gate'.",
+      "checked_on": "2026-11-28"
+    },
+    {
+      "id": "5uak-rest",
+      "statement": "In dephosphorylated, nucleotide-free human CFTR (5UAK, 3.9 Å) a helix of the R domain sits in the intracellular vestibule, precluding channel opening.",
+      "kind": "measured",
+      "origin": "external",
+      "attributed_to": "Liu, Zhang, Csanády, Gadsby and Chen, Cell 2017",
+      "source": "10.1016/j.cell.2017.02.024",
+      "standing": "open",
+      "checks": [
+        {
+          "type": "source_quote",
+          "ref": "10.1016/j.cell.2017.02.024"
+        }
+      ],
+      "headline": false,
+      "checked_on": "2026-11-28"
+    },
+    {
+      "id": "pdb-licence",
+      "statement": "Data files in the PDB archive are available under CC0 1.0; users are encouraged to attribute the original authors of the structure data.",
+      "kind": "measured",
+      "origin": "external",
+      "attributed_to": "wwPDB usage policies page",
+      "source": "https://www.wwpdb.org/about/usage-policies",
+      "standing": "open",
+      "checks": [
+        {
+          "type": "source_quote",
+          "ref": "https://www.wwpdb.org/about/usage-policies"
+        }
+      ],
+      "headline": false,
+      "checked_on": "2026-11-28"
+    },
+    {
+      "id": "8eiq-ligand-sites",
+      "statement": "In 8EIQ the three medicine molecules sit apart: closest atoms 25.2 A (tezacaftor-ivacaftor), 30.0 A (tezacaftor-elexacaftor) and 36.8 A (ivacaftor-elexacaftor). Residues within 4 A: ivacaftor 305-312 and 930-932; elexacaftor 18-24, 132, 1032-1108; tezacaftor 70-81, 152, 195-198, 360-364.",
+      "kind": "measured",
+      "origin": "lab",
+      "dataset": "PDB 8EIQ coordinates (data/8EIQ.cif.gz, hash in data/provenance.json), parsed with mmcif_lite on 2026-11-28",
+      "standing": "open",
+      "checks": [
+        {
+          "type": "own_script",
+          "ref": "record/measure_claims.py (re-runnable; exit 1 if a number differs)"
+        }
+      ],
+      "headline": false,
+      "checked_on": "2026-11-28"
+    },
+    {
+      "id": "r-region-modelled",
+      "statement": "In the CFTR chain, 21 of the 24 entries model no residue of the R region (654-831); 9DW8 and 9DW9 model 20 residues each, 9Y1Q models 7. 5UAK deposits a short helix of unassigned sequence as a separate chain, which its authors attribute to the R domain.",
+      "kind": "measured",
+      "origin": "lab",
+      "dataset": "C-alpha atoms of the CFTR chain in all 24 entries (data/*.cif.gz), 2026-11-28",
+      "standing": "open",
+      "checks": [
+        {
+          "type": "source_quote",
+          "ref": "10.1016/j.cell.2017.02.024"
+        },
+        {
+          "type": "own_script",
+          "ref": "record/measure_claims.py (re-runnable; exit 1 if a number differs)"
+        }
+      ],
+      "headline": false,
+      "checked_on": "2026-11-28",
+      "note": "Verified 2026-12-01 against mmCIF coordinates: 9DW9 Chain A models 21 residues in 654-831 (including phosphoserine SEP 813, omitted by the M.AMINO filter in measure_claims.py), and 8FZQ Chain A includes 19 UNK residues (751-769). Spokesperson wording ('short pieces of it appear') remains exact."
+    },
+    {
+      "id": "cftr-salt-water",
+      "statement": "CFTR is an epithelial anion channel crucial for salt-water balance of the lung, intestine, pancreas, and sweat duct.",
+      "kind": "measured",
+      "origin": "external",
+      "attributed_to": "Fiedorczuk et al., PNAS 2024 (introduction)",
+      "source": "10.1073/pnas.2409049121",
+      "standing": "open",
+      "checks": [
+        {
+          "type": "source_quote",
+          "ref": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11573500/"
+        }
+      ],
+      "headline": false,
+      "checked_on": "2026-11-28"
+    },
+    {
+      "id": "authorship-groups",
+      "statement": "Of the 11 published primary citations, 10 list J. Chen as senior (last) author; 8V7Z and 8V81 come from a paper with a different senior author (Hwang, T.C.); the unpublished 9Y1Q and 9Y4T list Hunt as first author (spelled 'Hunt, F.J.' and 'Hunt, J.F.' in the two entries).",
+      "kind": "measured",
+      "origin": "lab",
+      "dataset": "entries.json primary-citation author lists (RCSB Data API, 2026-11-28)",
+      "standing": "open",
+      "checks": [
+        {
+          "type": "own_script",
+          "ref": "record/measure_claims.py (re-runnable; exit 1 if a number differs)"
+        }
+      ],
+      "headline": false,
+      "checked_on": "2026-11-28"
+    }
+  ]
+}

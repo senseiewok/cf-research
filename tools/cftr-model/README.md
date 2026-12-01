@@ -91,7 +91,10 @@ Tests that can never fail prove nothing, so the guards are also checked by break
 | `web/cftr-controls.css` | Styles for the walk by touch: the step buttons, the strip, the wider touch thumb and its number |
 | `web/cftr-home.js` | The home page hero's layer: the Controls button and its sheet, pinch and double tap, one-finger turn without tilt |
 | `web/cftr-home.css` | Styles for the home page hero's Controls button and sheet |
-| `build_traces.py` | Builds the data module from the fetched files |
+| `web/data/cftr/*.json` | Generated per-structure lazy traces for the 9 curated structures plus `cftr-meta.json` (24-entry card metadata) |
+| `build_traces.py` | Builds `web/cftr-data.js` or lazy `<ID>.json` + `cftr-meta.json` (`--ids`, `--emit-lazy-dir`), auto-detecting CFTR polymer chain (`9MXL` chain B) |
+| `cftr_cards.py` | Generates grounded per-structure cards and the 24-row archive table from `films/measured-shapes-cftr/citation-sheet.json`, enforcing the soft-envelope (`>= 6.0 Å`) and unpublished exclusions |
+| `palette_v3.py` | Verified v3 domain and molecule palette (linear RGB, sRGB hex, and CIEDE2000 CVD check `>= 9.8`) |
 | `make_page_blocks.py` | Writes the generated tables, the provenance and cite blocks, and a still vector picture |
 | `serve.py` | A loopback preview server with a strict Content-Security-Policy |
 | `tests/` | The tests above |

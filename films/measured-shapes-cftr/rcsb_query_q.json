@@ -1,0 +1,4 @@
+{"query":{"type":"group","logical_operator":"and","nodes":[
+{"type":"terminal","service":"text","parameters":{"attribute":"rcsb_polymer_entity_container_identifiers.reference_sequence_identifiers.database_accession","operator":"exact_match","value":"P13569"}},
+{"type":"terminal","service":"text","parameters":{"attribute":"exptl.method","operator":"exact_match","value":"ELECTRON MICROSCOPY"}}]},
+"return_type":"entry","request_options":{"return_all_hits":true}}
