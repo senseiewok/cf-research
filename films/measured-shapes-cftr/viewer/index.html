@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Measured Shapes: A CFTR Gallery — Local 24-Structure Companion</title>
+  <link rel="stylesheet" href="../../../tools/cftr-model/web/cftr-tokens.css">
+  <link rel="stylesheet" href="../../../tools/cftr-model/web/cftr-model.css">
+</head>
+<body>
+  <main id="main">
+    <h1>Measured Shapes: A CFTR Gallery (Local 24-Structure Companion)</h1>
+    <p>Independent open-source research, not medical advice. Companion view for <a href="https://youtu.be/MBnIeIE3uhQ" rel="noopener noreferrer">Measured Shapes: A CFTR Gallery</a> using the shared WebGL2 viewer in <code>tools/cftr-model/web/</code>.</p>
+    <p>Run <code>python tools/cftr-model/serve.py</code> from the repository root (binds <code>127.0.0.1:8080</code>) and fetch structures into <code>sources/downloads/</code> per <code>../provenance.json</code> to rebuild all 24 traces locally.</p>
+    <div id="cftr-viewer" class="cftr-viewer">
+      <div class="cftr-stage">
+        <canvas id="cftr-canvas" tabindex="0" role="img" aria-label="Interactive 3D CFTR protein trace"></canvas>
+      </div>
+      <div id="cftr-panel" class="cftr-panel">
+        <div id="cftr-picks" class="cftr-row"></div>
+        <p id="cftr-note" class="meta cftr-note" aria-live="polite"></p>
+        <div id="cftr-readout" class="cftr-readout" aria-live="polite"></div>
+        <ul id="cftr-legend" class="cftr-legend"></ul>
+        <svg id="cftr-ruler-svg" class="cftr-ruler-svg" viewBox="0 0 1480 28" preserveAspectRatio="none" aria-hidden="true"></svg>
+        <div id="cftr-ruler-labels" class="cftr-ruler-labels" aria-hidden="true"></div>
+      </div>
+    </div>
+  </main>
+  <script type="module" src="../../../tools/cftr-model/web/cftr-viewer.js"></script>
+</body>
+</html>

@@ -1,0 +1,301 @@
+1
+00:00:04,380 --> 00:00:06,020
+Es una galería de formas reales.
+
+2
+00:00:06,060 --> 00:00:07,640
+Científicos las midieron todas,
+
+3
+00:00:07,680 --> 00:00:11,260
+y las compartieron para
+que cualquiera las estudie.
+
+4
+00:00:15,080 --> 00:00:17,850
+Sobre el pedestal hay una
+proteína llamada CFTR.
+
+5
+00:00:17,890 --> 00:00:20,480
+Fíjate en su haz alto
+de listones enrollados,
+
+6
+00:00:20,520 --> 00:00:23,880
+y en los dos racimos redondeados de abajo.
+
+7
+00:00:24,620 --> 00:00:29,840
+CFTR es un canal diminuto en la delgada
+capa exterior de las células, la membrana.
+
+8
+00:00:29,880 --> 00:00:34,660
+Ayuda a mantener el equilibrio de sal
+y agua en los pulmones, el intestino,
+
+9
+00:00:34,700 --> 00:00:37,520
+el páncreas y los conductos del sudor.
+
+10
+00:00:37,560 --> 00:00:41,720
+Algunos cambios en esta proteína
+llevan a la fibrosis quística.
+
+11
+00:00:42,220 --> 00:00:46,570
+El brillo tenue a su alrededor es
+el contorno de la propia proteína.
+
+12
+00:00:46,610 --> 00:00:49,140
+No es moco, y no es la célula.
+
+13
+00:00:49,180 --> 00:00:52,160
+Los colores son nuestros,
+para que distingas sus partes.
+
+14
+00:00:52,200 --> 00:00:56,690
+Azul y amarillo, la parte alta de arriba,
+son las dos partes que cruzan la membrana.
+
+15
+00:00:56,730 --> 00:01:00,520
+Verde y rosa, los dos racimos de
+abajo, son las partes que sujetan ATP,
+
+16
+00:01:00,560 --> 00:01:03,400
+una pequeña molécula de combustible.
+
+17
+00:01:03,740 --> 00:01:05,610
+Bajo cada forma hay una etiqueta:
+
+18
+00:01:05,650 --> 00:01:08,160
+su nombre en el Banco
+de Datos de Proteínas,
+
+19
+00:01:08,200 --> 00:01:10,540
+una biblioteca pública de formas medidas;
+
+20
+00:01:10,580 --> 00:01:12,110
+el año en que se compartió;
+
+21
+00:01:12,150 --> 00:01:15,820
+y un número en ángstroms que dice
+qué tan nítida es la medición.
+
+22
+00:01:15,860 --> 00:01:18,320
+Entre más chico, más nítida.
+
+23
+00:01:18,360 --> 00:01:20,520
+Aquí no hay combustible unido,
+
+24
+00:01:20,560 --> 00:01:24,760
+y la proteína está sin sus
+marcas químicas de “encendido”.
+
+25
+00:01:24,800 --> 00:01:29,370
+Mira abajo: verde y rosa están
+separados, como una V invertida.
+
+26
+00:01:29,410 --> 00:01:34,930
+Un tramo corto de la proteína queda
+dentro de la entrada interior del canal,
+
+27
+00:01:34,970 --> 00:01:36,680
+estorbando.
+
+28
+00:01:40,000 --> 00:01:44,940
+Aquí la proteína lleva sus marcas de
+“encendido” y hay combustible unido.
+
+29
+00:01:44,980 --> 00:01:50,190
+La forma verde azulado oscuro que está
+a su lado es una enzima ayudante, PKA,
+
+30
+00:01:50,230 --> 00:01:51,150
+sujeta a ella.
+
+31
+00:01:51,190 --> 00:01:54,200
+Ahora verde y rosa se juntaron.
+
+32
+00:01:54,620 --> 00:01:57,680
+Quienes midieron esta forma
+la describen como abierta,
+
+33
+00:01:57,720 --> 00:02:00,800
+con un paso continuo que la atraviesa.
+
+34
+00:02:04,680 --> 00:02:08,640
+Esta muestra se midió con tres
+moléculas de medicamento en su sitio:
+
+35
+00:02:08,680 --> 00:02:10,760
+elexacaftor, tezacaftor e ivacaftor.
+
+36
+00:02:10,800 --> 00:02:13,340
+Son las tres piezas
+pequeñas de color ámbar,
+
+37
+00:02:13,380 --> 00:02:16,520
+y cada una queda en un lugar distinto.
+
+38
+00:02:17,100 --> 00:02:19,170
+Esto muestra dónde quedan las moléculas.
+
+39
+00:02:19,210 --> 00:02:22,280
+No muestra qué tan bien le
+funciona un tratamiento a nadie.
+
+40
+00:02:22,320 --> 00:02:24,640
+Esto no es asesoría médica.
+
+41
+00:02:24,870 --> 00:02:26,550
+Existen medicamentos como estos,
+
+42
+00:02:26,590 --> 00:02:30,400
+y no todas las personas son
+elegibles para recibirlos.
+
+43
+00:02:32,020 --> 00:02:34,780
+Falta una parte grande y
+flexible de la proteína,
+
+44
+00:02:34,820 --> 00:02:36,950
+en la mayoría de las imágenes de aquí.
+
+45
+00:02:36,990 --> 00:02:40,580
+En unas cuantas aparecen
+tramos cortos de ella.
+
+46
+00:02:44,040 --> 00:02:46,740
+Ahora mira la parte de
+abajo de cada forma.
+
+47
+00:02:46,780 --> 00:02:49,100
+Arriba, verde y rosa están separados.
+
+48
+00:02:49,140 --> 00:02:51,500
+Abajo, están abrazados.
+
+49
+00:02:52,540 --> 00:02:54,350
+No son cuadros de una película.
+
+50
+00:02:54,390 --> 00:02:56,200
+Cada una es una entrada aparte:
+
+51
+00:02:56,240 --> 00:03:00,430
+se congelan muestras de la proteína
+y se toman imágenes con electrones.
+
+52
+00:03:00,470 --> 00:03:02,820
+La mayoría vino de un mismo laboratorio;
+
+53
+00:03:02,860 --> 00:03:03,890
+algunas, de otros.
+
+54
+00:03:03,930 --> 00:03:06,460
+Nosotros las pusimos lado a lado.
+
+55
+00:03:06,500 --> 00:03:10,960
+Algunas llevan un cambio hecho a propósito
+en el laboratorio, para fijar la forma.
+
+56
+00:03:11,000 --> 00:03:14,480
+Ese cambio es una
+herramienta de investigación.
+
+57
+00:03:18,290 --> 00:03:21,120
+Aquí están todas juntas, en 4 filas de 6.
+
+58
+00:03:21,160 --> 00:03:25,660
+Las formas lilas son la misma
+proteína, medida con menos nitidez.
+
+59
+00:03:25,700 --> 00:03:29,540
+Esas las dibujamos como un contorno suave.
+
+60
+00:03:31,160 --> 00:03:32,780
+El 28 de noviembre de 2026,
+
+61
+00:03:32,820 --> 00:03:37,560
+el buscador del propio Banco de Datos
+de Proteínas listaba 24 de estas formas.
+
+62
+00:03:37,600 --> 00:03:42,980
+Dos se compartieron en 2026 y sus
+registros aún no citan ningún artículo.
+
+63
+00:03:48,440 --> 00:03:52,070
+Creemos que la IA puede ayudar a
+quienes investigan a buscar una cura.
+
+64
+00:03:52,110 --> 00:03:54,160
+No podemos prometerla.
+
+65
+00:03:57,620 --> 00:03:58,470
+Una última nota:
+
+66
+00:03:58,510 --> 00:04:02,610
+los colores, la luz, la galería y el
+movimiento de la cámara son nuestros.
+
+67
+00:04:02,650 --> 00:04:08,080
+La posición de los átomos viene de los
+archivos que compartieron los científicos.

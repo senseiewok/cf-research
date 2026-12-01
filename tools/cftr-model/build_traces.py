@@ -34,6 +34,23 @@ WANTED = {"_struct.title": "title", "_exptl.method": "method", "_em_3d_reconstru
           "_citation.journal_abbrev": "journal", "_citation.year": "paper_year", "_citation.pdbx_database_id_PubMed": "pubmed"}
 
 
+def detect_cftr_chain(rows, ix):
+    """Return the human CFTR polymer auth_asym_id (prefer 'A' if it is the longest CA chain, else longest CA chain such as 'B' in 9MXL)."""
+    counts = {}
+    for r in rows:
+        if r[ix["pdbx_PDB_model_num"]] != "1" or r[ix["group_PDB"]] != "ATOM":
+            continue
+        if r[ix["label_atom_id"]] == "CA":
+            ch = r[ix["auth_asym_id"]]
+            counts[ch] = counts.get(ch, 0) + 1
+    if not counts:
+        return "A"
+    max_len = max(counts.values())
+    if counts.get("A") == max_len:
+        return "A"
+    return max(sorted(counts), key=lambda ch: counts[ch])
+
+
 def read_cif(path):
     lines = gzip.open(path, "rt", encoding="utf-8").read().splitlines()
     cols, rows, started = [], [], False
@@ -45,7 +62,8 @@ def read_cif(path):
         elif started and rows and not ln.startswith(("ATOM", "HETATM")):
             break
     ix = {c: i for i, c in enumerate(cols)}
-    meta = {}
+    cftr_chain = detect_cftr_chain(rows, ix)
+    meta = {"cftr_chain": cftr_chain}
     for k_i, ln in enumerate(lines):
         for k, name in WANTED.items():
             if ln.startswith(k + " ") and name not in meta:
@@ -67,23 +85,36 @@ def read_cif(path):
         if r[ix["group_PDB"]] == "HETATM":
             c = r[ix["label_comp_id"]]
             ligands[c] = ligands.get(c, 0) + 1
-        elif r[ix["label_atom_id"]] == "CA" and r[ix["auth_asym_id"]] == "A":
+        elif r[ix["label_atom_id"]] == "CA" and r[ix["auth_asym_id"]] == cftr_chain:
             ca[int(r[ix["auth_seq_id"]])] = (r[ix["label_comp_id"]], [float(r[ix["Cartn_x"]]), float(r[ix["Cartn_y"]]), float(r[ix["Cartn_z"]])])
     return meta, ca, ligands
 
 
 def read_differences(lines):
     """The file's own list of where its sequence differs from UniProt's (_struct_ref_seq_dif). Expression-tag residues are only counted."""
-    cols, i = [], 0
+    i = 0
     while i < len(lines) and not lines[i].startswith("_struct_ref_seq_dif."):
         i += 1
-    while i < len(lines) and lines[i].startswith("_struct_ref_seq_dif."):
-        cols.append(lines[i].strip()[len("_struct_ref_seq_dif."):])
-        i += 1
+    if i >= len(lines):
+        return [], 0
+    rows_parsed = []
+    if len(shlex.split(lines[i])) > 1:
+        row = {}
+        while i < len(lines) and lines[i].startswith("_struct_ref_seq_dif."):
+            parts = shlex.split(lines[i])
+            row[parts[0][len("_struct_ref_seq_dif."):]] = parts[1] if len(parts) > 1 else "?"
+            i += 1
+        rows_parsed.append(row)
+    else:
+        cols = []
+        while i < len(lines) and lines[i].startswith("_struct_ref_seq_dif."):
+            cols.append(lines[i].strip()[len("_struct_ref_seq_dif."):])
+            i += 1
+        while cols and i < len(lines) and not lines[i].startswith(("#", "_", "loop_")):
+            rows_parsed.append(dict(zip(cols, shlex.split(lines[i]))))
+            i += 1
     out, tags = [], 0
-    while cols and i < len(lines) and not lines[i].startswith(("#", "_", "loop_")):
-        row = dict(zip(cols, shlex.split(lines[i])))
-        i += 1
+    for row in rows_parsed:
         if row.get("details") == "expression tag":
             tags += 1
             continue
@@ -221,20 +252,24 @@ def check_against_sequence(sid, ca, differences, sequence):
         raise SystemExit(f"{sid}: residues that differ from the UniProt sequence without the file declaring it: {bad[:5]}")
 
 
-def build(inputs):
+def build(inputs, ids=None, include_chain=False):
     inputs = Path(inputs)
+    use_ids = list(ids) if ids else IDS
     domains, length = uniprot_parts(inputs / "p13569.json")
     tmds = [(d["start"], d["end"]) for d in domains if "transmembrane" in d["name"].lower()]
-    parsed = {i: read_cif(inputs / f"{i}.cif.gz") for i in IDS}
-    ref = parsed[IDS[0]][1]
+    parsed = {i: read_cif(inputs / f"{i}.cif.gz") for i in use_ids}
+    ref = parsed[use_ids[0]][1]
     centre = None
     uniprot = uniprot_block(inputs / "p13569.json")
     out = {"source": "RCSB PDB mmCIF (CC0 1.0), UniProt P13569; C-alpha atoms of chain A, model 1, superposed on 6MSM", "domains": domains, "length": length,
            "numbering": "author residue numbers of the PDB entries, which equal UniProt P13569 numbering (checked residue by residue against the UniProt sequence)",
            "uniprot": uniprot, "structures": []}
-    for i in IDS:
+    for i in use_ids:
         meta, ca, ligands = parsed[i]
-        check_against_sequence(i, ca, meta["differences"], uniprot["sequence"])
+        meta_out = dict(meta)
+        if not include_chain:
+            meta_out.pop("cftr_chain", None)
+        check_against_sequence(i, ca, meta_out["differences"], uniprot["sequence"])
         shared = shared_residues(ca, ref, tmds)
         R, t = superpose([ca[n][1] for n in shared], [ref[n][1] for n in shared])
         moved = {n: (v[0], apply(R, t, v[1])) for n, v in ca.items()}
@@ -251,18 +286,43 @@ def build(inputs):
         segs.append(cur)
         rel = lambda n: [round(moved[n][1][k] - centre[k], 1) for k in range(3)]
         seg_out = [{"start": s[0], "xyz": [c for n in s for c in rel(n)]} for s in segs]
-        out["structures"].append({"id": i, **meta, "residues_traced": len(nums), "first": nums[0], "last": nums[-1], "segments": seg_out,
+        out["structures"].append({"id": i, **meta_out, "residues_traced": len(nums), "first": nums[0], "last": nums[-1], "segments": seg_out,
                                   "res508": {"name": moved[508][0], "xyz": rel(508)} if 508 in moved else None,
-                                  "ligand_components": sorted(ligands), "superposed_on": IDS[0], "superposition_residues": len(shared), "superposition_rmsd_A": round(rmsd, 2)})
+                                  "ligand_components": sorted(ligands), "superposed_on": use_ids[0], "superposition_residues": len(shared), "superposition_rmsd_A": round(rmsd, 2)})
     return out
+
+
+def emit_lazy(inputs, ids, out_dir):
+    import sys
+    if str(HERE) not in sys.path:
+        sys.path.insert(0, str(HERE))
+    import cftr_cards
+
+    out_dir = Path(out_dir)
+    out_dir.mkdir(parents=True, exist_ok=True)
+    data = build(inputs, ids=ids, include_chain=True)
+    for st in data["structures"]:
+        (out_dir / f"{st['id']}.json").write_bytes((json.dumps(st, separators=(",", ":")) + "\n").encode("utf-8"))
+    rows = cftr_cards.load_citation_sheet()
+    cftr_cards.export_meta_json(rows, out_dir / "cftr-meta.json")
+    return data
 
 
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("--inputs", default=str(DEFAULT_INPUTS))
     ap.add_argument("--out", default=str(DEFAULT_OUT))
+    ap.add_argument("--ids", default="", help="Comma-separated PDB IDs (6MSM first for superposition)")
+    ap.add_argument("--emit-lazy-dir", default="", help="Write per-structure <ID>.json and cftr-meta.json here instead of a single .js")
     a = ap.parse_args(argv)
-    data = build(a.inputs)
+    id_list = [x.strip().upper() for x in a.ids.split(",") if x.strip()] if a.ids else None
+    if a.emit_lazy_dir:
+        data = emit_lazy(a.inputs, id_list or IDS, a.emit_lazy_dir)
+        for s in data["structures"]:
+            print(f"{s['id']} (chain {s.get('cftr_chain', 'A')}): {s['residues_traced']} of {data['length']} residues placed; rmsd {s['superposition_rmsd_A']:.2f} A")
+        print("wrote lazy JSONs to", a.emit_lazy_dir)
+        return
+    data = build(a.inputs, ids=id_list)
     Path(a.out).write_bytes((HEADER + "export default " + json.dumps(data, separators=(",", ":")) + ";\r\n").encode("utf-8"))
     for s in data["structures"]:
         print(f"{s['id']}: {s['residues_traced']} of {data['length']} residues placed; superposed on {s['superposition_residues']} membrane-spanning residues, {s['superposition_rmsd_A']:.2f} A; residue 508: {s['res508'] and s['res508']['name']}")

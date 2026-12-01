@@ -1,0 +1,292 @@
+{
+  "film_id": "measured-shapes-cftr",
+  "title": "Measured Shapes: A CFTR Gallery",
+  "youtube_url": "https://youtu.be/MBnIeIE3uhQ",
+  "query_date": "2026-11-28",
+  "curated_9": [
+    "6MSM",
+    "5UAK",
+    "7SVR",
+    "8FZQ",
+    "6O2P",
+    "7SVD",
+    "8EIQ",
+    "8UBR",
+    "9DW9"
+  ],
+  "soft_envelope_ids": [
+    "8EJ1",
+    "9DW4",
+    "9DW7"
+  ],
+  "unpublished_ids": [
+    "9Y1Q",
+    "9Y4T"
+  ],
+  "entries": [
+    {
+      "pdb_id": "5UAK",
+      "released": "2017-01-18",
+      "resolution_A": 3.87,
+      "render": "atomic model",
+      "cftr_residue_508": "wild type at 508",
+      "differences_from_uniprot_modelled": "",
+      "doi": "10.1016/j.cell.2017.02.024",
+      "peer_reviewed_paper": true,
+      "film_act": 1
+    },
+    {
+      "pdb_id": "6MSM",
+      "released": "2018-11-21",
+      "resolution_A": 3.2,
+      "render": "atomic model",
+      "cftr_residue_508": "wild type at 508",
+      "differences_from_uniprot_modelled": "E1371Q",
+      "doi": "10.1073/pnas.1815287115",
+      "peer_reviewed_paper": true,
+      "film_act": 2
+    },
+    {
+      "pdb_id": "6O1V",
+      "released": "2019-06-26",
+      "resolution_A": 3.2,
+      "render": "atomic model",
+      "cftr_residue_508": "wild type at 508",
+      "differences_from_uniprot_modelled": "E1371Q",
+      "doi": "10.1126/science.aaw7611",
+      "peer_reviewed_paper": true,
+      "film_act": 3
+    },
+    {
+      "pdb_id": "6O2P",
+      "released": "2019-06-26",
+      "resolution_A": 3.3,
+      "render": "atomic model",
+      "cftr_residue_508": "wild type at 508",
+      "differences_from_uniprot_modelled": "E1371Q",
+      "doi": "10.1126/science.aaw7611",
+      "peer_reviewed_paper": true,
+      "film_act": 3
+    },
+    {
+      "pdb_id": "7SV7",
+      "released": "2022-01-12",
+      "resolution_A": 3.8,
+      "render": "atomic model",
+      "cftr_residue_508": "wild type at 508",
+      "differences_from_uniprot_modelled": "E1371Q",
+      "doi": "10.1016/j.cell.2021.12.009",
+      "peer_reviewed_paper": true,
+      "film_act": 3
+    },
+    {
+      "pdb_id": "7SVD",
+      "released": "2022-01-12",
+      "resolution_A": 2.7,
+      "render": "atomic model",
+      "cftr_residue_508": "wild type at 508",
+      "differences_from_uniprot_modelled": "E1371Q",
+      "doi": "10.1016/j.cell.2021.12.009",
+      "peer_reviewed_paper": true,
+      "film_act": 3
+    },
+    {
+      "pdb_id": "7SVR",
+      "released": "2022-01-12",
+      "resolution_A": 3.9,
+      "render": "atomic model",
+      "cftr_residue_508": "wild type at 508",
+      "differences_from_uniprot_modelled": "",
+      "doi": "10.1016/j.cell.2021.12.009",
+      "peer_reviewed_paper": true,
+      "film_act": 3
+    },
+    {
+      "pdb_id": "8EIG",
+      "released": "2022-10-19",
+      "resolution_A": 3.6,
+      "render": "atomic model",
+      "cftr_residue_508": "F508del",
+      "differences_from_uniprot_modelled": "E1371Q",
+      "doi": "10.1126/science.ade2216",
+      "peer_reviewed_paper": true,
+      "film_act": 3
+    },
+    {
+      "pdb_id": "8EIO",
+      "released": "2022-10-19",
+      "resolution_A": 2.8,
+      "render": "atomic model",
+      "cftr_residue_508": "F508del",
+      "differences_from_uniprot_modelled": "E1371Q",
+      "doi": "10.1126/science.ade2216",
+      "peer_reviewed_paper": true,
+      "film_act": 3
+    },
+    {
+      "pdb_id": "8EIQ",
+      "released": "2022-10-19",
+      "resolution_A": 3.0,
+      "render": "atomic model",
+      "cftr_residue_508": "F508del",
+      "differences_from_uniprot_modelled": "E1371Q",
+      "doi": "10.1126/science.ade2216",
+      "peer_reviewed_paper": true,
+      "film_act": 3
+    },
+    {
+      "pdb_id": "8EJ1",
+      "released": "2022-10-19",
+      "resolution_A": 6.9,
+      "render": "soft envelope",
+      "cftr_residue_508": "F508del",
+      "differences_from_uniprot_modelled": "E1371Q",
+      "doi": "10.1126/science.ade2216",
+      "peer_reviewed_paper": true,
+      "film_act": 3
+    },
+    {
+      "pdb_id": "8FZQ",
+      "released": "2023-03-29",
+      "resolution_A": 4.3,
+      "render": "atomic model",
+      "cftr_residue_508": "wild type at 508",
+      "differences_from_uniprot_modelled": "",
+      "doi": "10.1038/s41586-023-05854-7",
+      "peer_reviewed_paper": true,
+      "film_act": 2
+    },
+    {
+      "pdb_id": "8UBR",
+      "released": "2024-02-21",
+      "resolution_A": 2.7,
+      "render": "atomic model",
+      "cftr_residue_508": "wild type at 508",
+      "differences_from_uniprot_modelled": "E1371Q",
+      "doi": "10.1073/pnas.2316675121",
+      "peer_reviewed_paper": true,
+      "film_act": 4
+    },
+    {
+      "pdb_id": "8GLS",
+      "released": "2024-06-26",
+      "resolution_A": 3.8,
+      "render": "atomic model",
+      "cftr_residue_508": "wild type at 508",
+      "differences_from_uniprot_modelled": "E1371Q",
+      "doi": "10.1016/j.cell.2024.04.046",
+      "peer_reviewed_paper": true,
+      "film_act": 4
+    },
+    {
+      "pdb_id": "8V7Z",
+      "released": "2024-07-17",
+      "resolution_A": 3.4,
+      "render": "atomic model",
+      "cftr_residue_508": "wild type at 508",
+      "differences_from_uniprot_modelled": "S492P S495P A534P I539T R555K E1371Q",
+      "doi": "10.1038/s41467-024-50641-1",
+      "peer_reviewed_paper": true,
+      "film_act": 4
+    },
+    {
+      "pdb_id": "8V81",
+      "released": "2024-07-17",
+      "resolution_A": 3.6,
+      "render": "atomic model",
+      "cftr_residue_508": "wild type at 508",
+      "differences_from_uniprot_modelled": "S492P S495P A534P I539T R555K E1371Q",
+      "doi": "10.1038/s41467-024-50641-1",
+      "peer_reviewed_paper": true,
+      "film_act": 4
+    },
+    {
+      "pdb_id": "9DW4",
+      "released": "2024-11-13",
+      "resolution_A": 9.0,
+      "render": "soft envelope",
+      "cftr_residue_508": "wild type at 508",
+      "differences_from_uniprot_modelled": "",
+      "doi": "10.1073/pnas.2409049121",
+      "peer_reviewed_paper": true,
+      "film_act": 2
+    },
+    {
+      "pdb_id": "9DW5",
+      "released": "2024-11-13",
+      "resolution_A": 3.8,
+      "render": "atomic model",
+      "cftr_residue_508": "wild type at 508",
+      "differences_from_uniprot_modelled": "",
+      "doi": "10.1073/pnas.2409049121",
+      "peer_reviewed_paper": true,
+      "film_act": 2
+    },
+    {
+      "pdb_id": "9DW7",
+      "released": "2024-11-13",
+      "resolution_A": 6.0,
+      "render": "soft envelope",
+      "cftr_residue_508": "wild type at 508",
+      "differences_from_uniprot_modelled": "",
+      "doi": "10.1073/pnas.2409049121",
+      "peer_reviewed_paper": true,
+      "film_act": 2
+    },
+    {
+      "pdb_id": "9DW8",
+      "released": "2024-11-13",
+      "resolution_A": 3.5,
+      "render": "atomic model",
+      "cftr_residue_508": "wild type at 508",
+      "differences_from_uniprot_modelled": "E1371Q",
+      "doi": "10.1073/pnas.2409049121",
+      "peer_reviewed_paper": true,
+      "film_act": 2
+    },
+    {
+      "pdb_id": "9DW9",
+      "released": "2024-11-13",
+      "resolution_A": 2.8,
+      "render": "atomic model",
+      "cftr_residue_508": "wild type at 508",
+      "differences_from_uniprot_modelled": "E1371Q",
+      "doi": "10.1073/pnas.2409049121",
+      "peer_reviewed_paper": true,
+      "film_act": 2
+    },
+    {
+      "pdb_id": "9MXL",
+      "released": "2025-08-06",
+      "resolution_A": 2.1,
+      "render": "atomic model",
+      "cftr_residue_508": "wild type at 508",
+      "differences_from_uniprot_modelled": "E1371Q",
+      "doi": "10.1038/s41467-025-62199-7",
+      "peer_reviewed_paper": true,
+      "film_act": 4
+    },
+    {
+      "pdb_id": "9Y1Q",
+      "released": "2026-09-09",
+      "resolution_A": 3.86,
+      "render": "atomic model",
+      "cftr_residue_508": "wild type at 508",
+      "differences_from_uniprot_modelled": "V470M",
+      "doi": "",
+      "peer_reviewed_paper": false,
+      "film_act": 5
+    },
+    {
+      "pdb_id": "9Y4T",
+      "released": "2026-09-16",
+      "resolution_A": 3.14,
+      "render": "atomic model",
+      "cftr_residue_508": "wild type at 508",
+      "differences_from_uniprot_modelled": "V470M",
+      "doi": "",
+      "peer_reviewed_paper": false,
+      "film_act": 5
+    }
+  ]
+}

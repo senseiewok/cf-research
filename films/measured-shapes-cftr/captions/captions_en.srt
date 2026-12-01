@@ -1,0 +1,274 @@
+1
+00:00:04,380 --> 00:00:06,310
+This is a gallery of real shapes.
+
+2
+00:00:06,350 --> 00:00:11,260
+Scientists measured every one, and
+shared them for anyone to study.
+
+3
+00:00:15,080 --> 00:00:17,610
+On the pedestal is a protein called CFTR.
+
+4
+00:00:17,650 --> 00:00:23,880
+Look at its tall bundle of coiled ribbons,
+and the two rounded bunches at the bottom.
+
+5
+00:00:24,620 --> 00:00:29,590
+CFTR is a tiny channel in the thin
+outer layer of cells, the membrane.
+
+6
+00:00:29,630 --> 00:00:34,740
+It helps keep the balance of salt and
+water in the lungs, the intestine,
+
+7
+00:00:34,780 --> 00:00:37,520
+the pancreas and the sweat ducts.
+
+8
+00:00:37,560 --> 00:00:41,720
+Some changes in this protein
+lead to cystic fibrosis.
+
+9
+00:00:42,220 --> 00:00:46,020
+The faint glow around it is the
+outline of the protein itself.
+
+10
+00:00:46,060 --> 00:00:49,140
+It is not mucus, and it is not the cell.
+
+11
+00:00:49,180 --> 00:00:51,930
+The colors are ours, to
+help you see its parts.
+
+12
+00:00:51,970 --> 00:00:56,690
+Blue and yellow, the tall upper part, are
+the two parts that cross the membrane.
+
+13
+00:00:56,730 --> 00:01:01,150
+Green and pink, the two bunches at the
+bottom, are the parts that hold ATP,
+
+14
+00:01:01,190 --> 00:01:03,400
+a small fuel molecule.
+
+15
+00:01:03,740 --> 00:01:05,620
+Under each shape is a label:
+
+16
+00:01:05,660 --> 00:01:10,500
+its name in the Protein Data Bank,
+a public library of measured shapes;
+
+17
+00:01:10,540 --> 00:01:12,080
+the year it was shared;
+
+18
+00:01:12,120 --> 00:01:16,130
+and a number in angstroms for
+how sharp the measurement is.
+
+19
+00:01:16,170 --> 00:01:18,320
+Smaller is sharper.
+
+20
+00:01:18,360 --> 00:01:19,240
+In this one,
+
+21
+00:01:19,280 --> 00:01:20,550
+no fuel is bound,
+
+22
+00:01:20,590 --> 00:01:24,380
+and the protein is without
+its chemical 'on' tags.
+
+23
+00:01:24,420 --> 00:01:25,840
+Look at the bottom:
+
+24
+00:01:25,880 --> 00:01:29,520
+green and pink sit apart,
+like an upside-down V.
+
+25
+00:01:29,560 --> 00:01:34,900
+A short piece of the protein sits
+inside the channel's inner entrance,
+
+26
+00:01:34,940 --> 00:01:36,680
+in the way.
+
+27
+00:01:40,000 --> 00:01:44,770
+Here, the protein carries its
+'on' tags, and fuel is bound.
+
+28
+00:01:44,810 --> 00:01:50,160
+The dark teal shape beside it is
+a helper enzyme, PKA, holding on.
+
+29
+00:01:50,200 --> 00:01:54,200
+Now green and pink have come together.
+
+30
+00:01:54,620 --> 00:01:57,970
+The scientists who measured
+this shape describe it as open,
+
+31
+00:01:58,010 --> 00:02:00,800
+with an unbroken path through it.
+
+32
+00:02:04,680 --> 00:02:08,530
+This sample was measured with
+three medicine molecules in place:
+
+33
+00:02:08,570 --> 00:02:10,840
+elexacaftor, tezacaftor and ivacaftor.
+
+34
+00:02:10,880 --> 00:02:16,520
+They are the three small amber pieces,
+and each one sits in a different place.
+
+35
+00:02:17,100 --> 00:02:19,050
+This shows where the molecules sit.
+
+36
+00:02:19,090 --> 00:02:22,170
+It does not show how well a
+treatment works for anyone.
+
+37
+00:02:22,210 --> 00:02:24,640
+This is not medical advice.
+
+38
+00:02:24,870 --> 00:02:26,880
+Medicines like these exist.
+
+39
+00:02:26,920 --> 00:02:30,400
+Not everyone is eligible for them.
+
+40
+00:02:32,020 --> 00:02:37,300
+One large, flexible part of the protein
+is missing from most of the pictures here.
+
+41
+00:02:37,340 --> 00:02:40,580
+In a few, short pieces of it appear.
+
+42
+00:02:44,040 --> 00:02:46,360
+Now look at the bottom of each shape.
+
+43
+00:02:46,400 --> 00:02:48,460
+On top, green and pink are apart.
+
+44
+00:02:48,500 --> 00:02:51,500
+Below, they are clasped together.
+
+45
+00:02:52,540 --> 00:02:54,790
+These are not frames from one movie.
+
+46
+00:02:54,830 --> 00:02:56,380
+Each is a separate entry,
+
+47
+00:02:56,420 --> 00:03:00,960
+made by freezing samples of the protein
+and imaging them with electrons.
+
+48
+00:03:01,000 --> 00:03:04,080
+Most came from one
+laboratory, a few from others.
+
+49
+00:03:04,120 --> 00:03:06,460
+We placed them side by side.
+
+50
+00:03:06,500 --> 00:03:11,560
+Some samples carry a change made in the
+lab on purpose, to hold one shape still.
+
+51
+00:03:11,600 --> 00:03:14,480
+That change is a research tool.
+
+52
+00:03:18,290 --> 00:03:21,920
+Here are all of them
+together, in four rows of six.
+
+53
+00:03:21,960 --> 00:03:26,300
+The lilac shapes are the same
+protein, measured less sharply.
+
+54
+00:03:26,340 --> 00:03:29,540
+We draw those as a soft outline.
+
+55
+00:03:31,160 --> 00:03:32,720
+On November 28, 2026,
+
+56
+00:03:32,760 --> 00:03:37,380
+the Protein Data Bank's own
+search listed 24 of these shapes.
+
+57
+00:03:37,420 --> 00:03:42,980
+Two were shared in 2026, and
+their records cite no paper yet.
+
+58
+00:03:48,440 --> 00:03:51,930
+We believe AI can help researchers
+in the search for a cure.
+
+59
+00:03:51,970 --> 00:03:54,160
+We cannot promise one.
+
+60
+00:03:57,620 --> 00:04:02,960
+A last note: the colors, the light, the
+gallery and the camera's motion are ours.
+
+61
+00:04:03,000 --> 00:04:08,080
+The places of the atoms come from
+the scientists' shared files.
