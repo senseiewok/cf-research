@@ -35,7 +35,9 @@ DATA = json.loads(DATA_JS.read_text(encoding="utf-8").split("export default ", 1
 BY_ID = {s["id"]: s for s in DATA["structures"]}
 _page_target = (WEB / PAGE) if PAGE else (WEB / "index.html")
 PAGE_HTML_PATH = (_page_target / "index.html") if _page_target.is_dir() else _page_target
-_META_PATH = WEB / "data" / "cftr" / "cftr-meta.json"
+_LOCAL_META_DIR = PAGE_HTML_PATH.parent / "data" / "cftr"
+_META_DIR = _LOCAL_META_DIR if (_LOCAL_META_DIR / "cftr-meta.json").is_file() else (WEB / "data" / "cftr")
+_META_PATH = _META_DIR / "cftr-meta.json"
 CURATED_MODE = (
     PAGE_HTML_PATH.is_file()
     and "data-cftr-base=" in PAGE_HTML_PATH.read_text(encoding="utf-8")
@@ -44,7 +46,7 @@ CURATED_MODE = (
 if CURATED_MODE:
     ACTIVE_IDS = json.loads(_META_PATH.read_text(encoding="utf-8"))["curated_9"]
     ACTIVE_BY_ID = {
-        sid: json.loads((WEB / "data" / "cftr" / f"{sid}.json").read_text(encoding="utf-8"))
+        sid: json.loads((_META_DIR / f"{sid}.json").read_text(encoding="utf-8"))
         for sid in ACTIVE_IDS
     }
 else:
