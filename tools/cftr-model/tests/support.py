@@ -33,6 +33,23 @@ PAGE = os.environ.get("CFTR_PAGE", "")
 DATA_JS = Path(os.environ.get("CFTR_DATA_JS") or WEB / "cftr-data.js")
 DATA = json.loads(DATA_JS.read_text(encoding="utf-8").split("export default ", 1)[1].strip().rstrip(";"))
 BY_ID = {s["id"]: s for s in DATA["structures"]}
+_page_target = (WEB / PAGE) if PAGE else (WEB / "index.html")
+PAGE_HTML_PATH = (_page_target / "index.html") if _page_target.is_dir() else _page_target
+_META_PATH = WEB / "data" / "cftr" / "cftr-meta.json"
+CURATED_MODE = (
+    PAGE_HTML_PATH.is_file()
+    and "data-cftr-base=" in PAGE_HTML_PATH.read_text(encoding="utf-8")
+    and _META_PATH.is_file()
+)
+if CURATED_MODE:
+    ACTIVE_IDS = json.loads(_META_PATH.read_text(encoding="utf-8"))["curated_9"]
+    ACTIVE_BY_ID = {
+        sid: json.loads((WEB / "data" / "cftr" / f"{sid}.json").read_text(encoding="utf-8"))
+        for sid in ACTIVE_IDS
+    }
+else:
+    ACTIVE_IDS = list(BY_ID)
+    ACTIVE_BY_ID = dict(BY_ID)
 ARGS = ["--use-angle=swiftshader", "--enable-unsafe-swiftshader", "--host-resolver-rules=MAP * ~NOTFOUND , EXCLUDE 127.0.0.1"]
 
 
@@ -100,6 +117,18 @@ class Page:
 
     def wait_drawn(self, minimum=1):
         self.wait_until(lambda: self.frames() >= minimum, f"{minimum} drawn frame(s)")
+
+    def wait_picks(self):
+        self.wait_until(lambda: len(self.page.query_selector_all("#cftr-picks button")) == len(ACTIVE_IDS), f"{len(ACTIVE_IDS)} structure picker buttons")
+
+    def pick(self, sid):
+        self.wait_picks()
+        btn = self.page.locator(f"#cftr-picks button[data-structure='{sid}']")
+        if btn.count():
+            btn.first.click()
+        else:
+            self.page.locator("#cftr-picks button", has_text=sid).first.click()
+        self.wait_until(lambda: self.state()["structure"] == sid, f"structure {sid} active")
 
     def frames(self):
         return int(self.page.get_attribute("#cftr-canvas", "data-frames") or 0)

@@ -9,6 +9,7 @@
   <link rel="stylesheet" href="cftr-tokens.css">
   <link rel="stylesheet" href="cftr-model.css">
   <script type="module" src="cftr-viewer.js"></script>
+  <script type="module" src="cftr-loader.js"></script>
   <script type="module" src="cftr-research.js"></script>
 </head>
 <body>
@@ -27,7 +28,7 @@
     <div id="cftr-fallback" class="quiet">
       <p>The 3D view needs JavaScript and WebGL2. <span data-why>It has not started.</span> The facts it shows are also written out as text and in the table further down this page.</p>
     </div>
-    <div id="cftr-viewer" class="cftr-viewer" data-hash="url" hidden>
+    <div id="cftr-viewer" class="cftr-viewer" data-hash="url" data-cftr-base="data/cftr/" hidden>
       <div class="cftr-stage">
         <canvas id="cftr-canvas" tabindex="0" role="img" aria-label="A three-dimensional drawing of the CFTR protein chain as a smooth shaded tube, colored by part, with flat bands where UniProt annotates a helix or a strand. Drag it, use the arrow keys, or use the sliders beside it to turn it. The same facts are written out as text on this page."></canvas>
       </div>
@@ -39,6 +40,7 @@
           <button id="cftr-overlay" class="cftr-btn" type="button" aria-pressed="false">Show 6MSM behind it</button>
         </div>
         <div id="cftr-readout" class="cftr-readout" aria-live="polite"></div>
+        <aside id="cftr-card" class="cftr-card" hidden aria-live="polite"></aside>
         <p class="meta">The title is the entry's own wording. Only the protein chain is drawn: the other molecules in an entry are not shown, and nothing here shows how any medicine acts.</p>
         <div>
           <p class="cftr-label" id="legend-label">Colors</p>

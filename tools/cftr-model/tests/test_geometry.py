@@ -180,7 +180,10 @@ class GeometryTests(unittest.TestCase):
             self.assertGreater(r["hi"], 0.2, "a crowded core exists in every structure")
         # what the page publishes about its own mesh agrees with what the function makes
         stats = self.page.evaluate("JSON.parse(document.getElementById('cftr-canvas').dataset.mesh)")
-        self.assertEqual(stats["triangles"], [r["triangles"] for r in out])
+        if V.CURATED_MODE:
+            self.assertEqual(stats["triangles"], [out[0]["triangles"]])
+        else:
+            self.assertEqual(stats["triangles"], [r["triangles"] for r in out])
 
 
 if __name__ == "__main__":
