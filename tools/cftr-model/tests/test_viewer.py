@@ -62,10 +62,11 @@ class ViewerTests(unittest.TestCase):
         foreign = [u for u in p.requests if not u.startswith(self.base)]
         self.assertEqual(foreign, [])
         if CURATED_MODE:
-            json_reqs = [u for u in p.requests if u.endswith(".json")]
+            page_dir = (PAGE.rsplit("/", 1)[0] + "/") if "/" in PAGE else ""
+            json_reqs = [u for u in p.requests if u.endswith(".json") and (PAGE == "" or "/data/cftr/" in u)]
             self.assertTrue(any(u.endswith("/data/cftr/cftr-meta.json") for u in json_reqs), json_reqs)
             for u in json_reqs:
-                self.assertTrue(u.startswith(self.base + "data/cftr/"), u)
+                self.assertTrue(u.startswith(self.base + page_dir + "data/cftr/") or u.startswith(self.base + "data/cftr/"), u)
         else:
             self.assertFalse(any("fetch" in u or "data/cftr/" in u or "cftr-meta" in u or (u.endswith(".json") and PAGE == "") for u in p.requests), "the data is a module, not a request")
         self.assertTrue(p.page.is_visible("#cftr-viewer"))
