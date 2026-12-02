@@ -298,14 +298,40 @@ function anyPerpendicular(nrm, t) {
   perpendicular(nrm, t);
 }
 
-const meshCache = new Map();               // structure index -> { verts, idx, triangles, vertices }: the CPU side survives a lost context
-function meshes(data, sec) {
+const meshCache = new Map();               // structure id -> { verts, idx, triangles, vertices }: the CPU side survives a lost context
+function cpuMesh(st, sec, length) {
+  if (!meshCache.has(st.id)) meshCache.set(st.id, tubeMesh(st, sec, crowding(st, length)));
+  return meshCache.get(st.id);
+}
+function uploadStructure(gl, st, sec, length) {
   const t0 = performance.now();
-  if (!meshCache.size) data.structures.forEach((st, i) => meshCache.set(i, tubeMesh(st, sec, crowding(st, data.length))));
-  return { built: meshCache, ms: performance.now() - t0 };
+  const mesh = cpuMesh(st, sec, length);
+  const meshMs = performance.now() - t0;
+  const vao = gl.createVertexArray(), buf = gl.createBuffer(), ibuf = gl.createBuffer();
+  gl.bindVertexArray(vao);
+  gl.bindBuffer(gl.ARRAY_BUFFER, buf); gl.bufferData(gl.ARRAY_BUFFER, mesh.verts, gl.STATIC_DRAW);
+  for (const [loc, size, off] of [[0, 3, 0], [1, 3, 12], [2, 1, 24], [3, 1, 28]]) { gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, size, gl.FLOAT, false, 32, off); }
+  gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, ibuf); gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, mesh.idx, gl.STATIC_DRAW);
+  gl.bindVertexArray(null);
+  const dots = [];                          // a dotted straight connector across each stretch the model does not place: a hint of the gap, not its shape
+  for (let s = 0; s + 1 < st.segments.length; s++) {
+    const a = st.segments[s].xyz.slice(-3), b = st.segments[s + 1].xyz.slice(0, 3);
+    const len = Math.hypot(b[0] - a[0], b[1] - a[1], b[2] - a[2]);
+    const k = Math.max(1, Math.floor(len / DOT_SPACING));
+    for (let j = 1; j <= k; j++) {
+      const t = j / (k + 1);
+      dots.push(a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t);
+    }
+  }
+  const dvao = gl.createVertexArray(), dbuf = gl.createBuffer();
+  gl.bindVertexArray(dvao); gl.bindBuffer(gl.ARRAY_BUFFER, dbuf);
+  gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(dots), gl.STATIC_DRAW);
+  gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 3, gl.FLOAT, false, 12, 0);
+  gl.bindVertexArray(null);
+  return { vao, count: mesh.idx.length, type: mesh.idx instanceof Uint32Array ? gl.UNSIGNED_INT : gl.UNSIGNED_SHORT, dots: dvao, dotCount: dots.length / 3, triangles: mesh.triangles, meshMs };
 }
 
-function build(gl, data, colourFn, sec) {
+function build(gl, data, colourFn, sec, activeStructures) {
   const compile = (type, src) => {
     const s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s);
     if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) throw new Error('shader: ' + gl.getShaderInfoLog(s));
@@ -321,36 +347,14 @@ function build(gl, data, colourFn, sec) {
   };
   const uniforms = (p, names) => Object.fromEntries(names.map(k => [k, gl.getUniformLocation(p, k)]));
   const t0 = performance.now();
-  const { built, ms: meshMs } = meshes(data, sec);
-  const gpu = { tube: program(VS_TUBE, FS_TUBE, ['aPos', 'aNrm', 'aRes', 'aAo']), point: program(VS_POINT, FS_POINT, ['aPos']), structures: [], meshMs, palette: null, triangles: [] };
+  const gpu = { tube: program(VS_TUBE, FS_TUBE, ['aPos', 'aNrm', 'aRes', 'aAo']), point: program(VS_POINT, FS_POINT, ['aPos']), byId: new Map(), meshMs: 0, palette: null };
   gpu.tubeU = uniforms(gpu.tube, ['uMvp', 'uView', 'uPal', 'uPalMax', 'uAlpha', 'uGrey', 'uGreyColour', 'uProgress', 'uWalk', 'uWalkK', 'uComet', 'uDist', 'uRad']);
   gpu.pointU = uniforms(gpu.point, ['uMvp', 'uPos', 'uSize', 'uUseAttr', 'uColour', 'uMode', 'uAlpha']);
-  data.structures.forEach((st, i) => {
-    const mesh = built.get(i);
-    const vao = gl.createVertexArray(), buf = gl.createBuffer(), ibuf = gl.createBuffer();
-    gl.bindVertexArray(vao);
-    gl.bindBuffer(gl.ARRAY_BUFFER, buf); gl.bufferData(gl.ARRAY_BUFFER, mesh.verts, gl.STATIC_DRAW);
-    for (const [loc, size, off] of [[0, 3, 0], [1, 3, 12], [2, 1, 24], [3, 1, 28]]) { gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, size, gl.FLOAT, false, 32, off); }
-    gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, ibuf); gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, mesh.idx, gl.STATIC_DRAW);
-    gl.bindVertexArray(null);
-    const dots = [];                          // a dotted straight connector across each stretch the model does not place: a hint of the gap, not its shape
-    for (let s = 0; s + 1 < st.segments.length; s++) {
-      const a = st.segments[s].xyz.slice(-3), b = st.segments[s + 1].xyz.slice(0, 3);
-      const len = Math.hypot(b[0] - a[0], b[1] - a[1], b[2] - a[2]);
-      const k = Math.max(1, Math.floor(len / DOT_SPACING));
-      for (let j = 1; j <= k; j++) {
-        const t = j / (k + 1);
-        dots.push(a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t);
-      }
-    }
-    const dvao = gl.createVertexArray(), dbuf = gl.createBuffer();
-    gl.bindVertexArray(dvao); gl.bindBuffer(gl.ARRAY_BUFFER, dbuf);
-    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(dots), gl.STATIC_DRAW);
-    gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 3, gl.FLOAT, false, 12, 0);
-    gl.bindVertexArray(null);
-    gpu.structures.push({ vao, count: mesh.idx.length, type: mesh.idx instanceof Uint32Array ? gl.UNSIGNED_INT : gl.UNSIGNED_SHORT, dots: dvao, dotCount: dots.length / 3 });
-    gpu.triangles.push(mesh.triangles);
-  });
+  for (const st of activeStructures) {
+    const entry = uploadStructure(gl, st, sec, data.length);
+    gpu.meshMs += entry.meshMs;
+    gpu.byId.set(st.id, entry);
+  }
   // colour by residue number lives in a one-row texture, so recolouring (a topology layer, say) rewrites 1,481 texels and no geometry
   gpu.palette = gl.createTexture(); gpu.paletteN = data.length + 1;
   gl.bindTexture(gl.TEXTURE_2D, gpu.palette);
@@ -392,10 +396,39 @@ export async function start() {
   const parts = partsOf(data);
   const length = data.length;
   const sec = secondaryByResidue(data);
-  data.structures.forEach(st => indexStructure(st, length));
+  let ids = data.structures.map(s => s.id);
+  const structures = new Map(data.structures.map(st => [st.id, indexStructure(st, length)]));
   let radius = 1;
-  for (const st of data.structures) for (const p of st.at.values()) radius = Math.max(radius, Math.hypot(p[0], p[1], p[2]));
-  const byId = Object.fromEntries(data.structures.map((s, i) => [s.id, i]));
+  for (const st of structures.values()) for (const p of st.at.values()) radius = Math.max(radius, Math.hypot(p[0], p[1], p[2]));
+  let byId = Object.fromEntries(ids.map((id, i) => [id, i]));
+  const metaById = new Map();
+  let loadById = null;
+  const pending = new Map();
+  let selectSeq = 0;
+  const currentSt = () => structures.get(ids[S.i]) || data.structures[0];
+  const ensureGpu = (id) => {
+    if (!gpu || gpu.byId.has(id)) return gpu ? gpu.byId.get(id) : null;
+    const st = structures.get(id);
+    if (!st) return null;
+    const entry = uploadStructure(gl, st, sec, length);
+    gpu.meshMs += entry.meshMs;
+    gpu.byId.set(id, entry);
+    publishMesh();
+    return entry;
+  };
+  const ensureLoaded = async (id) => {
+    if (structures.has(id)) return structures.get(id);
+    if (!loadById) return null;
+    if (!pending.has(id)) {
+      pending.set(id, Promise.resolve(loadById(id)).then((st) => {
+        if (!st || st.id !== id || !Array.isArray(st.segments)) throw new Error('invalid structure ' + id);
+        indexStructure(st, length);
+        structures.set(id, st);
+        return st;
+      }).finally(() => pending.delete(id)));
+    }
+    return pending.get(id);
+  };
   const reduceQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
   const turnOff = !!root && root.dataset.turn === 'off';                   // a page can ask for the slow turn to start off (the home page does)
 
@@ -424,7 +457,7 @@ export async function start() {
 
   // ---- text that depends on the data ----
   function walkText() {
-    const st = data.structures[S.i];
+    const st = currentSt();
     if (S.walk === null) return hero ? '' : 'No residue is marked. Move the slider to walk along the chain.';
     const n = S.walk;
     if (st.covered[n]) {
@@ -441,7 +474,7 @@ export async function start() {
       + length.toLocaleString('en-US') + ' amino acids. ' + r508 + ' A model fitted to electron-microscope data, not a photograph.';
   }
   function updateReadout() {
-    const st = data.structures[S.i];
+    const st = currentSt();
     if (el.readout) {
       const lines = [
         [st.id, st.title],
@@ -460,16 +493,16 @@ export async function start() {
     publish();
   }
   function publish() {                       // the current state as data on the canvas, for tests and for anyone inspecting the page
-    canvas.dataset.state = JSON.stringify({ structure: data.structures[S.i].id, overlay: S.overlay, walk: S.walk, playing: S.playing, fading: !!S.fade, intro: !!S.intro, offscreen, layers: [...S.layers] });
+    canvas.dataset.state = JSON.stringify({ structure: currentSt().id, overlay: S.overlay, walk: S.walk, playing: S.playing, fading: !!S.fade, intro: !!S.intro, offscreen, layers: [...S.layers] });
     for (const fn of listeners) { try { fn(snapshot()); } catch (e) { /* a listener must not stop the viewer */ } }
     writeHashSoon();
   }
   function snapshot() {
-    return { structure: data.structures[S.i].id, overlay: S.overlay, walk: S.walk, theta: S.theta, phi: S.phi, zoom: S.zoom, playing: S.playing, layers: [...S.layers], viewTouched: S.viewTouched };
+    return { structure: currentSt().id, overlay: S.overlay, walk: S.walk, theta: S.theta, phi: S.phi, zoom: S.zoom, playing: S.playing, layers: [...S.layers], viewTouched: S.viewTouched };
   }
   // ---- a view as a short address: structure, marker, overlay, camera, layers. Nothing leaves the browser; it is only a link the visitor can copy.
   function encodeHash() {
-    const q = ['s=' + data.structures[S.i].id];
+    const q = ['s=' + currentSt().id];
     if (S.walk !== null) q.push('r=' + S.walk);
     if (S.overlay && S.i !== 0) q.push('o=1');
     if (S.viewTouched) q.push('y=' + Math.round(((S.theta * 180 / Math.PI) % 360 + 360) % 360), 'p=' + Math.round(S.phi * 180 / Math.PI), 'z=' + S.zoom.toFixed(2));
@@ -492,7 +525,7 @@ export async function start() {
   function drawSequence() {
     const box = $('cftr-seq');
     if (!box) return;
-    const st = data.structures[S.i], centre = S.walk ?? 508, seq = data.uniprot.sequence;
+    const st = currentSt(), centre = S.walk ?? 508, seq = data.uniprot.sequence;
     const deleted = new Set(st.differences.filter(d => d.details !== 'engineered mutation' && d.position && !st.covered[d.position] && !d.file_residue).map(d => d.position));
     const spans = [];
     for (let n = Math.max(1, centre - 10); n <= Math.min(length, centre + 10); n++) {
@@ -508,7 +541,7 @@ export async function start() {
   const SVGNS = 'http://www.w3.org/2000/svg';
   function drawRuler() {
     if (!el.ruler) return;
-    const st = data.structures[S.i], kids = [];
+    const st = currentSt(), kids = [];
     const rect = (x, wd, y, ht, fill, extra) => {
       const r = document.createElementNS(SVGNS, 'rect');
       r.setAttribute('x', String(x)); r.setAttribute('width', String(wd)); r.setAttribute('y', String(y)); r.setAttribute('height', String(ht)); r.setAttribute('fill', fill);
@@ -575,11 +608,12 @@ export async function start() {
     const idle = performance.now() - S.walkAt;
     return Math.max(0, Math.min(1, 1 - (idle - 1800) / 900));
   }
-  function drawStructure(idx, m, view, dist, o) {
+  function drawStructure(id, m, view, dist, o) {
     // One structure, complete, with its own depth: near parts of it hide far parts of it. The caller clears depth between structures, so a faded or ghosted
     // structure never hides the one drawn after it. A structure at partial alpha is drawn depth-first and colour-second, so each pixel shows only the nearest
     // piece of it once, rather than stacking translucent layers.
-    const g = gpu.structures[idx], u = gpu.tubeU;
+    const g = ensureGpu(id), u = gpu.tubeU;
+    if (!g) return;
     gl.useProgram(gpu.tube);
     gl.uniformMatrix4fv(u.uMvp, false, m); gl.uniformMatrix4fv(u.uView, false, view); gl.uniform1f(u.uDist, dist); gl.uniform1f(u.uRad, radius);
     gl.uniform1f(u.uProgress, o.progress); gl.uniform1f(u.uWalk, o.walk); gl.uniform1f(u.uWalkK, walkStrength()); gl.uniform1f(u.uComet, 30);
@@ -628,16 +662,16 @@ export async function start() {
     gl.clearColor(0, 0, 0, 0); gl.clearDepth(1); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
     gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
     const { m, view, dist } = mvp();
-    const st = data.structures[S.i];
+    const activeId = ids[S.i], st = currentSt();
     const progress = S.intro ? S.intro.progress : 1e9;
     const walk = S.walk !== null && !S.intro ? S.walk : -1;
-    if (S.overlay && S.i !== 0) { drawStructure(0, m, view, dist, { alpha: 0.35, grey: true, progress: 1e9, walk: -1 }); gl.clear(gl.DEPTH_BUFFER_BIT); }
-    if (S.fade) {
-      drawStructure(S.fade.from, m, view, dist, { alpha: 1 - S.fade.t, progress, walk: -1 });
+    if (S.overlay && S.i !== 0 && structures.has(ids[0])) { drawStructure(ids[0], m, view, dist, { alpha: 0.35, grey: true, progress: 1e9, walk: -1 }); gl.clear(gl.DEPTH_BUFFER_BIT); }
+    if (S.fade && structures.has(S.fade.fromId)) {
+      drawStructure(S.fade.fromId, m, view, dist, { alpha: 1 - S.fade.t, progress, walk: -1 });
       gl.clear(gl.DEPTH_BUFFER_BIT);
-      drawStructure(S.i, m, view, dist, { alpha: S.fade.t, progress, walk });
+      drawStructure(activeId, m, view, dist, { alpha: S.fade.t, progress, walk });
     } else {
-      drawStructure(S.i, m, view, dist, { alpha: 1, progress, walk });
+      drawStructure(activeId, m, view, dist, { alpha: 1, progress, walk });
     }
     gl.disable(gl.DEPTH_TEST);                                               // markers are annotations: always visible, drawn over the shape
     const ready = !S.intro || S.intro.progress >= 508;
@@ -648,7 +682,8 @@ export async function start() {
         const a = st.at.get(507), b = st.at.get(509);
         draws.absentRingMode = 3;                                             // 3 is the dashed ring: nothing is placed here
         marker(m, [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2, (a[2] + b[2]) / 2], 30, ROSE, 3, fadeA);
-        if (S.overlay && data.structures[0].res508) marker(m, data.structures[0].res508.xyz, 22, GREY, 1, 0.8);     // where 6MSM places it, as a grey ring
+        const refSt = structures.get(ids[0]);
+        if (S.overlay && refSt && refSt.res508) marker(m, refSt.res508.xyz, 22, GREY, 1, 0.8);     // where 6MSM places it, as a grey ring
       }
     }
     for (const fn of layerFns.values()) {
@@ -694,23 +729,49 @@ export async function start() {
     if (el.tilt) el.tilt.value = String(Math.round(S.phi * 100) / 100);
   }
   function syncPlay() { if (el.play) el.play.setAttribute('aria-pressed', S.playing ? 'true' : 'false'); }
-  function select(i, animate = false) {
-    const from = S.i;
+  async function select(target, animate = false) {
+    const i = typeof target === 'string' ? byId[target] : target;
+    if (i === undefined || i < 0 || i >= ids.length) return null;
+    const id = ids[i];
+    const seq = ++selectSeq;
+    if (!structures.has(id)) {
+      if (root) root.setAttribute('aria-busy', 'true');
+      if (el.note) el.note.textContent = 'Loading structure ' + id + '…';
+      try {
+        const loaded = await ensureLoaded(id);
+        if (!loaded) throw new Error('missing loader for ' + id);
+      } catch (e) {
+        if (seq === selectSeq && el.note) el.note.textContent = 'Could not load structure ' + id + '.';
+        if (seq === selectSeq && root) root.removeAttribute('aria-busy');
+        return null;
+      }
+      if (seq === selectSeq && root) root.removeAttribute('aria-busy');
+      if (seq !== selectSeq) return null;
+    }
+    const fromIdx = S.i, fromId = ids[fromIdx];
     S.i = i;
-    if (animate && i !== from && !reduceQuery.matches) {
-      S.fade = { from, t: 0, start: performance.now() };
-      if (el.note) el.note.textContent = 'Cross-fade between two separate structures, ' + data.structures[from].id + ' and ' + data.structures[i].id + ', not a movement.';
+    if (animate && i !== fromIdx && !reduceQuery.matches && structures.has(fromId)) {
+      S.fade = { fromId, t: 0, start: performance.now() };
+      if (el.note) el.note.textContent = 'Cross-fade between two separate structures, ' + fromId + ' and ' + id + ', not a movement.';
+    } else if (el.note && (!S.fade || !animate)) {
+      el.note.textContent = '';
     }
     if (el.picks) for (const b of el.picks.querySelectorAll('button')) b.setAttribute('aria-pressed', String(Number(b.dataset.index) === i));
     if (el.overlay) { el.overlay.disabled = i === 0; el.overlay.setAttribute('aria-pressed', String(S.overlay && i !== 0)); }
+    ensureGpu(id);
     updateReadout(); request();
+    return structures.get(id);
   }
   function setOverlay(on_) { S.overlay = on_; if (el.overlay) el.overlay.setAttribute('aria-pressed', String(on_ && S.i !== 0)); updateReadout(); request(); }
   function setWalk(n) { S.walk = n; S._walkFaded = false; S.walkAt = n === null ? 0 : performance.now(); if (n !== null && el.walk) el.walk.value = String(n); updateReadout(); request(); if (n !== null) { setTimeout(request, 1850); setTimeout(request, 2800); } }
   function view(dTheta, dPhi) { S.theta += dTheta; S.phi = Math.max(0.2, Math.min(Math.PI - 0.2, S.phi + dPhi)); S.viewTouched = true; syncSliders(); request(); publish(); }
+  function parseHash() {
+    if (HASH_MODE !== 'url') return {};
+    return Object.fromEntries(location.hash.replace(/^#/, '').split('&').filter(Boolean).map(kv => kv.split('=')));
+  }
   function applyHash() {
     if (HASH_MODE !== 'url') return;
-    const q = Object.fromEntries(location.hash.replace(/^#/, '').split('&').filter(Boolean).map(kv => kv.split('=')));
+    const q = parseHash();
     const num = (k, lo, hi) => { const v = Number(q[k]); return q[k] !== undefined && Number.isFinite(v) && v >= lo && v <= hi ? v : null; };
     if (q.s !== undefined && byId[q.s] !== undefined) S.i = byId[q.s];
     const r = num('r', 1, length); if (r !== null && Number.isInteger(r)) { S.walk = r; if (el.walk) el.walk.value = String(r); }
@@ -722,14 +783,17 @@ export async function start() {
   function reset() { Object.assign(S, home); S.viewTouched = false; syncSliders(); request(); publish(); }
   function zoomBy(f) { S.zoom = Math.max(0.5, Math.min(4, S.zoom * f)); S.viewTouched = true; request(); publish(); }
 
-  if (el.picks) {
-    data.structures.forEach((st, i) => {
+  function renderPicks() {
+    if (!el.picks) return;
+    el.picks.replaceChildren(...ids.map((id, i) => {
       const b = document.createElement('button');
-      b.type = 'button'; b.className = 'cftr-btn'; b.dataset.index = String(i); b.textContent = st.id; b.setAttribute('aria-pressed', i === 0 ? 'true' : 'false');
-      b.addEventListener('click', () => select(i, true));
-      el.picks.append(b);
-    });
+      b.type = 'button'; b.className = 'cftr-btn'; b.dataset.index = String(i); b.dataset.structure = id;
+      b.textContent = id; b.setAttribute('aria-pressed', i === S.i ? 'true' : 'false');
+      b.addEventListener('click', () => { select(i, true); });
+      return b;
+    }));
   }
+  renderPicks();
   function legendRow(colour, text, kind) {
     const li = document.createElement('li'), sw = document.createElement('span');
     sw.className = 'cftr-swatch' + (kind ? ' is-' + kind : '');
@@ -775,7 +839,7 @@ export async function start() {
     if (k === 'ArrowLeft') view(-step, 0); else if (k === 'ArrowRight') view(step, 0); else if (k === 'ArrowUp') view(0, -step); else if (k === 'ArrowDown') view(0, step);
     else if (k === '+' || k === '=') zoomBy(1.25); else if (k === '-') zoomBy(1 / 1.25);
     else if (k === 'r' || k === 'R') reset();
-    else if (/^[1-9]$/.test(k) && Number(k) <= data.structures.length) select(Number(k) - 1, true);
+    else if (/^[1-9]$/.test(k) && Number(k) <= ids.length) { select(Number(k) - 1, true); }
     else return;
     e.preventDefault();
   });
@@ -795,9 +859,13 @@ export async function start() {
     });
   }
 
-  const publishMesh = () => { canvas.dataset.mesh = JSON.stringify({ triangles: gpu.triangles, dots: gpu.structures.map(g => g.dotCount), buildMs: Math.round(gpu.buildMs * 10) / 10, meshMs: Math.round(gpu.meshMs * 10) / 10 }); };
+  const publishMesh = () => {
+    if (!gpu) return;
+    const loaded = ids.filter(id => gpu.byId.has(id)).map(id => gpu.byId.get(id));
+    canvas.dataset.mesh = JSON.stringify({ triangles: loaded.map(g => g.triangles), dots: loaded.map(g => g.dotCount), buildMs: Math.round(gpu.buildMs * 10) / 10, meshMs: Math.round(gpu.meshMs * 10) / 10 });
+  };
   canvas.addEventListener('webglcontextlost', (e) => { e.preventDefault(); lost = true; if (raf) cancelAnimationFrame(raf); raf = 0; });
-  canvas.addEventListener('webglcontextrestored', () => { gpu = build(gl, data, colourFn, sec); publishMesh(); lost = false; request(); });
+  canvas.addEventListener('webglcontextrestored', () => { gpu = build(gl, data, colourFn, sec, [...structures.values()]); publishMesh(); lost = false; request(); });
   document.addEventListener('visibilitychange', () => { if (document.hidden) { if (raf) cancelAnimationFrame(raf); raf = 0; lastT = 0; } else request(); });
   if (window.IntersectionObserver) new IntersectionObserver((entries) => {     // off the screen: stop the loop; back on it: one redraw, and the turn resumes if it was on
     const seen = entries[entries.length - 1].isIntersecting;
@@ -810,7 +878,7 @@ export async function start() {
   const resized = () => { const r = canvas.getBoundingClientRect(); return r.width !== seenW || r.height !== seenH; };
   if (window.ResizeObserver) new ResizeObserver(() => { if (resized()) request(); }).observe(canvas); else window.addEventListener('resize', () => { if (resized()) request(); });
 
-  try { gpu = build(gl, data, colourFn, sec); } catch (e) { return fail('The 3D view could not start (' + e.message + ').'); }
+  try { gpu = build(gl, data, colourFn, sec, [...structures.values()]); } catch (e) { return fail('The 3D view could not start (' + e.message + ').'); }
   publishMesh();
   if (root) root.hidden = false;
   if (fallback) fallback.hidden = true;
@@ -820,11 +888,55 @@ export async function start() {
   syncSliders(); syncPlay(); select(S.i);
   draw();                                                                  // one frame straight away, so a visitor who asked for less motion still sees the shape
   schedule();
+  async function setCatalog(cfg) {
+    if (!cfg || !Array.isArray(cfg.ids) || !cfg.ids.length) return;
+    const nextIds = [...cfg.ids];
+    metaById.clear();
+    if (cfg.metaById instanceof Map) {
+      for (const [k, v] of cfg.metaById.entries()) metaById.set(k, v);
+    } else if (cfg.metaById && typeof cfg.metaById === 'object') {
+      for (const [k, v] of Object.entries(cfg.metaById)) metaById.set(k, v);
+    }
+    loadById = typeof cfg.loadById === 'function' ? cfg.loadById : null;
+    // Keep only already-selected initial structure (typically 6MSM) cached so lazy structures genuinely load on demand via loadById.
+    const keepId = nextIds.includes(currentSt().id) ? currentSt().id : (structures.has(nextIds[0]) ? nextIds[0] : null);
+    for (const key of [...structures.keys()]) {
+      if (key !== nextIds[0] && key !== keepId) {
+        structures.delete(key);
+        meshCache.delete(key);
+        if (gpu && gpu.byId.has(key)) {
+          const old = gpu.byId.get(key);
+          gl.deleteVertexArray(old.vao);
+          gl.deleteVertexArray(old.dots);
+          gpu.byId.delete(key);
+        }
+      }
+    }
+    publishMesh();
+    ids = nextIds;
+    byId = Object.fromEntries(ids.map((id, i) => [id, i]));
+    const q = parseHash();
+    const targetId = (q.s && byId[q.s] !== undefined) ? q.s : (keepId || ids[0]);
+    S.i = byId[targetId] ?? 0;
+    if (q.o === '1' && S.i !== 0) S.overlay = true;
+    renderPicks();
+    if (structures.has(ids[S.i])) {
+      updateReadout(); request();
+    } else {
+      await select(S.i, false);
+    }
+  }
   return {
     data, parts, canvas, length,
     state: snapshot,
+    ids: () => [...ids],
+    structureData: (id) => structures.get(id || ids[S.i]) || null,
+    placedFor: (id) => { const st = structures.get(id || ids[S.i]); return st ? st.at : null; },
+    metaFor: (id) => metaById.get(id || ids[S.i]) || null,
+    ensureStructure: ensureLoaded,
+    setCatalog,
     onChange: (fn) => { listeners.push(fn); },
-    select: (id) => { if (byId[id] !== undefined) select(byId[id], true); },
+    select: (id) => (byId[id] !== undefined ? select(byId[id], true) : Promise.resolve(null)),
     setWalk, setOverlay,
     setView: (v) => { if (v.theta !== undefined) S.theta = v.theta; if (v.phi !== undefined) S.phi = v.phi; if (v.zoom !== undefined) S.zoom = v.zoom; S.viewTouched = true; syncSliders(); request(); publish(); },
     setColour: (fn) => { colourFn = fn || ((n) => colourOf(parts, n)); if (gpu) recolour(gl, gpu, colourFn); updateReadout(); request(); },

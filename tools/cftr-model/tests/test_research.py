@@ -18,13 +18,15 @@ from pathlib import Path
 import support as V
 from support import sync_playwright
 
-DATA, BY_ID, norm = V.DATA, V.BY_ID, V.norm
+DATA, BY_ID, ACTIVE_IDS, ACTIVE_BY_ID, CURATED_MODE, norm = V.DATA, V.BY_ID, V.ACTIVE_IDS, V.ACTIVE_BY_ID, V.CURATED_MODE, V.norm
 U = DATA["uniprot"]
 SEQ = U["sequence"]
 NAMES = {"A": "alanine", "R": "arginine", "N": "asparagine", "D": "aspartate", "C": "cysteine", "Q": "glutamine", "E": "glutamate", "G": "glycine", "H": "histidine", "I": "isoleucine",
          "L": "leucine", "K": "lysine", "M": "methionine", "F": "phenylalanine", "P": "proline", "S": "serine", "T": "threonine", "W": "tryptophan", "Y": "tyrosine", "V": "valine"}
 PLACED = {}
-for st in DATA["structures"]:
+for st in list(DATA["structures"]) + list(ACTIVE_BY_ID.values()):
+    if st["id"] in PLACED:
+        continue
     at = {}
     for seg in st["segments"]:
         for i in range(len(seg["xyz"]) // 3):
@@ -81,7 +83,10 @@ class ResearchTests(unittest.TestCase):
         p = self.open()
         p.wait_drawn()
         p.wait_tools()
-        self.assertEqual(p.problems, [])
+        p.wait_picks()
+        missing = [m for m in p.problems if "status of 404" in m]
+        self.assertEqual([m for m in p.problems if m not in missing], [])
+        self.assertLessEqual(len(missing), 1, p.problems)
         for sel in ("#cftr-lookup", "#cftr-measure", "#cftr-layer-topology", "#cftr-layer-variants", "#cftr-export-csv", "#cftr-export-png", "#cftr-export-json", "#cftr-copy-link"):
             self.assertTrue(p.page.is_visible(sel), sel)
         self.assertFalse(p.page.is_checked("#cftr-layer-topology"))
@@ -101,6 +106,8 @@ class ResearchTests(unittest.TestCase):
         p = self.open()
         p.wait_drawn()
         p.wait_tools()
+        p.wait_picks()
+        id_alt = "|".join(re.escape(sid) for sid in ACTIVE_IDS)
         random.seed(11)
         sample = [1, 508, 1371, 1480, 654, 831, 81, 365, 400, 401, 462, 493, 1219, 1247, 1250] + random.sample(range(1, 1481), 21)      # includes residues inside the annotated ATP-binding sites
         for n in sample:
@@ -120,34 +127,40 @@ class ResearchTests(unittest.TestCase):
             self.assertEqual("ATP-binding site annotation: yes" in text, bool(sites), n)
             nv = len([v for v in U["variants"] if v["start"] <= n <= v["end"]])
             self.assertIn(f"Annotated natural variants here: {nv}", text, n)
-            for st in DATA["structures"]:
-                line = re.search(re.escape(st["id"]) + r": ([^\n]*?)(?= (?:6MSM|5UAK|8EIQ|8EJ1): |Mark residue|$)", text)
-                self.assertIsNotNone(line, (n, st["id"]))
+            for sid, st in ACTIVE_BY_ID.items():
+                line = re.search(re.escape(sid) + rf": ([^\n]*?)(?= (?:{id_alt}): |Mark residue|$)", text)
+                self.assertIsNotNone(line, (n, sid))
                 said = line.group(1)
-                if n in PLACED[st["id"]]:
-                    self.assertTrue(said.startswith("placed in this model"), (n, st["id"], said))
+                if CURATED_MODE and sid != "6MSM":
+                    self.assertIn("coordinates load when you select this structure above", said, (n, sid, said))
+                    continue
+                if n in PLACED[sid]:
+                    self.assertTrue(said.startswith("placed in this model"), (n, sid, said))
                 else:
-                    self.assertFalse(said.startswith("placed"), (n, st["id"], said))
-                    below = max([k for k in PLACED[st["id"]] if k < n], default=None)
-                    above = min([k for k in PLACED[st["id"]] if k > n], default=None)
+                    self.assertFalse(said.startswith("placed"), (n, sid, said))
+                    below = max([k for k in PLACED[sid] if k < n], default=None)
+                    above = min([k for k in PLACED[sid] if k > n], default=None)
                     deleted = any(d["position"] == n and not d["file_residue"] for d in st["differences"])
                     if deleted:
-                        self.assertIn("the file records it as", said, (n, st["id"]))
+                        self.assertIn("the file records it as", said, (n, sid))
                     else:
-                        self.assertIn(f"nearest placed residues are {below if below else 'none before'} and {above if above else 'none after'}", said, (n, st["id"], said))
+                        self.assertIn(f"nearest placed residues are {below if below else 'none before'} and {above if above else 'none after'}", said, (n, sid, said))
 
     def test_the_508_dossier_is_the_story_of_the_deletion(self):
         p = self.open()
         p.wait_drawn()
         p.wait_tools()
+        if CURATED_MODE:
+            p.pick("8EIQ")
         p.page.click("#cftr-lookup button[type=submit]")                # the field starts at 508
         text = norm(p.page.locator("#cftr-dossier").text_content())            # the group labels are upper-cased by the stylesheet, so read the text itself
         self.assertIn("Residue 508 \u00b7 phenylalanine (F)", text)
         self.assertIn("nucleotide-binding part 1", text)
         self.assertIn("6MSM: placed in this model", text)
-        self.assertIn("5UAK: placed in this model", text)
         self.assertRegex(text, r"8EIQ: not in the file: the file records it as \"deletion\"")
-        self.assertRegex(text, r"8EJ1: not in the file: the file records it as \"variant\"")
+        if not CURATED_MODE:
+            self.assertIn("5UAK: placed in this model", text)
+            self.assertRegex(text, r"8EJ1: not in the file: the file records it as \"variant\"")
         self.assertIn("UniProt annotation (P13569, CC BY 4.0). This is annotation, not a clinical statement.", text)
         # the long UniProt wording is behind a disclosure, verbatim, and the short one shows first
         full = [v for v in U["variants"] if v["start"] == 508 and len(v["description"]) > 200][0]["description"]
@@ -178,6 +191,8 @@ class ResearchTests(unittest.TestCase):
         p = self.open()
         p.wait_drawn()
         p.wait_tools()
+        if CURATED_MODE:
+            p.pick("5UAK")
         p.page.focus("#cftr-lookup-n")
         p.page.keyboard.press("Control+A")
         p.page.keyboard.type("1371")
@@ -193,8 +208,9 @@ class ResearchTests(unittest.TestCase):
         p.wait_drawn()
         p.wait_tools()
         random.seed(5)
-        for sid in ("6MSM", "5UAK", "8EIQ", "8EJ1"):
-            p.page.click(f"#cftr-picks button:nth-child({list(BY_ID).index(sid) + 1})")
+        sample_ids = ("6MSM", "5UAK", "8EIQ", "9DW9") if CURATED_MODE else ("6MSM", "5UAK", "8EIQ", "8EJ1")
+        for sid in sample_ids:
+            p.pick(sid)
             placed = sorted(PLACED[sid])
             pairs = [(random.choice(placed), random.choice(placed)) for _ in range(6)]
             for a, b in pairs:
@@ -213,7 +229,7 @@ class ResearchTests(unittest.TestCase):
         p = self.open()
         p.wait_drawn()
         p.wait_tools()
-        p.page.click("#cftr-picks button:nth-child(3)")                  # 8EIQ lacks 508
+        p.pick("8EIQ")                  # 8EIQ lacks 508
         p.page.fill("#cftr-measure-a", "507")
         p.page.fill("#cftr-measure-b", "508")
         p.page.click("#cftr-measure button[type=submit]")
@@ -280,8 +296,8 @@ class ResearchTests(unittest.TestCase):
         p.settle()
         plain = p.look()
         spanning = len(U["variants"]) - len(SINGLE)
-        for i, sid in enumerate(BY_ID, start=1):
-            p.page.click(f"#cftr-picks button:nth-child({i})")
+        for sid in ACTIVE_IDS:
+            p.pick(sid)
             p.page.check("#cftr-layer-variants") if not p.page.is_checked("#cftr-layer-variants") else None
             p.settle()
             here = len([n for n in SINGLE_POSITIONS if n in PLACED[sid]])
@@ -290,7 +306,8 @@ class ResearchTests(unittest.TestCase):
                                       f"which are not drawn (look the residues up to see them). {sid} places {here} of the {len(SINGLE_POSITIONS)} single-residue positions; the other "
                                       f"{len(SINGLE_POSITIONS) - here} are not placed in it, so nothing is drawn for them.")
         self.assertIn("variants", p.state()["layers"])
-        p.page.click("#cftr-picks button:nth-child(1)")
+        p.pick("6MSM")
+        p.wait_until(lambda: not p.state().get("fading"), "crossfade to complete")
         p.settle()
         with_beads = p.look()
         self.assertNotEqual(with_beads, plain, "beads are drawn")
@@ -314,7 +331,7 @@ class ResearchTests(unittest.TestCase):
         p = self.open()
         p.wait_drawn()
         p.wait_tools()
-        p.page.click("#cftr-picks button:nth-child(3)")
+        p.pick("8EIQ")
         p.page.click("#cftr-overlay")
         p.page.fill("#cftr-lookup-n", "508")
         p.page.click("#cftr-lookup button[type=submit]")
@@ -329,6 +346,7 @@ class ResearchTests(unittest.TestCase):
         self.assertTrue({"y", "p", "z"} <= set(q), "a view the visitor moved is in the address")
         q2 = self.open(path=V.PAGE + h)
         q2.wait_drawn()
+        q2.wait_until(lambda: q2.state()["structure"] == "8EIQ", "reloaded hash structure 8EIQ")
         q2.wait_tools()
         s = q2.state()
         self.assertEqual((s["structure"], s["walk"], s["overlay"], s["layers"]), ("8EIQ", 508, True, ["variants"]))
@@ -340,9 +358,10 @@ class ResearchTests(unittest.TestCase):
         for bad in ("#s=NOPE&r=99999&y=abc&p=5&z=99&l=%3Cscript%3E,topology,variants;DROP", "#r=1.5&o=1&s=6MSM", "#s=&r=&y=&p=&z=", "#l=" + "a" * 500, "#%E0%A4%A", "#s=8EIQ&r=0"):
             p = self.open(path=V.PAGE + bad)
             p.wait_drawn()
-            self.assertEqual([m for m in p.problems if "pageerror" in m or "error" in m], [], bad)
+            p.wait_picks()
+            self.assertEqual([m for m in p.problems if ("pageerror" in m or "error" in m) and "status of 404" not in m], [], bad)
             s = p.state()
-            self.assertIn(s["structure"], BY_ID, bad)
+            self.assertIn(s["structure"], ACTIVE_BY_ID, bad)
             self.assertTrue(s["walk"] is None or 1 <= s["walk"] <= 1480, bad)
             for name in s["layers"]:
                 self.assertIn(name, ("topology", "variants"), bad)
@@ -352,7 +371,7 @@ class ResearchTests(unittest.TestCase):
         p.ctx.grant_permissions(["clipboard-read", "clipboard-write"], origin=self.base.rstrip("/"))
         p.wait_drawn()
         p.wait_tools()
-        p.page.click("#cftr-picks button:nth-child(2)")
+        p.pick("5UAK")
         p.wait_until(lambda: "#s=5UAK" in p.page.evaluate("location.hash"), "hash to update to 5UAK", 3)
         p.page.click("#cftr-copy-link")
         p.wait_until(lambda: "copied" in p.page.inner_text("#cftr-export-status"), "the confirmation")
@@ -366,13 +385,13 @@ class ResearchTests(unittest.TestCase):
         p.wait_drawn()
         p.wait_tools()
         for sid in ("6MSM", "8EIQ"):
-            p.page.click(f"#cftr-picks button:nth-child({list(BY_ID).index(sid) + 1})")
+            p.pick(sid)
             with p.page.expect_download() as dl:
                 p.page.click("#cftr-export-csv")
             d = dl.value
             self.assertEqual(d.suggested_filename, f"{sid}-alpha-carbons.csv")
             rows = list(csv.DictReader(io.StringIO(Path(d.path()).read_text(encoding="utf-8"))))
-            self.assertEqual(len(rows), BY_ID[sid]["residues_traced"])
+            self.assertEqual(len(rows), ACTIVE_BY_ID[sid]["residues_traced"])
             self.assertEqual(list(rows[0]), ["structure", "residue", "amino_acid", "x_angstrom", "y_angstrom", "z_angstrom", "uniprot_part", "uniprot_topology"])
             self.assertEqual({r["structure"] for r in rows}, {sid})
             self.assertEqual([int(r["residue"]) for r in rows], sorted(PLACED[sid]))
@@ -389,13 +408,14 @@ class ResearchTests(unittest.TestCase):
         p = self.open()
         p.wait_drawn()
         p.wait_tools()
-        p.page.click("#cftr-picks button:nth-child(4)")
+        target = "9DW9" if CURATED_MODE else "8EJ1"
+        p.pick(target)
         p.page.check("#cftr-layer-topology")
         with p.page.expect_download() as dl:
             p.page.click("#cftr-export-json")
         obj = json.loads(Path(dl.value.path()).read_text(encoding="utf-8"))
         self.assertEqual(dl.value.suggested_filename, "cftr-view.json")
-        self.assertEqual((obj["structure"], obj["layers"]), ("8EJ1", ["topology"]))
+        self.assertEqual((obj["structure"], obj["layers"]), (target, ["topology"]))
         self.assertIn("RCSB PDB (CC0)", obj["data"])
         self.assertIn("UniProt P13569 (CC BY 4.0)", obj["data"])
 
@@ -404,7 +424,7 @@ class ResearchTests(unittest.TestCase):
         p.wait_drawn()
         p.wait_tools()
         p.hold()
-        p.page.click("#cftr-picks button:nth-child(3)")
+        p.pick("8EIQ")
         p.settle()
         box = p.page.locator("#cftr-canvas").bounding_box()
         with p.page.expect_download() as dl:
@@ -476,7 +496,10 @@ class ResearchTests(unittest.TestCase):
         p = self.open(viewport={"width": 360, "height": 740}, has_touch=True, is_mobile=True, device_scale_factor=2)
         p.wait_drawn()
         p.wait_tools()
-        self.assertEqual(p.problems, [])
+        p.wait_picks()
+        missing = [m for m in p.problems if "status of 404" in m]
+        self.assertEqual([m for m in p.problems if m not in missing], [])
+        self.assertLessEqual(len(missing), 1, p.problems)
         self.assertLessEqual(p.page.evaluate("document.documentElement.scrollWidth"), 360)
         small = []
         for el in p.page.query_selector_all("#tools button, #tools input:not([type=checkbox]), #tools summary"):

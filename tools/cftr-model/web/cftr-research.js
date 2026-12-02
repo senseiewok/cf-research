@@ -25,13 +25,21 @@ const api = await ready;
 if (api) {
   const { data, length } = api;
   const u = data.uniprot;
-  const placed = data.structures.map(st => {
-    const at = new Map();
-    for (const seg of st.segments) for (let i = 0; i < seg.xyz.length / 3; i++) at.set(seg.start + i, seg.xyz.slice(3 * i, 3 * i + 3));
-    return at;
-  });
-  const allIds = data.structures.map(s => s.id);
-  const currentIndex = () => allIds.indexOf(api.state().structure);
+  const placedCache = new Map();
+  const placedMap = (st) => {
+    if (!st) return new Map();
+    if (st.at) return st.at;
+    if (api.placedFor) { const at = api.placedFor(st.id); if (at) return at; }
+    if (!placedCache.has(st.id)) {
+      const at = new Map();
+      for (const seg of st.segments) for (let i = 0; i < seg.xyz.length / 3; i++) at.set(seg.start + i, seg.xyz.slice(3 * i, 3 * i + 3));
+      placedCache.set(st.id, at);
+    }
+    return placedCache.get(st.id);
+  };
+  const allIds = () => (api.ids ? api.ids() : data.structures.map(s => s.id));
+  const structureFor = (id) => (api.structureData ? api.structureData(id) : (data.structures.find(s => s.id === id) || null));
+  const currentSt = () => structureFor(api.state().structure) || data.structures[0];
 
   // ---- what UniProt annotates at a residue (all from the data module) ----
   const within = (list, n) => list.filter(x => n >= x.start && n <= x.end);
@@ -55,15 +63,15 @@ if (api) {
     const sub = v.from && v.to.length ? NAMES[v.from] + ' to ' + v.to.map(x => NAMES[x] || x).join(' or ') : 'UniProt gives no replacement residue for this entry';
     return v.id + (v.start === v.end ? ' at ' + v.start : ' spanning residues ' + range(v.start, v.end)) + ': ' + sub;
   };
-  const status = (idx, n) => {
-    const st = data.structures[idx];
-    if (placed[idx].has(n)) return 'placed in this model';
+  const status = (st, n) => {
+    const at = placedMap(st);
+    if (at.has(n)) return 'placed in this model';
     const d = st.differences.find(x => x.position === n && !x.file_residue);
     if (d) return 'not in the file: the file records it as "' + d.details + '"';
     let a = n, b = n;
-    while (a > 1 && !placed[idx].has(a)) a--;
-    while (b < length && !placed[idx].has(b)) b++;
-    return 'not placed (the nearest placed residues are ' + (placed[idx].has(a) ? a : 'none before') + ' and ' + (placed[idx].has(b) ? b : 'none after') + ')';
+    while (a > 1 && !at.has(a)) a--;
+    while (b < length && !at.has(b)) b++;
+    return 'not placed (the nearest placed residues are ' + (at.has(a) ? a : 'none before') + ' and ' + (at.has(b) ? b : 'none after') + ')';
   };
 
   function dossier(n) {
@@ -93,13 +101,19 @@ if (api) {
     ann.append(vli);
     kids.push(make('p', { class: 'cftr-dossier-group' }, 'UniProt annotation (P13569, CC BY 4.0). This is annotation, not a clinical statement.'), ann);
     const rows = make('ul', {});
-    data.structures.forEach((st, i) => {
-      const li = make('li', {}, st.id + ': ' + status(i, n));
+    const listedIds = allIds();
+    listedIds.forEach((id) => {
+      const st = structureFor(id);
+      if (!st) {
+        rows.append(make('li', {}, id + ': coordinates load when you select this structure above.'));
+        return;
+      }
+      const li = make('li', {}, st.id + ': ' + status(st, n));
       const eng = st.differences.find(x => x.position === n && x.file_residue);
       if (eng) li.append(' — the file records ' + NAMES[ONE[eng.file_residue]] + ' here where UniProt has ' + NAMES[u.sequence[n - 1]] + ' ("' + eng.details + '").');
       rows.append(li);
     });
-    kids.push(make('p', { class: 'cftr-dossier-group' }, 'From the four structures (read from their files)'), rows);
+    kids.push(make('p', { class: 'cftr-dossier-group' }, 'From the ' + (listedIds.length === 4 ? 'four' : listedIds.length) + ' structures (read from their files)'), rows);
     kids.push(make('p', {}, make('button', { type: 'button', class: 'cftr-btn', id: 'cftr-dossier-mark' }, 'Mark residue ' + n + ' on the model')));
     out.replaceChildren(...kids);
     $('cftr-dossier-mark').addEventListener('click', () => api.setWalk(n));
@@ -119,8 +133,8 @@ if (api) {
   // ---- distance between two placed residues, alpha carbon to alpha carbon ----
   const measureForm = $('cftr-measure');
   let measured = null;
-  const measureLayer = (st, idx) => {
-    if (!measured || measured.idx !== idx) return [];
+  const measureLayer = (st) => {
+    if (!measured || measured.id !== st.id) return [];
     const [a, b] = measured.pts, d = measured.d, k = Math.max(3, Math.round(d / 2.5));
     const dots = [];
     for (let j = 1; j < k; j++) dots.push({ pos: [a[0] + (b[0] - a[0]) * j / k, a[1] + (b[1] - a[1]) * j / k, a[2] + (b[2] - a[2]) * j / k], size: 5, colour: [1, 1, 1], mode: 0, alpha: 0.85 });
@@ -130,17 +144,17 @@ if (api) {
   if (measureForm) {
     measureForm.addEventListener('submit', (e) => {
       e.preventDefault();
-      const out = $('cftr-measure-out'), from = Number($('cftr-measure-a').value), to = Number($('cftr-measure-b').value), idx = currentIndex();
+      const out = $('cftr-measure-out'), from = Number($('cftr-measure-a').value), to = Number($('cftr-measure-b').value), st = currentSt(), at = placedMap(st);
       const ok = (n) => Number.isInteger(n) && n >= 1 && n <= length;
       measured = null;
       api.setLayer('measure', false);
       if (!ok(from) || !ok(to)) { out.textContent = 'Please enter two whole numbers from 1 to ' + length + '.'; return; }
-      const missing = [from, to].filter(n => !placed[idx].has(n));
-      if (missing.length) { out.textContent = 'Not measurable in ' + allIds[idx] + ': residue ' + missing.join(' and ') + ' ' + (missing.length > 1 ? 'are' : 'is') + ' not placed in this model.'; return; }
-      const a = placed[idx].get(from), b = placed[idx].get(to), d = Math.hypot(a[0] - b[0], a[1] - b[1], a[2] - b[2]);
-      measured = { idx, pts: [a, b], d };
+      const missing = [from, to].filter(n => !at.has(n));
+      if (missing.length) { out.textContent = 'Not measurable in ' + st.id + ': residue ' + missing.join(' and ') + ' ' + (missing.length > 1 ? 'are' : 'is') + ' not placed in this model.'; return; }
+      const a = at.get(from), b = at.get(to), d = Math.hypot(a[0] - b[0], a[1] - b[1], a[2] - b[2]);
+      measured = { id: st.id, pts: [a, b], d };
       api.setLayer('measure', true, measureLayer);
-      out.textContent = allIds[idx] + ': residue ' + from + ' to residue ' + to + ' is ' + d.toFixed(1) + ' Å, alpha carbon to alpha carbon, in this model. Positions are stored to 0.1 Å. This is not a contact or a bond.';
+      out.textContent = st.id + ': residue ' + from + ' to residue ' + to + ' is ' + d.toFixed(1) + ' Å, alpha carbon to alpha carbon, in this model. Positions are stored to 0.1 Å. This is not a contact or a bond.';
     });
     api.onChange(() => { /* keep the line only for the structure it was measured in */ });
   }
@@ -163,14 +177,20 @@ if (api) {
   const singleVariants = u.variants.filter(v => v.start === v.end);
   const spanningVariants = u.variants.filter(v => v.start !== v.end);
   const variantPositions = [...new Set(singleVariants.map(v => v.start))].sort((a, b) => a - b);
-  const variantMarkers = data.structures.map((st, i) => variantPositions.filter(n => placed[i].has(n)).map(n => ({ pos: placed[i].get(n), size: 9, colour: VARIANT_COLOUR, mode: 0, alpha: 0.9 })));
-  const variantLayer = (st, idx) => variantMarkers[idx];
+  const variantMarkersCache = new Map();
+  const variantLayer = (st) => {
+    if (!variantMarkersCache.has(st.id)) {
+      const at = placedMap(st);
+      variantMarkersCache.set(st.id, variantPositions.filter(n => at.has(n)).map(n => ({ pos: at.get(n), size: 9, colour: VARIANT_COLOUR, mode: 0, alpha: 0.9 })));
+    }
+    return variantMarkersCache.get(st.id);
+  };
   function variantSummary() {
     const box = $('cftr-variant-summary');
     if (!box) return;
-    const idx = currentIndex(), here = variantPositions.filter(n => placed[idx].has(n)).length;
+    const st = currentSt(), at = placedMap(st), here = variantPositions.filter(n => at.has(n)).length;
     box.textContent = u.variants.length + ' UniProt entries: ' + singleVariants.length + ' at a single residue (' + variantPositions.length + ' different positions) and ' + spanningVariants.length
-      + ' spanning several residues, which are not drawn (look the residues up to see them). ' + allIds[idx] + ' places ' + here + ' of the ' + variantPositions.length + ' single-residue positions; the other '
+      + ' spanning several residues, which are not drawn (look the residues up to see them). ' + st.id + ' places ' + here + ' of the ' + variantPositions.length + ' single-residue positions; the other '
       + (variantPositions.length - here) + ' are not placed in it, so nothing is drawn for them.';
   }
   function setVariants(on) {
@@ -227,8 +247,8 @@ if (api) {
     catch (e) { say('Copying was not allowed here. The address bar holds the link to this view.'); }
   });
   on_($('cftr-export-csv'), 'click', () => {
-    const idx = currentIndex(), st = data.structures[idx], rows = ['structure,residue,amino_acid,x_angstrom,y_angstrom,z_angstrom,uniprot_part,uniprot_topology'];
-    for (const [n, p] of [...placed[idx].entries()].sort((a, b) => a[0] - b[0])) {
+    const st = currentSt(), at = placedMap(st), rows = ['structure,residue,amino_acid,x_angstrom,y_angstrom,z_angstrom,uniprot_part,uniprot_topology'];
+    for (const [n, p] of [...at.entries()].sort((a, b) => a[0] - b[0])) {
       const part = data.domains.filter(d => d.type === 'Domain' && n >= d.start && n <= d.end).map(d => d.name)[0] || '';
       rows.push([st.id, n, u.sequence[n - 1], p[0], p[1], p[2], '"' + part + '"', topologyAt(n).kind].join(','));
     }

@@ -81,6 +81,7 @@ Tests that can never fail prove nothing, so the guards are also checked by break
 | --- | --- |
 | `web/index.html` | The standalone page: viewer, guided look, research tools, tables, provenance, limits |
 | `web/cftr-viewer.js` | The viewer, raw WebGL2, no library and no network call; exports a small API the tools use |
+| `web/cftr-loader.js` | Same-origin lazy loader for `data/cftr/*.json` and `cftr-meta.json`, curated 9-entry metadata card, and opt-in Film palette (v3) toggle |
 | `web/cftr-research.js` | The research tools |
 | `web/cftr-data.js` | Generated data: alpha-carbon traces, UniProt annotations, each file's declared differences |
 | `web/cftr-model.css`, `web/cftr-tokens.css` | Styles; the second defines the color tokens for the standalone page |

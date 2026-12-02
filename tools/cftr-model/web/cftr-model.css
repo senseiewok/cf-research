@@ -102,4 +102,11 @@
 .sw-grey { background: #8c99a8; }
 .sw-grey.is-dotted { background: transparent; border-top: 2px dotted #8c99a8; }
 .sw-band { background: #c9d1dc; }
-.cftr-legend[hidden] { display: none; }
+.cftr-legend[hidden], .cftr-card[hidden] { display: none; }
+.cftr-card { padding: 0.85rem 1rem; border: 1px solid var(--border-glass); border-radius: 8px; background: var(--bg-glass); font-size: 0.86rem; line-height: 1.45; }
+.cftr-card-title { margin: 0 0 0.4rem; font-family: var(--font-mono); font-size: 0.82rem; color: var(--neon-cyan); }
+.cftr-card-list, .cftr-card-caveats { margin: 0.35rem 0 0.5rem; padding-left: 1.15rem; }
+.cftr-card-list li, .cftr-card-caveats li { margin-bottom: 0.2rem; }
+.cftr-card-caveats { color: var(--ink-secondary); font-size: 0.8rem; }
+.cftr-card a { color: var(--neon-cyan); text-decoration: underline; text-underline-offset: 2px; }
+.cftr-card-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem; margin-top: 0.5rem; }

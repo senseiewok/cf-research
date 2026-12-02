@@ -22,7 +22,19 @@ const api = await ready;
 const root = $('cftr-viewer');
 if (api && root) {
   const { data, length } = api, seq = data.uniprot.sequence;
-  const placed = data.structures.map(st => { const m = new Map(); for (const g of st.segments) for (let i = 0; i < g.xyz.length / 3; i++) m.set(g.start + i, g.xyz.slice(3 * i, 3 * i + 3)); return m; });
+  const placedCache = new Map();
+  const currentSt = () => (api.structureData ? api.structureData(api.state().structure) : null) || data.structures.find(s => s.id === api.state().structure);
+  const placedMap = (st) => {
+    if (!st) return new Map();
+    if (st.at) return st.at;
+    if (api.placedFor) { const at = api.placedFor(st.id); if (at) return at; }
+    if (!placedCache.has(st.id)) {
+      const m = new Map();
+      for (const g of st.segments) for (let i = 0; i < g.xyz.length / 3; i++) m.set(g.start + i, g.xyz.slice(3 * i, 3 * i + 3));
+      placedCache.set(st.id, m);
+    }
+    return placedCache.get(st.id);
+  };
   const view = (v) => api.setView({ ...v, phi: v.phi === undefined ? undefined : Math.max(0.2, Math.min(Math.PI - 0.2, v.phi)) });
 
   // ---- the panel (a bottom sheet below 62rem, opened by the Controls button), touch gestures on the picture and the walk by touch: cftr-controls.js
@@ -42,14 +54,16 @@ if (api && root) {
   const li = (t) => { const e = document.createElement('li'); e.textContent = t; return e; };
   function render() {
     if (!shown) return;
-    const { start, end } = shown, idx = data.structures.findIndex(s => s.id === api.state().structure), st = data.structures[idx];
+    const st = currentSt();
+    if (!st) return;
+    const { start, end } = shown, at = placedMap(st);
     const ns = []; for (let n = start; n <= end; n++) ns.push(n);
     const h = document.createElement('h4');
     h.textContent = (start === end ? 'Residue ' + start : 'Residues ' + start + ' to ' + end) + ' · ' + ns.map(n => aa(seq[n - 1])).join(', ');
     const ul = document.createElement('ul');
     ul.append(li('In the UniProt reference sequence: ' + ns.map(n => seq[n - 1] + ' at ' + n).join(', ') + '.'));
     ul.append(li('Part: ' + [...new Set(ns.map(partOf))].join('; ') + '.'));
-    ul.append(li(st.id + ', the structure shown: ' + ns.map(n => n + (placed[idx].has(n) ? ' is placed' : ' is not placed')).join(', ') + '.'));
+    ul.append(li(st.id + ', the structure shown: ' + ns.map(n => n + (at.has(n) ? ' is placed' : ' is not placed')).join(', ') + '.'));
     if (end > start) ul.append(li('The marker is on ' + start + ', the first of them.'));
     out.replaceChildren(h, ul);
     shownIn = st.id;
@@ -66,9 +80,9 @@ if (api && root) {
     shown = r;
     api.setWalk(r.start);
     if (api.state().playing) $('cftr-play')?.click();
-    const idx = data.structures.findIndex(s => s.id === api.state().structure);
+    const at = placedMap(currentSt());
     let p = null;
-    for (let k = 0; !p && k < 60; k++) p = placed[idx].get(r.start - k) || placed[idx].get(r.start + k);
+    for (let k = 0; !p && k < 60; k++) p = at.get(r.start - k) || at.get(r.start + k);
     if (p) view({ theta: Math.atan2(p[1], p[0]), phi: Math.acos(p[2] / (Math.hypot(...p) || 1)) });
     render();
     return r;
