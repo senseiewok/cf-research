@@ -1,81 +1,104 @@
 {
   "film": "space-between-breath-and-gene",
-  "stage": "stage-0-concept-draft",
+  "stage": "stage-1-council-approved",
   "target_resolution": "3840x2160",
   "lines": [
     {
       "id": "L01",
+      "shot": 1,
       "t_approx_s": 2.0,
+      "pause_after_s": 1.4,
       "status": "non-factual",
       "text": "Room for an ordinary breath begins at a tiny salt doorway in the lung, and sometimes the instruction stops before that doorway is built."
     },
     {
       "id": "L02",
-      "t_approx_s": 13.0,
+      "shot": 1,
+      "t_approx_s": 11.5,
+      "pause_after_s": 2.0,
       "status": "sourced",
       "source": "rcsb-pdb-5uak; rcsb-pdb-8eiq; rcsb-pdb-9dw9",
-      "text": "These pale shapes are measured cryo electron maps of the human salt channel, frozen in single experimental snapshots."
+      "text": "Our warm amber guide glides past an ice blue drawn membrane to pale cryo electron maps of the human salt channel, shown as separate frozen snapshots cut side by side, never one continuous movie."
     },
     {
       "id": "L03",
+      "shot": 2,
       "t_approx_s": 25.0,
+      "pause_after_s": 2.0,
       "status": "describes-film",
       "text": "When a genetic signal stops early, the cell cannot finish building that doorway, so a small molecule has no finished door to hold steady."
     },
     {
       "id": "L04",
-      "t_approx_s": 40.0,
+      "shot": 3,
+      "t_approx_s": 44.0,
+      "pause_after_s": 1.6,
       "status": "sourced",
       "source": "doi:10.1126/science.1223012; doi:10.1016/j.addr.2015.09.012",
       "text": "To bring a fresh instruction to the airway, anything inhaled must first cross a thick tangled web of mucus resting over flattened hairlike cilia."
     },
     {
       "id": "L05",
-      "t_approx_s": 56.0,
+      "shot": 3,
+      "t_approx_s": 58.0,
+      "pause_after_s": 2.0,
       "status": "describes-film",
       "text": "We have drawn this translucent web to show the scale of the barrier; its strands are not a measured atomic structure."
     },
     {
       "id": "L06",
-      "t_approx_s": 72.0,
+      "shot": 4,
+      "t_approx_s": 76.5,
+      "pause_after_s": 1.4,
       "status": "describes-film",
       "text": "Watch two copper scale beads, not real medicines, move along paths from our checked transport calculation."
     },
     {
       "id": "L07",
-      "t_approx_s": 84.0,
-      "status": "sourced",
-      "source": "doi:10.1073/pnas.0608611104; doi:10.1016/j.addr.2015.09.012",
-      "text": "A smaller bead with a neutral coat slips through open gaps, while a larger bead catches on the strands and stops."
+      "shot": 4,
+      "t_approx_s": 85.0,
+      "pause_after_s": 3.0,
+      "status": "describes-film",
+      "text": "In this simulation, two neutral coated beads differ only in size; the smaller bead slips through open gaps while the larger bead catches on the strands and stops."
     },
     {
       "id": "L08",
-      "t_approx_s": 96.0,
+      "shot": 4,
+      "t_approx_s": 96.5,
+      "pause_after_s": 2.0,
       "status": "sourced",
       "source": "doi:10.1126/science.1223012",
       "text": "Below the mucus, tight seals between airway cells still guard the deeper basal stem cells that renew the lining."
     },
     {
       "id": "L09",
-      "t_approx_s": 110.0,
+      "shot": 5,
+      "t_approx_s": 108.5,
+      "pause_after_s": 1.5,
       "status": "describes-film",
       "text": "Now we peel away every invented tint, every glowing guide, and every drawn strand, leaving only the measured channel shape."
     },
     {
       "id": "L10",
-      "t_approx_s": 122.0,
+      "shot": 5,
+      "t_approx_s": 119.0,
+      "pause_after_s": 2.0,
       "status": "describes-film",
-      "text": "One honest note: only the pale channel shapes come from published structural files; the colors, the mucus strands, the cilia, and the beads are our drawings."
+      "text": "One honest note: only the pale channel shapes come from published structural files; the colors, our warm amber guide light, the drawn membrane, the mucus strands, the flattened cilia, the cell seals, the basal cell, and the copper comparison beads are our drawings."
     },
     {
       "id": "L11",
-      "t_approx_s": 135.0,
+      "shot": 6,
+      "t_approx_s": 136.5,
+      "pause_after_s": 1.4,
       "status": "belief",
       "text": "We believe artificial intelligence can help researchers check hard barriers faster in the search for a cure."
     },
     {
       "id": "L12",
+      "shot": 6,
       "t_approx_s": 144.0,
+      "pause_after_s": 1.5,
       "status": "non-factual",
       "text": "We cannot promise a cure. Everything shown here is open research for people to inspect and test."
     }
