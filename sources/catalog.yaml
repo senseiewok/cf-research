@@ -1160,7 +1160,7 @@ sources:
     kind: protein_structure
     access: fetch
     robots: allow
-    robots_checked: 2026-11-29
+    robots_checked: 2026-12-21
     landing_page: https://www.rcsb.org/structure/9DW9
     url: https://files.rcsb.org/download/9DW9.cif.gz
     filename: 9DW9.cif.gz
@@ -1168,9 +1168,11 @@ sources:
     redistribute: true
     claim_label: verified
     notes: >-
-      Cryo-EM, 2.8 angstrom, released 2024-11-13; paper: Fiedorczuk, Iordanov, Mihalyi, Szollosi, Csanady & Chen, The structures of protein kinase A in complex with CFTR: Mechanisms of phosphorylation and noncanonical activation, Proc. Natl. Acad. Sci. U.S.A. 2024, DOI 10.1073/pnas.2409049121 (PMC11573500; already verified PASS in sources/cite-check-ledger.jsonl). Verified archive digest in films/measured-shapes-cftr/provenance.json (fetched 2026-11-29, 333355 bytes, SHA-256 29200610764a888e88ee423051f0dcf8597211607d3ebb727e21b3dbe7d61627).
-      Chain A isolation note: Chain A is phosphorylated wild-type-508 human CFTR carrying the engineered E1371Q substitution; isolate Chain A from the co-resolved bovine cAMP-dependent protein kinase catalytic subunit alpha (Bos taurus PKA-C) before rendering or coordinate comparisons. Authors describe 9DW9 as channel-open, while an eLife reviewed preprint (105722) debates whether NBD-dimerized structures remain closed at the bottleneck; film and page copy must say "its authors describe it as open", never "the open gate".
-      Licence read on the RCSB policy page (terms_url): wwPDB makes data files in the PDB archive available under CC0 1.0 Universal and encourages crediting original authors and citing the entry. files.rcsb.org has no robots.txt (404) and supports scripted single-file downloads; do not use data.rcsb.org/rest.
+      Cryo-EM, 2.8 angstrom (FSC 0.143 cut-off), deposited 2024-10-08, released 2024-11-13; paper: The structures of protein kinase A in complex with CFTR: Mechanisms of phosphorylation and noncatalytic activation, PNAS 2024, DOI 10.1073/pnas.2409049121, PubMed 39495916 (PMC11573500; already verified PASS in sources/cite-check-ledger.jsonl).
+      Header read directly from files.rcsb.org/download/9DW9.cif.gz on 2026-12-21 (333355 bytes, sha256 29200610764a888e88ee423051f0dcf8597211607d3ebb727e21b3dbe7d61627).
+      Contains TWO polymer entities: Entity 1 (Chain A) is Homo sapiens CFTR carrying the non-patient engineered mutation E1371Q; Entity 2 (Chain G) is Bos taurus cAMP-dependent protein kinase catalytic subunit alpha (Bos taurus PKA-C).
+      Any human CFTR model or 4K film render MUST isolate Chain A so bovine PKA-C is never rendered as part of human CFTR, and MUST disclose the E1371Q engineered mutation (and never describe 9DW9 as a wild-type misfolded or open-doorway patient channel). Authors describe 9DW9 as channel-open, while an eLife reviewed preprint (105722) debates whether NBD-dimerized structures remain closed at the bottleneck; film and page copy must say "its authors describe it as open", never "the open gate".
+      Licence: wwPDB policy makes PDB archive data files available under CC0 1.0 Universal (terms_url); files.rcsb.org allows scripted single-file download. Do not use data.rcsb.org/rest (disallowed by robots.txt).
 
   - id: uniprot-p13569
     title: UniProt entry P13569 (CFTR_HUMAN), JSON record
