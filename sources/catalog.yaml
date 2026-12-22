@@ -1154,6 +1154,24 @@ sources:
       scripted downloads; fetch one file at a time. Do not use data.rcsb.org/rest: its robots.txt (read 2026-10-05) disallows /rest for all crawlers, so the
       metadata is read from the file header instead. Read by tools/cftr-model/build_traces.py: chain A, model 1, the alpha-carbon atoms, and the header fields.
 
+  - id: rcsb-pdb-9dw9
+    title: RCSB PDB entry 9DW9, Phosphorylated (E1371Q)CFTR in complex with PKA-C (structure file, mmCIF)
+    publisher: RCSB Protein Data Bank (wwPDB)
+    kind: protein_structure
+    access: fetch
+    robots: allow
+    robots_checked: 2026-11-29
+    landing_page: https://www.rcsb.org/structure/9DW9
+    url: https://files.rcsb.org/download/9DW9.cif.gz
+    filename: 9DW9.cif.gz
+    terms_url: https://www.rcsb.org/pages/policies
+    redistribute: true
+    claim_label: verified
+    notes: >-
+      Cryo-EM, 2.8 angstrom, released 2024-11-13; paper: Fiedorczuk, Iordanov, Mihalyi, Szollosi, Csanady & Chen, The structures of protein kinase A in complex with CFTR: Mechanisms of phosphorylation and noncanonical activation, Proc. Natl. Acad. Sci. U.S.A. 2024, DOI 10.1073/pnas.2409049121 (PMC11573500; already verified PASS in sources/cite-check-ledger.jsonl). Verified archive digest in films/measured-shapes-cftr/provenance.json (fetched 2026-11-29, 333355 bytes, SHA-256 29200610764a888e88ee423051f0dcf8597211607d3ebb727e21b3dbe7d61627).
+      Chain A isolation note: Chain A is phosphorylated wild-type-508 human CFTR carrying the engineered E1371Q substitution; isolate Chain A from the co-resolved bovine cAMP-dependent protein kinase catalytic subunit alpha (Bos taurus PKA-C) before rendering or coordinate comparisons. Authors describe 9DW9 as channel-open, while an eLife reviewed preprint (105722) debates whether NBD-dimerized structures remain closed at the bottleneck; film and page copy must say "its authors describe it as open", never "the open gate".
+      Licence read on the RCSB policy page (terms_url): wwPDB makes data files in the PDB archive available under CC0 1.0 Universal and encourages crediting original authors and citing the entry. files.rcsb.org has no robots.txt (404) and supports scripted single-file downloads; do not use data.rcsb.org/rest.
+
   - id: uniprot-p13569
     title: UniProt entry P13569 (CFTR_HUMAN), JSON record
     publisher: UniProt Consortium
