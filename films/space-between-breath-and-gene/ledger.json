@@ -1,0 +1,163 @@
+{
+  "schema_version": 1,
+  "work": "Stage 0 grounding package for 'The Space Between the Breath and the Gene': PDB 9DW9 admission (Chain A isolated from bovine PKA-C), deterministic SHA-256 mucus-diffusion Pareto JSON, and verbatim public registry constraint markers (NCT05668741, NCT06515002). Model transport values stay kind='model_value' and headline=false.",
+  "done_file": "done.md",
+  "done_sha256": "2aa7d0c0e6580ff83ebfd6d1257f69e3f7bb4d26ee73ef7a4f72561807bef95d",
+  "failure_log": "failures.jsonl",
+  "artifact_sha256": {
+    "mucus_diffusion_pareto.json": "625b5aaa3f098db9c67c93b299da7eb1e361afe9a328b15156fd737e6f4ff7cf"
+  },
+  "claims": [
+    {
+      "id": "pdb-9dw9-structure-anchor",
+      "statement": "RCSB PDB entry 9DW9 (2.8 A cryo-EM, released 2024-11-13, SHA-256 29200610764a888e88ee423051f0dcf8597211607d3ebb727e21b3dbe7d61627) resolves phosphorylated human E1371Q CFTR (Chain A, wild-type at residue 508) in complex with bovine PKA catalytic subunit alpha (Bos taurus PKA-C); its authors describe it as channel-open, while an eLife reviewed preprint (105722) debates whether NBD-dimerized structures remain closed at the bottleneck.",
+      "kind": "measured",
+      "origin": "external",
+      "attributed_to": "Fiedorczuk, Iordanov, Mihalyi, Szollosi, Csanady and Chen, PNAS 2024",
+      "source": "10.1073/pnas.2409049121",
+      "standing": "open",
+      "checks": [
+        {
+          "type": "peer_review",
+          "ref": "10.1073/pnas.2409049121"
+        },
+        {
+          "type": "source_quote",
+          "ref": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11573500/"
+        }
+      ],
+      "headline": false,
+      "checked_on": "2026-12-21"
+    },
+    {
+      "id": "amsden-1999-obstruction",
+      "statement": "Amsden (1999) formulated an obstruction-scaling exponential D_eff / D_0 = exp(-pi * ((r_p + r_f) / (xi + 2 * r_f))^2) for solute diffusion in homogeneous hydrogels; the separate rigid-throat cutoff c_pore = xi - d_p > 0 used alongside it in this package is a lab modeling choice and is not in Amsden (1999).",
+      "kind": "measured",
+      "origin": "external",
+      "attributed_to": "Amsden, Macromolecules 1999",
+      "source": "10.1021/ma980922a",
+      "standing": "open",
+      "checks": [
+        {
+          "type": "peer_review",
+          "ref": "10.1021/ma980922a"
+        }
+      ],
+      "headline": false,
+      "checked_on": "2026-12-21"
+    },
+    {
+      "id": "button-2012-brush-context",
+      "statement": "Button et al. (2012) described a periciliary polymer brush that separates the mucus layer from airway epithelia; this study supplies physical context only, and the three mesh spacings xi_nm in {80, 110, 160} nm in mucus_diffusion_pareto.json remain explicitly tagged as assumed model inputs.",
+      "kind": "measured",
+      "origin": "external",
+      "attributed_to": "Button et al., Science 2012",
+      "source": "10.1126/science.1223012",
+      "standing": "open",
+      "checks": [
+        {
+          "type": "peer_review",
+          "ref": "10.1126/science.1223012"
+        }
+      ],
+      "headline": false,
+      "checked_on": "2026-12-21"
+    },
+    {
+      "id": "nct05668741-public-registry",
+      "statement": "ClinicalTrials.gov lists NCT05668741 (Vertex Pharmaceuticals Incorporated, Phase 1/2 study of inhaled nebulized VX-522 mRNA therapy in CF) with overall status COMPLETED (2023-02-27 to 2026-09-09) in tools/trial_atlas/snapshot.json; exact formulation diameter, zeta potential, and clinical outcomes are not stated on ClinicalTrials.gov and are not mapped onto model coordinates.",
+      "kind": "measured",
+      "origin": "external",
+      "attributed_to": "ClinicalTrials.gov (U.S. National Library of Medicine) / Vertex Pharmaceuticals Incorporated",
+      "source": "https://clinicaltrials.gov/study/NCT05668741",
+      "standing": "open",
+      "checks": [
+        {
+          "type": "source_quote",
+          "ref": "https://clinicaltrials.gov/study/NCT05668741"
+        },
+        {
+          "type": "own_script",
+          "ref": "audit_pareto_frontier.py"
+        }
+      ],
+      "headline": false,
+      "checked_on": "2026-12-21"
+    },
+    {
+      "id": "nct06515002-public-registry",
+      "statement": "ClinicalTrials.gov lists NCT06515002 (Boehringer Ingelheim, Phase 1/2 Lenticlair 1 study of inhaled lentiviral vector BI 3720931 in CF) with overall status TERMINATED (why_stopped: Sponsor decision; 2024-11-04 to 2026-02-03) in tools/trial_atlas/snapshot.json; exact formulation diameter, zeta potential, and clinical outcomes are not stated on ClinicalTrials.gov and are not mapped onto model coordinates.",
+      "kind": "measured",
+      "origin": "external",
+      "attributed_to": "ClinicalTrials.gov (U.S. National Library of Medicine) / Boehringer Ingelheim",
+      "source": "https://clinicaltrials.gov/study/NCT06515002",
+      "standing": "open",
+      "checks": [
+        {
+          "type": "source_quote",
+          "ref": "https://clinicaltrials.gov/study/NCT06515002"
+        },
+        {
+          "type": "own_script",
+          "ref": "audit_pareto_frontier.py"
+        }
+      ],
+      "headline": false,
+      "checked_on": "2026-12-21"
+    },
+    {
+      "id": "pareto-frontier-reproducible-count",
+      "statement": "Across the fixed 2,268-point deterministic transport grid (18 diameters x 7 |zeta| values x 6 shear levels x 3 assumed mesh spacings xi in {80, 110, 160} nm), exactly 156 rigid-throat-admissible design points lie on the pairwise non-dominated Pareto frontiers (30 at xi=80 nm, 48 at xi=110 nm, 78 at xi=160 nm), serialized in mucus_diffusion_pareto.json with reproducible SHA-256 625b5aaa3f098db9c67c93b299da7eb1e361afe9a328b15156fd737e6f4ff7cf.",
+      "kind": "constructed",
+      "origin": "lab",
+      "standing": "open",
+      "checks": [
+        {
+          "type": "own_script",
+          "ref": "build_pareto_frontier.py"
+        },
+        {
+          "type": "exact_certificate",
+          "ref": "mucus_diffusion_pareto.sha256",
+          "checker": "audit_pareto_frontier.py"
+        }
+      ],
+      "methods": [
+        {
+          "name": "primary floating-point builder",
+          "script": "build_pareto_frontier.py",
+          "difference": "evaluates the 2,268-point sweep in binary IEEE-754 float arithmetic and computes pairwise Pareto dominance to write canonical JSON",
+          "value": 156
+        },
+        {
+          "name": "zero-shared-import Decimal auditor",
+          "script": "audit_pareto_frontier.py",
+          "difference": "imports nothing from build_pareto_frontier.py, recomputes exact geometry ratios in decimal.Decimal, verifies monotonicity positive controls and pairwise non-dominance independently, and verifies SHA-256",
+          "value": 156
+        }
+      ],
+      "tolerance": 0,
+      "headline": true,
+      "checked_on": "2026-12-21"
+    },
+    {
+      "id": "mucus-pareto-transport-model",
+      "statement": "Under the assumed illustrative steric, electrostatic, and capillary-shear equations in mucus_diffusion_pareto.json, increasing particle diameter trades higher normalized internal payload volume capacity against lower net mucus-and-shear transmission, while neutral surface shielding (|zeta| = 0 mV) dominates non-zero |zeta| at every diameter; these are illustrative model outputs, not measured clinical delivery efficiencies.",
+      "kind": "model_value",
+      "origin": "lab",
+      "standing": "open",
+      "checks": [
+        {
+          "type": "own_script",
+          "ref": "build_pareto_frontier.py"
+        },
+        {
+          "type": "own_script",
+          "ref": "audit_pareto_frontier.py"
+        }
+      ],
+      "headline": false,
+      "checked_on": "2026-12-21"
+    }
+  ]
+}
