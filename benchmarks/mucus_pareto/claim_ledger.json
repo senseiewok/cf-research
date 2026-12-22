@@ -1,0 +1,141 @@
+{
+  "schema_version": 1,
+  "work": "T-0975 Coupled Airway Mucus Barrier & Vibrating-Mesh Shear Pareto Frontier (cf-research)",
+  "done_file": "done.md",
+  "done_sha256": "f7860a619a5192da345829a95e5b1e4fcedce3f3f16a8c9c2d5bad22af5aba8f",
+  "failure_log": "failures.jsonl",
+  "claims": [
+    {
+      "id": "c1-feasible-count",
+      "statement": "Across the pre-registered 924-point coupled mucus-and-shear grid, exactly 206 design points satisfy the feasibility predicate (steric_blocked == false, transit_time_s <= 900 s, post_diameter_nm < pore_diameter_nm), ruling out 718 points (77.7%) before considering cellular uptake or in-vivo clearance.",
+      "kind": "constructed",
+      "origin": "lab",
+      "standing": "open",
+      "checks": [
+        {
+          "type": "own_script",
+          "ref": "../../tools/discovery/delivery_barrier_pareto.py"
+        },
+        {
+          "type": "independent_reproduction",
+          "ref": "independent_pareto_audit.py",
+          "independent_of": "other code: re-derives every shear, Flory, Renkin, electrostatic, and Stokes-Einstein equation from raw constants with zero shared imports from tools/discovery/"
+        }
+      ],
+      "methods": [
+        {
+          "name": "canonical_composed_kernels",
+          "script": "../../tools/discovery/delivery_barrier_pareto.py",
+          "difference": "Imports and composes existing MrnaLnpNebulizerShearStabilityModel and evaluate_mucus_barrier packets with O(N log N) sorted Pareto sweep.",
+          "value": 206
+        },
+        {
+          "name": "independent_scratch_audit",
+          "script": "independent_pareto_audit.py",
+          "difference": "Zero shared solver imports; independently re-derives all physical formulas and evaluates feasibility plus O(N^2) brute-force dominance.",
+          "value": 206
+        }
+      ],
+      "tolerance": 0,
+      "headline": true,
+      "checked_on": "2026-12-21"
+    },
+    {
+      "id": "c2-pareto-collapse",
+      "statement": "Under the pre-registered two-objective pair (mucus_crossing_margin, respirable_intact_yield), the exact non-dominated global Pareto frontier contains 5 tied boundary points at initial_diameter_nm=40, peg_density=0.28 chains/nm^2, pore_diameter_nm=220 nm (margin=9.049657, yield=0.792364), demonstrating co-monotonic collapse when payload-volume and PEG-uptake penalties are omitted.",
+      "kind": "constructed",
+      "origin": "lab",
+      "standing": "open",
+      "checks": [
+        {
+          "type": "own_script",
+          "ref": "../../tools/discovery/delivery_barrier_pareto.py"
+        },
+        {
+          "type": "independent_reproduction",
+          "ref": "independent_pareto_audit.py",
+          "independent_of": "other code: independent O(N^2) brute-force Pareto non-dominance check with zero shared imports"
+        }
+      ],
+      "methods": [
+        {
+          "name": "sorted_sweep_pareto",
+          "script": "../../tools/discovery/delivery_barrier_pareto.py",
+          "difference": "O(N log N) sorted-objective Pareto extraction over composed existing kernels.",
+          "value": 5
+        },
+        {
+          "name": "brute_force_pareto",
+          "script": "independent_pareto_audit.py",
+          "difference": "O(N^2) pairwise dominance test over independently re-derived equations.",
+          "value": 5
+        }
+      ],
+      "tolerance": 0,
+      "headline": true,
+      "checked_on": "2026-12-21"
+    },
+    {
+      "id": "c3-shear-aggregation-trap",
+      "statement": "In the coupled biophysical model, 91 of the 924 grid points begin smaller than the mucus pore diameter (initial_diameter_nm < pore_diameter_nm) yet coarsen under vibrating-mesh shear to post_diameter_nm >= pore_diameter_nm and become sterically trapped (SHEAR_AGGREGATED_ABOVE_PORE).",
+      "kind": "model_value",
+      "origin": "lab",
+      "standing": "open",
+      "checks": [
+        {
+          "type": "own_script",
+          "ref": "../../tools/discovery/delivery_barrier_pareto.py"
+        },
+        {
+          "type": "independent_reproduction",
+          "ref": "independent_pareto_audit.py",
+          "independent_of": "other code: independently recomputed post-nebulization diameter across all 924 points (max relative error 3.256e-12)"
+        }
+      ],
+      "headline": false,
+      "checked_on": "2026-12-21"
+    },
+    {
+      "id": "c4-pdb-9dw9-chains",
+      "statement": "RCSB PDB entry 9DW9 (Cryo-EM, 2.8 angstrom, deposited 2024-10-08, DOI 10.1073/pnas.2409049121, PMID 39495916) contains two polymer entities: Entity 1 (Chain A) is Homo sapiens CFTR carrying engineered mutation E1371Q, and Entity 2 (Chain G) is Bos taurus PKA-C; human CFTR renderings must isolate Chain A.",
+      "kind": "measured",
+      "origin": "external",
+      "attributed_to": "RCSB Protein Data Bank (wwPDB) / PNAS 2024 authors of PDB 9DW9",
+      "source": "https://files.rcsb.org/download/9DW9.cif.gz",
+      "standing": "open",
+      "checks": [
+        {
+          "type": "source_quote",
+          "ref": "https://files.rcsb.org/download/9DW9.cif.gz"
+        },
+        {
+          "type": "peer_review",
+          "ref": "doi:10.1073/pnas.2409049121"
+        }
+      ],
+      "headline": true,
+      "checked_on": "2026-12-21"
+    },
+    {
+      "id": "c5-nct-public-markers",
+      "statement": "ClinicalTrials.gov API v2 checked 2026-12-21 records NCT05668741 (VX-522 Phase 1/2) as overallStatus='COMPLETED' with whyStopped=null and actual enrollment=26 (completionDate 2026-09-09), and NCT06515002 (BI 3720931 / Lenticlair 1 Phase 1/2) as overallStatus='TERMINATED' with whyStopped='Sponsor decision' and actual enrollment=5 (completionDate 2026-02-03).",
+      "kind": "measured",
+      "origin": "external",
+      "attributed_to": "ClinicalTrials.gov (U.S. National Library of Medicine, API v2)",
+      "source": "https://clinicaltrials.gov/study/NCT05668741",
+      "standing": "open",
+      "checks": [
+        {
+          "type": "source_quote",
+          "ref": "https://clinicaltrials.gov/study/NCT05668741"
+        },
+        {
+          "type": "source_quote",
+          "ref": "https://clinicaltrials.gov/study/NCT06515002"
+        }
+      ],
+      "headline": true,
+      "checked_on": "2026-12-21"
+    }
+  ]
+}
