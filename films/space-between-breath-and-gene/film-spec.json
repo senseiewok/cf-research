@@ -1,0 +1,33 @@
+{
+  "id": "space-between-breath-and-gene",
+  "mode": "motion",
+  "width": 3840,
+  "height": 2160,
+  "fps": 24,
+  "duration_s": 150.0,
+  "gates": {
+    "allowed_cuts": 7,
+    "max_color_drift": 75.0,
+    "max_frozen_frames": 72
+  },
+  "allowances": [
+    {
+      "gate": "allowed_cuts",
+      "value": 7,
+      "declared": "before",
+      "reason": "Five inter-shot transitions plus two designed intra-Shot-1 hard cuts between separate frozen cryo-EM snapshots (5UAK -> 8EIQ -> 9DW9 Chain A) with zero morphing."
+    },
+    {
+      "gate": "max_color_drift",
+      "value": 75.0,
+      "declared": "before",
+      "reason": "Shot 5 Coda Drain intentionally strips warm amber, copper, and ice-quartz tints down to neutral cool alabaster on deep slate navy."
+    },
+    {
+      "gate": "max_frozen_frames",
+      "value": 72,
+      "declared": "before",
+      "reason": "Shot 4 Honest Stall holds the arrested copper comparison bead during the 3.0 s a-cappella silence beat (72 frames at 24 fps) after L07."
+    }
+  ]
+}
