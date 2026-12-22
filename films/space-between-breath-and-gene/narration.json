@@ -1,0 +1,83 @@
+{
+  "film": "space-between-breath-and-gene",
+  "stage": "stage-0-concept-draft",
+  "target_resolution": "3840x2160",
+  "lines": [
+    {
+      "id": "L01",
+      "t_approx_s": 2.0,
+      "status": "non-factual",
+      "text": "Room for an ordinary breath begins at a tiny salt doorway in the lung, and sometimes the instruction stops before that doorway is built."
+    },
+    {
+      "id": "L02",
+      "t_approx_s": 13.0,
+      "status": "sourced",
+      "source": "rcsb-pdb-5uak; rcsb-pdb-8eiq; rcsb-pdb-9dw9",
+      "text": "These pale shapes are measured cryo electron maps of the human salt channel, frozen in single experimental snapshots."
+    },
+    {
+      "id": "L03",
+      "t_approx_s": 25.0,
+      "status": "describes-film",
+      "text": "When a genetic signal stops early, the cell cannot finish building that doorway, so a small molecule has no finished door to hold steady."
+    },
+    {
+      "id": "L04",
+      "t_approx_s": 40.0,
+      "status": "sourced",
+      "source": "doi:10.1126/science.1223012; doi:10.1016/j.addr.2015.09.012",
+      "text": "To bring a fresh instruction to the airway, anything inhaled must first cross a thick tangled web of mucus resting over flattened hairlike cilia."
+    },
+    {
+      "id": "L05",
+      "t_approx_s": 56.0,
+      "status": "describes-film",
+      "text": "We have drawn this translucent web to show the scale of the barrier; its strands are not a measured atomic structure."
+    },
+    {
+      "id": "L06",
+      "t_approx_s": 72.0,
+      "status": "describes-film",
+      "text": "Watch two copper scale beads, not real medicines, move along paths from our checked transport calculation."
+    },
+    {
+      "id": "L07",
+      "t_approx_s": 84.0,
+      "status": "sourced",
+      "source": "doi:10.1073/pnas.0608611104; doi:10.1016/j.addr.2015.09.012",
+      "text": "A smaller bead with a neutral coat slips through open gaps, while a larger bead catches on the strands and stops."
+    },
+    {
+      "id": "L08",
+      "t_approx_s": 96.0,
+      "status": "sourced",
+      "source": "doi:10.1126/science.1223012",
+      "text": "Below the mucus, tight seals between airway cells still guard the deeper basal stem cells that renew the lining."
+    },
+    {
+      "id": "L09",
+      "t_approx_s": 110.0,
+      "status": "describes-film",
+      "text": "Now we peel away every invented tint, every glowing guide, and every drawn strand, leaving only the measured channel shape."
+    },
+    {
+      "id": "L10",
+      "t_approx_s": 122.0,
+      "status": "describes-film",
+      "text": "One honest note: only the pale channel shapes come from published structural files; the colors, the mucus strands, the cilia, and the beads are our drawings."
+    },
+    {
+      "id": "L11",
+      "t_approx_s": 135.0,
+      "status": "belief",
+      "text": "We believe artificial intelligence can help researchers check hard barriers faster in the search for a cure."
+    },
+    {
+      "id": "L12",
+      "t_approx_s": 144.0,
+      "status": "non-factual",
+      "text": "We cannot promise a cure. Everything shown here is open research for people to inspect and test."
+    }
+  ]
+}

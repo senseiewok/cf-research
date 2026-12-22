@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "film": "space-between-breath-and-gene",
+  "rule": "Strictly one exclusive job per color across the entire film; zero illness tones.",
+  "colors": [
+    {
+      "name": "Cool Alabaster",
+      "hex": "#E6E9EE",
+      "exclusive_job": "Real cryo-EM geometry (CFTR: 5UAK, 8EIQ, 9DW9 Chain A only)",
+      "optical_rule": "Sharpest optical focus, crisp raking key light; guide light never touches it"
+    },
+    {
+      "name": "Deep Slate Navy",
+      "hex": "#101926",
+      "exclusive_job": "Open spatial void backdrop",
+      "optical_rule": "Calm neutral backdrop; oblique framing prevents circular eye or pupil readings"
+    },
+    {
+      "name": "Translucent Ice-Quartz",
+      "hex": "#AFC6D9",
+      "exclusive_job": "Drawn airway anatomy (membrane, MUC5B/MUC5AC mesh, flattened cilia, tight junctions, basal cell)",
+      "optical_rule": "Cited relative proportions; disease reads only through structure, never illness hues"
+    },
+    {
+      "name": "Warm Amber",
+      "hex": "#E8A855",
+      "exclusive_job": "Guide light only",
+      "optical_rule": "Constant screen size at every scale; soft glow, casts no shadow"
+    },
+    {
+      "name": "Burnished Copper",
+      "hex": "#C67B5C",
+      "exclusive_job": "Invented scale-comparison beads in transit (not a medicine)",
+      "optical_rule": "Passing vs stalled beads differ strictly by physical scale driven by T-0975 JSON"
+    }
+  ]
+}
