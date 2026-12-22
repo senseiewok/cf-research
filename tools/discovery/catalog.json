@@ -7,7 +7,7 @@
     "builders"
   ],
   "total_modules": 219,
-  "infrastructure_modules_count": 8,
+  "infrastructure_modules_count": 9,
   "test_suites_count": 287,
   "formal_proof_bridge_suites_count": 61,
   "persona_summary": {

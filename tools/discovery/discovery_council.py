@@ -168,6 +168,8 @@ INFRASTRUCTURE_MODULES = frozenset({
 
     "cftr_variant_to_delivery_deducer",
 
+    "delivery_barrier_pareto",
+
 })
 
 
