@@ -1,0 +1,331 @@
+{
+  "schema_version": 1,
+  "prediction_id": "PRED-0021",
+  "source_id": "lnp-atlas-seo-2025",
+  "source_attribution": "Seo, Song and Baek, LNP Atlas Database v1, Zenodo, https://doi.org/10.5281/zenodo.17243733, CC BY 4.0 (license: https://creativecommons.org/licenses/by/4.0/).",
+  "source_sha256": "624ba8424cc89855251ff20d8a3edf81f36e87a89b0f8c789c375860bbe83cb0",
+  "source_md5": "f77ec01fe88e16f558c09c41bcc10610",
+  "source_bytes": 1785032,
+  "dataset_totals": {
+    "total_rows": 1092,
+    "unique_paper_dois": 62,
+    "lung_mention_rows": 265,
+    "lung_mention_dois": 13,
+    "inhaled_airway_rows": 93,
+    "inhaled_airway_dois": 3,
+    "systemic_or_unstated_lung_rows": 172,
+    "pka_mentions_all_rows": 1,
+    "pka_mentions_lung_rows": 0
+  },
+  "pre_registered_gates": {
+    "min_inhaled_studies": 3,
+    "min_formulations_per_study": 5,
+    "inhaled_studies_with_size_and_zeta": 2,
+    "inhaled_studies_with_size_zeta_and_numeric_text": 1,
+    "inhaled_studies_with_pka": 0,
+    "inhaled_studies_fully_qualifying": 0
+  },
+  "outcome": "could_not_test",
+  "could_not_test_reasons": [
+    "Only 2/3 inhaled/nebulized studies supply both particle_size_nm_std and zeta_potential_mv_std (>=5 formulations).",
+    "Only 1/3 inhaled/nebulized studies have >= 5 rows with both physical inputs and per-formulation numeric bioactivity tokens (10.1038/s41551-021-00786-x (2/59 numeric-token rows, 8 unique bio strings); https://doi.org/10.1016/j.ijpharm.2023.123050 (0/22 numeric-token rows, 4 unique bio strings)).",
+    "0/13 lung studies (0 lung rows; 1/1092 database-wide) mention pKa for the pre-specified lipid-pKa-only baseline.",
+    "0/3 inhaled/nebulized studies meet all pre-registered completeness and single-unit harmonized lung-expression gates."
+  ],
+  "lung_study_feasibility_table": [
+    {
+      "paper_doi": "https://doi.org/10.1038/s41467-024-45422-9",
+      "n_rows": 97,
+      "route_class": "systemic_or_other",
+      "inhaled_route_tags": [],
+      "systemic_route_tags": [
+        "intravenous",
+        "iv"
+      ],
+      "n_with_size_nm": 96,
+      "n_with_zeta_mv": 96,
+      "n_with_both_size_and_zeta": 96,
+      "n_with_pka_mention": 0,
+      "n_with_numeric_bio_text": 97,
+      "unique_bioactivity_strings": 9,
+      "unit_tags_detected": [
+        "cre",
+        "gfp",
+        "mg/kg",
+        "tdtomato"
+      ],
+      "qualifies_for_heldout_ranking": false
+    },
+    {
+      "paper_doi": "10.1038/s41551-021-00786-x",
+      "n_rows": 59,
+      "route_class": "inhaled_airway",
+      "inhaled_route_tags": [
+        "inhalation",
+        "nebulization"
+      ],
+      "systemic_route_tags": [],
+      "n_with_size_nm": 56,
+      "n_with_zeta_mv": 0,
+      "n_with_both_size_and_zeta": 0,
+      "n_with_pka_mention": 0,
+      "n_with_numeric_bio_text": 2,
+      "unique_bioactivity_strings": 8,
+      "unit_tags_detected": [
+        "fold"
+      ],
+      "qualifies_for_heldout_ranking": false
+    },
+    {
+      "paper_doi": "https://doi.org/10.1016/j.ijpharm.2023.123050",
+      "n_rows": 22,
+      "route_class": "inhaled_airway",
+      "inhaled_route_tags": [
+        "nebulizer"
+      ],
+      "systemic_route_tags": [],
+      "n_with_size_nm": 21,
+      "n_with_zeta_mv": 21,
+      "n_with_both_size_and_zeta": 21,
+      "n_with_pka_mention": 0,
+      "n_with_numeric_bio_text": 0,
+      "unique_bioactivity_strings": 4,
+      "unit_tags_detected": [
+        "luciferase"
+      ],
+      "qualifies_for_heldout_ranking": false
+    },
+    {
+      "paper_doi": "10.1021/acsnano.8b03640",
+      "n_rows": 16,
+      "route_class": "systemic_or_other",
+      "inhaled_route_tags": [],
+      "systemic_route_tags": [
+        "intravenous",
+        "iv"
+      ],
+      "n_with_size_nm": 16,
+      "n_with_zeta_mv": 0,
+      "n_with_both_size_and_zeta": 0,
+      "n_with_pka_mention": 0,
+      "n_with_numeric_bio_text": 16,
+      "unique_bioactivity_strings": 1,
+      "unit_tags_detected": [
+        "mg/kg"
+      ],
+      "qualifies_for_heldout_ranking": false
+    },
+    {
+      "paper_doi": "10.1002/btm2.10580",
+      "n_rows": 12,
+      "route_class": "inhaled_airway",
+      "inhaled_route_tags": [
+        "aerosolization",
+        "intratracheal"
+      ],
+      "systemic_route_tags": [],
+      "n_with_size_nm": 8,
+      "n_with_zeta_mv": 8,
+      "n_with_both_size_and_zeta": 8,
+      "n_with_pka_mention": 0,
+      "n_with_numeric_bio_text": 12,
+      "unique_bioactivity_strings": 11,
+      "unit_tags_detected": [
+        "cre",
+        "fold",
+        "mg/kg",
+        "ng",
+        "rlu"
+      ],
+      "qualifies_for_heldout_ranking": false
+    },
+    {
+      "paper_doi": "10.1016/j.jconrel.2019.10.028",
+      "n_rows": 12,
+      "route_class": "systemic_or_other",
+      "inhaled_route_tags": [],
+      "systemic_route_tags": [
+        "iv"
+      ],
+      "n_with_size_nm": 12,
+      "n_with_zeta_mv": 12,
+      "n_with_both_size_and_zeta": 12,
+      "n_with_pka_mention": 0,
+      "n_with_numeric_bio_text": 0,
+      "unique_bioactivity_strings": 1,
+      "unit_tags_detected": [],
+      "qualifies_for_heldout_ranking": false
+    },
+    {
+      "paper_doi": "10.1002/smll.201805097",
+      "n_rows": 11,
+      "route_class": "systemic_or_other",
+      "inhaled_route_tags": [],
+      "systemic_route_tags": [
+        "iv"
+      ],
+      "n_with_size_nm": 11,
+      "n_with_zeta_mv": 0,
+      "n_with_both_size_and_zeta": 0,
+      "n_with_pka_mention": 0,
+      "n_with_numeric_bio_text": 11,
+      "unique_bioactivity_strings": 4,
+      "unit_tags_detected": [
+        "luciferase",
+        "mg/kg"
+      ],
+      "qualifies_for_heldout_ranking": false
+    },
+    {
+      "paper_doi": "10.1126/sciadv.abc2315",
+      "n_rows": 10,
+      "route_class": "systemic_or_other",
+      "inhaled_route_tags": [],
+      "systemic_route_tags": [
+        "iv"
+      ],
+      "n_with_size_nm": 10,
+      "n_with_zeta_mv": 0,
+      "n_with_both_size_and_zeta": 0,
+      "n_with_pka_mention": 0,
+      "n_with_numeric_bio_text": 10,
+      "unique_bioactivity_strings": 8,
+      "unit_tags_detected": [
+        "fold",
+        "mg/kg"
+      ],
+      "qualifies_for_heldout_ranking": false
+    },
+    {
+      "paper_doi": "https://doi.org/10.1038/s41467-024-50093-7",
+      "n_rows": 9,
+      "route_class": "route_unstated",
+      "inhaled_route_tags": [],
+      "systemic_route_tags": [],
+      "n_with_size_nm": 9,
+      "n_with_zeta_mv": 3,
+      "n_with_both_size_and_zeta": 3,
+      "n_with_pka_mention": 0,
+      "n_with_numeric_bio_text": 9,
+      "unique_bioactivity_strings": 2,
+      "unit_tags_detected": [
+        "mg/kg"
+      ],
+      "qualifies_for_heldout_ranking": false
+    },
+    {
+      "paper_doi": "https://doi.org/10.1038/s41563-020-00886-0",
+      "n_rows": 7,
+      "route_class": "systemic_or_other",
+      "inhaled_route_tags": [],
+      "systemic_route_tags": [
+        "iv"
+      ],
+      "n_with_size_nm": 2,
+      "n_with_zeta_mv": 0,
+      "n_with_both_size_and_zeta": 0,
+      "n_with_pka_mention": 0,
+      "n_with_numeric_bio_text": 7,
+      "unique_bioactivity_strings": 7,
+      "unit_tags_detected": [
+        "cre",
+        "mg/kg",
+        "photons/s",
+        "tdtomato"
+      ],
+      "qualifies_for_heldout_ranking": false
+    },
+    {
+      "paper_doi": "10.1126/sciadv.aba1028",
+      "n_rows": 5,
+      "route_class": "route_unstated",
+      "inhaled_route_tags": [],
+      "systemic_route_tags": [],
+      "n_with_size_nm": 4,
+      "n_with_zeta_mv": 0,
+      "n_with_both_size_and_zeta": 0,
+      "n_with_pka_mention": 0,
+      "n_with_numeric_bio_text": 5,
+      "unique_bioactivity_strings": 5,
+      "unit_tags_detected": [
+        "fold",
+        "gfp",
+        "luciferase",
+        "ng"
+      ],
+      "qualifies_for_heldout_ranking": false
+    },
+    {
+      "paper_doi": "https://doi.org/10.1016/j.jconrel.2021.11.022",
+      "n_rows": 4,
+      "route_class": "systemic_or_other",
+      "inhaled_route_tags": [],
+      "systemic_route_tags": [
+        "iv"
+      ],
+      "n_with_size_nm": 0,
+      "n_with_zeta_mv": 0,
+      "n_with_both_size_and_zeta": 0,
+      "n_with_pka_mention": 0,
+      "n_with_numeric_bio_text": 4,
+      "unique_bioactivity_strings": 4,
+      "unit_tags_detected": [
+        "fold",
+        "mg/kg"
+      ],
+      "qualifies_for_heldout_ranking": false
+    },
+    {
+      "paper_doi": "10.1073/pnas.1209367109",
+      "n_rows": 1,
+      "route_class": "systemic_or_other",
+      "inhaled_route_tags": [],
+      "systemic_route_tags": [
+        "intramuscular"
+      ],
+      "n_with_size_nm": 1,
+      "n_with_zeta_mv": 0,
+      "n_with_both_size_and_zeta": 0,
+      "n_with_pka_mention": 0,
+      "n_with_numeric_bio_text": 1,
+      "unique_bioactivity_strings": 1,
+      "unit_tags_detected": [
+        "fold"
+      ],
+      "qualifies_for_heldout_ranking": false
+    }
+  ],
+  "study_identity_diagnostic": {
+    "description": "Stratified 5-fold 1-NN classification of paper_doi from strictly numeric physical formulation columns (size, PDI, zeta, EE%, loading capacity, normalized molar ratios) plus missingness flags across studies with >=5 rows; zero free-text columns used.",
+    "real_labels": {
+      "eligible_studies": 51,
+      "n_rows": 1048,
+      "n_correct": 906,
+      "accuracy": 0.864504,
+      "ci_95_low": 0.842281,
+      "ci_95_high": 0.884656,
+      "shuffled_negative_control": false,
+      "n_folds": 5,
+      "seed": 20261223
+    },
+    "shuffled_label_negative_control": {
+      "eligible_studies": 51,
+      "n_rows": 1048,
+      "n_correct": 47,
+      "accuracy": 0.044847,
+      "ci_95_low": 0.033135,
+      "ci_95_high": 0.059194,
+      "shuffled_negative_control": true,
+      "n_folds": 5,
+      "seed": 20261223
+    },
+    "negative_control_passed": true
+  },
+  "free_text_columns_excluded": [
+    "synthesis_info",
+    "bioactivity_profile",
+    "nucleic_acid_sequence"
+  ],
+  "dose_label": "Dose is a model setting, not a measured dose: not an inhaled deposited dose in people and not an in-vitro applied dose. The rescue verdict is a threshold inside the model, not a clinical outcome.",
+  "research_boundary": "Preclinical computational biophysical simulation; research, not medical advice. No clinical efficacy or therapeutic safety claim is made."
+}
