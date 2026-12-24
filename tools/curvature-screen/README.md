@@ -1,26 +1,62 @@
 # tools/curvature-screen
 
-A statistical screening tool for noisy decay curves and for lists of event durations, with its benchmarks on public data and its simulations for CFTR single-channel recordings.
+A check on whether independent exponential decays can explain a decay curve or a list of event durations.
 
-**Not medical advice.** This is research software and a research note. Every CFTR result here is a simulation. No CFTR recording and no patient data have been analyzed.
+> **Status, 2026-12-24: the original three-reading test is retired.** On the same simulated data a standard likelihood fit detected a two-step process at least as often in every relay setting tried, and usually far more often. Use `decay_check.py`, which is that standard fit. The older code stays as a record and a teaching picture.
 
-## What it is
+**Not medical advice.** No CFTR recording and no patient data have been analyzed, and every CFTR result here is a simulation.
 
-Three readings of a decay curve at equal steps, `y1`, `y2`, `y3`, give `W = y1*y3 - y2^2`. Any mixture of independent exponential decays with positive weights gives `W >= 0`. A significant negative `W` rules that mixture out. It does not say what replaces it, and a non-negative `W` shows nothing.
+## Use this
 
-The folder holds:
+```bash
+python decay_check.py --durations times.csv --start 0.1      # one duration per row; --start is the known dead time
+python decay_check.py --counts bins.csv --flat-background    # bin_start,bin_end,count
+```
 
-- two closed-form estimators of `W` that remove the bias from squaring a noisy reading and cancel an unknown constant background;
-- a whole-sample variability check for event lists (burst or dwell durations), which tests the same null hypothesis and, in simulation, has more power than three bins;
-- runs on seven public experimental datasets, with control analyses and a false-alarm calibration;
-- simulations of how many CFTR bursts, or how much recording time, each test would need under a stated two-step gating model.
+It compares the best mixture of decays with the best two-step relay, with bootstrap p-values. The method is textbook likelihood fitting. Groups that fit dwell times for a living already have fuller software for it, with missed-event correction; this is a small check, not a replacement.
 
-## What it does not show
+## A positive result can be the instrument
 
-- It is not validated on CFTR recordings. That needs event-level data shared by a laboratory; see the data request below.
-- It does not beat likelihood fitting. In simulation under a correctly specified two-step model, a likelihood-ratio test reaches about 100% power at 300 bursts where the three-bin test reaches 29.5% (`BRIEFING.md`, section "Reconciled CFTR patch-clamp simulation scorecard").
-- No single ingredient is new. The briefing lists the prior work for each one.
-- Several reported results are weak or unsupported: the `RED_DA` onset sign, the XPCS short-lag dome, the ATP-analog values and the dark-tile control. The briefing gives the details.
+Common faults make a plain single decay look like a relay, and the better the test, the more easily they fool it. Rejections at the 1% level, out of 400 simulated runs of the likelihood check and 4,000 of the others (`benchmark/head_to_head.py`):
+
+| Simulated events | Events | Likelihood check | CV² | Three readings, best window |
+| :--- | ---: | ---: | ---: | ---: |
+| single decay | 300 | 0.2% | 1.4% | 1.3% |
+| mixture of two decays | 300 | 0.0% | 0.0% | 0.8% |
+| relay, ratio 1.5 | 300 | 100% | 100% | 66% |
+| relay, ratio 3 | 300 | 100% | 97% | 48% |
+| relay, ratio 10 | 300 | 74% | 26% | 15% |
+| **Fault:** short events missed | 300 | 94% | 29% | 31% |
+| **Fault:** slow turn-on | 300 | 69% | 24% | 13% |
+| single decay | 1,000 | 0.8% | 0.9% | 1.2% |
+| mixture of two decays | 1,000 | 0.0% | 0.0% | 0.6% |
+| relay, ratio 1.5 | 1,000 | 100% | 100% | 100% |
+| relay, ratio 3 | 1,000 | 100% | 100% | 96% |
+| relay, ratio 10 | 1,000 | 100% | 74% | 51% |
+| **Fault:** short events missed | 1,000 | 100% | 79% | 83% |
+| **Fault:** slow turn-on | 1,000 | 100% | 65% | 49% |
+
+The single-decay and mixture rows are correct nulls and should sit near or below 1%. The fault rows are false alarms. The three-reading column had its window picked with hindsight, in its favor. In a separate run by a second reviewer, a background that rises unnoticed also fooled the tests.
+
+If the dead time is known, pass it as `--start`; a clean cut repairs that fault. Nothing computed from the curve alone can repair an unknown one. That takes a control measurement.
+
+## Two tries on public physics data
+
+- **B mesons** (printed table, [Belle, arXiv:quant-ph/0702267](https://arxiv.org/abs/quant-ph/0702267)): independent decays are ruled out, as the long-established oscillation requires. Belle's own analysis is stronger, and our method was chosen after seeing the table.
+- **D0 mesons** ([CERN Open Data record 401](https://opendata.cern.ch/record/401), LHCb, CC0): the plan was fixed first. The three-reading test gave 2.5 sigma where 3 was required, a **miss**. A plain lifetime fit on the same events was about 5 sigma from the known lifetime. The file has 91,583 rows where the record page lists 53,948 events; we do not know why. Statistical errors only.
+
+Both are known physics and neither is a finding.
+
+## The original package
+
+What follows describes the package released on 2026-11-14. The folder holds:
+
+- two closed-form estimators of `W = y1*y3 - y2^2`. Any positive mixture of independent decays gives `W >= 0`; a significant negative `W` rules out that mixture *or* a clean instrument, and a non-negative `W` shows nothing;
+- a whole-sample variability check for event lists (`CV²`), and a likelihood comparator beside it;
+- runs on seven public experimental datasets, with control analyses. Four results are weak or unsupported: the `RED_DA` onset sign, the XPCS short-lag dome, the ATP-analog values and the dark-tile control;
+- simulations of how many CFTR bursts each test would need under a stated two-step gating model.
+
+No single ingredient is new. The briefing lists the prior work for each one.
 
 ## Read first
 
@@ -31,9 +67,9 @@ The folder holds:
 | [`specs/WHOLE_SAMPLE_METHODS_NOTE.md`](specs/WHOLE_SAMPLE_METHODS_NOTE.md) | The whole-sample variability check, step by step. |
 | [`specs/CFTR_RETROSPECTIVE_BENCHMARK_PROTOCOL.md`](specs/CFTR_RETROSPECTIVE_BENCHMARK_PROTOCOL.md) | Draft protocol for the three-bin and current-noise statistics. Not frozen. |
 
-## For laboratories with CFTR single-channel recordings
+## Older burst-table pipeline
 
-The open question is whether the whole-sample check rejects a passive mixture on real wild-type CFTR burst durations. A table of burst durations per patch is enough, with each patch's resolution (dead time), filter cut-off, burst criterion and number of active channels; raw traces are not needed. The plan in `specs/CFTR_DATA_REQUEST_AND_ANALYSIS_PLAN.md` states the request and the analysis. To get in touch, use the Contact page of [senseiewok.ai](https://senseiewok.ai/contact/).
+The 2026-11-14 release invited laboratories to share CFTR burst tables. That request is withdrawn: standard dwell-time software already does this job better.
 
 `benchmark/whole_sample/run_on_patches.py` applies all steps of `specs/CFTR_DATA_REQUEST_AND_ANALYSIS_PLAN.md` to a patch burst table without sending data anywhere: step 1 one-active-channel verification (`n_channels`/`active_channels` and `--metadata`) and unstable-patch exclusion, step 2 dead-time and frame-grid adjustment (`0.36/f_c` default), steps 3 to 5 calibrated `CV²` tests and cross-patch combination, step 6 composite-null GLRT comparator (2-exponential mixture vs. 2-step hypoexponential with `2,000`-draw parametric bootstrap and secondary single-exponential LRT), and step 7 control power simulation plus Section 5 failure checks.
 
@@ -50,16 +86,19 @@ python benchmark/macroscopic_patch_clamp_benchmark.py
 python benchmark/whole_sample/cv2_burst_test.py
 python benchmark/whole_sample/run_on_patches.py --self-test
 python benchmark/whole_sample/run_f1_atpase_validation.py --check
+python decay_check.py --self-test
+python benchmark/head_to_head.py
 python -B -m unittest discover -s benchmark -p "test_*.py" -v
 ```
 
-The scripts are copied byte for byte from the sealed package, because the briefing quotes the checksums of two of them and of the draft protocol. Two scripts therefore still name files that are not part of this release: a docstring in `benchmark/validate_fluorescence_benchmark.py` and comments in `benchmark/controls/gap1_sigma_lambda.py`.
+Except `run_on_patches.py`, `decay_check.py`, `head_to_head.py` and the tests, the scripts are copied byte for byte from the sealed package, because the briefing quotes the checksums of two of them and of the draft protocol. Two scripts therefore still name files that are not part of this release: a docstring in `benchmark/validate_fluorescence_benchmark.py` and comments in `benchmark/controls/gap1_sigma_lambda.py`.
 
 ## What is not included
 
 - The Lean sources for the supporting lemmas, and a cross-domain synthetic test suite. Both share files with a separate study that is not released. The briefing names the lemmas it relies on; a reader cannot re-run that formal check from this folder, and no number in the briefing depends on it.
 - An earlier findings log and an engine specification, which the briefing supersedes.
 - The raw public datasets. `benchmark/out/` holds small derived caches (histograms and correlation tables); the originals are at the links below. The Dataset 1 results (Zenodo 14848839) have no cache here: re-running them needs the raw download, with its folder given in the environment variable `ZENODO_14848839_RAW`.
+- On 2026-12-24 the status, comparison and physics notes above were added, and `run_on_patches.py` was corrected: with `--no-compare` it had reported agreement with a likelihood analysis that had not run.
 - The text differs from the sealed version 6 in a few places: the byline, the references to the files listed above, and wording lowered in a last review on 2026-11-14. No number was changed.
 
 ## Public data used

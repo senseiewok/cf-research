@@ -1,5 +1,7 @@
 # CFTR Data Request and Analysis Plan
 
+> **Status, 2026-12-24:** the three-reading test described here is retired, and the request to laboratories is withdrawn. A standard likelihood fit did at least as well in every relay setting tried. Ordinary instrument faults can produce the same signal. See [`README.md`](../README.md). The text below is kept as released.
+
 **Status:** fixed on `2026-11-13`, before any CFTR recording has been seen; all planned components (step 1 one-channel check and unstable-patch exclusion, step 2 `0.36 / f_c` default resolution, steps 3–5 + T-0923 instrument calibration, step 6 composite-null GLRT comparator, and step 7 control power simulation & section 5 failure criteria) are now implemented in `benchmark/whole_sample/run_on_patches.py` and checksummed in section 7. This plan covers the whole-sample variability test. Where it differs from the earlier draft protocol for the three-bin and current-noise statistics (`CFTR_RETROSPECTIVE_BENCHMARK_PROTOCOL.md`), this plan governs: one-sided `α = 0.01` instead of `5%`; the dead-time rule in step 2; the burst minimums in step 1; no held-out split (step 8); the comparator (step 6); and the failure criteria (section 5). Changes are listed in section 7. File names in this plan refer to the accompanying code bundle.
 
 ## 1. Question

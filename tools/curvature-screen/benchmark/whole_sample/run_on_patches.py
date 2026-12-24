@@ -1261,9 +1261,11 @@ def run(table, dead_time=None, quantum=0.0, control=None, min_bursts=MIN_BURSTS,
             main["outcome_reading"] = "check fails Section 5 criterion"
         elif info["role"] == "control":
             main["outcome_reading"] = "control does not reject mixture" if main["decision"] == "does_not_reject" else main["decision"]
-        elif main["decision"] == "rejects_mixture" and (not compare or comp_rej):
+        elif not compare:
+            main["outcome_reading"] = f"{main['decision']}; likelihood analysis not run"
+        elif main["decision"] == "rejects_mixture" and comp_rej:
             main["outcome_reading"] = "check agrees with likelihood analysis (both reject)"
-        elif main["decision"] == "does_not_reject" and (not compare or not comp_rej):
+        elif main["decision"] == "does_not_reject" and not comp_rej:
             main["outcome_reading"] = "check agrees with likelihood analysis (neither rejects)"
         else:
             main["outcome_reading"] = "check needs more data or shows resolution sensitivity"
