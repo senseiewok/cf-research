@@ -10,6 +10,7 @@ A check on whether independent exponential decays can explain a decay curve or a
 
 ```bash
 python decay_check.py --durations times.csv --start 0.1      # one duration per row; --start is the known dead time
+python decay_check.py --durations frames.csv --grid 0.02      # times rounded or counted in frames
 python decay_check.py --counts bins.csv --flat-background    # bin_start,bin_end,count
 ```
 
@@ -36,7 +37,9 @@ Common faults make a plain single decay look like a relay, and the better the te
 | **Fault:** short events missed | 1,000 | 100% | 79% | 83% |
 | **Fault:** slow turn-on | 1,000 | 100% | 65% | 49% |
 
-The single-decay and mixture rows are correct nulls and should sit near or below 1%. The fault rows are false alarms. The three-reading column had its window picked with hindsight, in its favor. In a separate run by a second reviewer, a background that rises unnoticed also fooled the tests.
+The single-decay and mixture rows are correct nulls and should sit near or below 1%. The fault rows are false alarms. The three-reading column had its window picked with hindsight, in its favor. Relay ratio means how much slower one step is than the other. The likelihood check ran here with 199 bootstrap draws; its default is 999. The JSON file also holds the 100-event and three-step rows.
+
+**Rounded times are a fault too.** A review of this check found that a plain decay counted in whole frames was called a relay in up to 99.9% of runs. The check now refuses times that repeat a lot unless you give the step with `--grid`. With it, false alarms were at or below 1% in six rounded or frame-counted cases at 300, 1,000 and 10,000 events (400 runs each). For `--counts`, make every bin the same whole number of clock steps. A rising background also fooled the background-cancelling version of the three-reading test, and it can fool `--flat-background` when the rise is large.
 
 If the dead time is known, pass it as `--start`; a clean cut repairs that fault. Nothing computed from the curve alone can repair an unknown one. That takes a control measurement.
 
@@ -91,7 +94,7 @@ python benchmark/head_to_head.py
 python -B -m unittest discover -s benchmark -p "test_*.py" -v
 ```
 
-Except `run_on_patches.py`, `decay_check.py`, `head_to_head.py` and the tests, the scripts are copied byte for byte from the sealed package, because the briefing quotes the checksums of two of them and of the draft protocol. Two scripts therefore still name files that are not part of this release: a docstring in `benchmark/validate_fluorescence_benchmark.py` and comments in `benchmark/controls/gap1_sigma_lambda.py`.
+Except `run_on_patches.py`, `decay_check.py`, `head_to_head.py`, `benchmark/worst_case/` and the tests, the scripts are copied byte for byte from the sealed package, because the briefing quotes the checksums of two of them and of the draft protocol. Two scripts therefore still name files that are not part of this release: a docstring in `benchmark/validate_fluorescence_benchmark.py` and comments in `benchmark/controls/gap1_sigma_lambda.py`.
 
 ## What is not included
 

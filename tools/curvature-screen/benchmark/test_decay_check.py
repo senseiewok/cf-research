@@ -30,6 +30,17 @@ class DecayCheckTests(unittest.TestCase):
         self.assertTrue(self.ask(x)["rejects_independent_decays"])
         self.assertFalse(self.ask(x, start=.1)["rejects_independent_decays"])
 
+    def test_rounded_times_need_the_grid_and_then_behave(self):
+        x = self.rng.exponential(5, 2000)
+        for y in (np.ceil(x), np.round(x), np.floor(x)):
+            with self.assertRaises(ValueError):
+                dc.bin_durations(y)
+            self.assertFalse(self.ask(y, grid=1.0)["rejects_independent_decays"])
+        relay = np.ceil(self.rng.exponential(6, 1000) + self.rng.exponential(4, 1000))
+        self.assertTrue(self.ask(relay, grid=1.0)["rejects_independent_decays"])
+        with self.assertRaises(ValueError):
+            dc.bin_durations(x, grid=1.0)
+
     def test_flat_background(self):
         e = np.linspace(0, 6, 25)
         bg = self.rng.random(150) * 6

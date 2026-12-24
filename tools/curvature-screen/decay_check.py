@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Can a mixture of independent exponential decays explain these event times? A standard likelihood check.
 
-    python decay_check.py --durations times.csv [--start 0.1]    one duration per row, header optional
+    python decay_check.py --durations times.csv [--start 0.1] [--grid 0.01]    one duration per row, header optional
     python decay_check.py --counts bins.csv [--flat-background]  rows: bin_start,bin_end,count (last end may be inf)
     python decay_check.py --self-test
 
@@ -12,7 +12,7 @@ The p-value is the largest over several null models (the fitted mixture and sing
 the fitted lifetime), because one null model alone can give a cutoff that is too lenient.
 
 A rejection has TWO readings: the events are not independent decays, or the instrument distorted the record. Missed short
-events, a slow detector turn-on and an unmodelled background that rises all make a plain single decay look like a relay. No statistic
+events, a slow detector turn-on, and rounded times with uneven bins all make a plain single decay look like a relay. No statistic
 computed from the same curve can tell these apart; it takes a control measurement. The methods are textbook ones.
 """
 import argparse, csv, json, math, sys
@@ -104,30 +104,46 @@ def check(counts, edges, flat=False, reps=999, seed=SEED):
             "general_statistic": round(float(general[0]), 3), "general_p": round(float(pv["general"]), 5),
             "rejects_independent_decays": bool(rej),
             "reading": ("Independent decays do not fit and a two-step relay fits better. Either the process is not a set of independent "
-                        "decays, or the instrument distorted the record (missed short events, slow turn-on, rising background). "
+                        "decays, or the instrument distorted the record (missed short events, slow turn-on, or counts whose bins do not line up with the clock step). "
                         "Only a control measurement can tell which." if rej else
                         "Independent decays were not ruled out by the relay test. That does not show they are the right model.")}
 
 
-def bin_durations(x, start=0.0, bins=24):
+def bin_durations(x, start=0.0, bins=24, grid=None):
     x = np.asarray(x, float)
     if np.any(~np.isfinite(x)) or np.any(x < 0):
         raise ValueError("durations must be finite and non-negative")
-    x = x[x >= start] - start                 # a decay restarts itself, so a clean cut at `start` is safe
+    if grid is None:
+        if len(x) >= 50 and len(np.unique(x)) < .6 * len(x):
+            raise ValueError("many durations repeat, so they look rounded or counted in frames; pass --grid with the step size "
+                             "(without it a plain decay can be mistaken for a relay)")
+        x = x[x >= start] - start             # a decay restarts itself, so a clean cut at `start` is safe
+        cell = None
+    else:
+        k = np.round(x / grid)
+        if grid <= 0 or np.any(np.abs(x - k * grid) > .01 * grid):
+            raise ValueError("durations do not lie on the stated grid")
+        first = math.floor(start / grid + 1e-6) + 1   # the first step at or above the cut may be only partly observed
+        x = (k[k >= first] - first + .5) * grid
+        cell = grid
     if len(x) < 50:
         raise ValueError("fewer than 50 events: too few to say anything")
-    e = np.r_[np.linspace(0, 4 * x.mean(), bins + 1), np.inf]
+    width = 4 * x.mean() / bins
+    if cell:                                  # every bin holds the same whole number of grid steps
+        width = cell * max(1, round(width / cell))
+        bins = max(4, int(np.ceil(4 * x.mean() / width)))
+    e = np.r_[width * np.arange(bins + 1), np.inf]
     return np.histogram(x, e)[0], e
 
 
-def early_dependence(x, start=0.0, reps=999):
+def early_dependence(x, start=0.0, reps=999, grid=None):
     """The same check after cutting the earliest 10% and 25% of events."""
     x = np.asarray(x, float)
     x = x[x >= start]
     out = []
     for f in (0, .10, .25):
         s = start if f == 0 else float(np.quantile(x, f))
-        r = check(*bin_durations(x, s), reps=reps)
+        r = check(*bin_durations(x, s, grid=grid), reps=reps)
         out.append({"start": s, "events": r["events"], "relay_p": r["relay_p"], "rejects": r["rejects_independent_decays"]})
     return out
 
@@ -157,6 +173,7 @@ def main(argv=None):
     g.add_argument("--counts")
     g.add_argument("--self-test", action="store_true")
     ap.add_argument("--start", type=float, default=0.0, help="ignore durations shorter than this (use the known dead time)")
+    ap.add_argument("--grid", type=float, help="step size, if durations are rounded or counted in frames")
     ap.add_argument("--flat-background", action="store_true", help="fit a constant background (binned counts only)")
     ap.add_argument("--reps", type=int, default=999)
     a = ap.parse_args(argv)
@@ -168,13 +185,13 @@ def main(argv=None):
         if a.flat_background:
             ap.error("--flat-background needs --counts with a finite last bin")
         x = [r[0] for r in _rows(a.durations)]
-        res = check(*bin_durations(x, a.start), reps=a.reps)
-        res["after_cutting_early_events"] = early_dependence(x, a.start, a.reps)[1:]
+        res = check(*bin_durations(x, a.start, grid=a.grid), reps=a.reps)
+        res["after_cutting_early_events"] = early_dependence(x, a.start, a.reps, a.grid)[1:]
         res["about_the_cuts"] = ("A real relay and an instrument fault both fade when early events are cut, so fading does not settle "
                                  "which one it is. It shows where the evidence sits.")
     else:
-        if a.start:
-            ap.error("--start applies to --durations; drop the early bins from the counts file instead")
+        if a.start or a.grid:
+            ap.error("--start and --grid apply to --durations; drop the early bins from the counts file instead")
         r = _rows(a.counts)
         if any(abs(r[i][1] - r[i + 1][0]) > 1e-9 * max(1, abs(r[i][1])) for i in range(len(r) - 1)):
             ap.error("bins must be contiguous")
