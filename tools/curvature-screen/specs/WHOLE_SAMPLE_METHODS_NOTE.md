@@ -1,5 +1,7 @@
 # A Whole-Sample Variability Check for Burst Durations: Methods Note
 
+> **Status, 2026-12-24:** the three-reading test described here is retired, and the request to laboratories is withdrawn. A standard likelihood fit did at least as well in every relay setting tried. Ordinary instrument faults can produce the same signal. See [`README.md`](../README.md). The text below is kept as released.
+
 **Sensei Ewok's CF Lab** (`https://senseiewok.ai`) · `2026-11-13` · Licence: `MIT` (code), `CC0-1.0` (text). Independent, non-commercial work. Not medical or clinical advice.
 
 > **In brief.** This is a statistical check that can rule out one model of burst durations: a positive mixture of exponentials. It uses a classical statistic. It has been run on simulations and on public F₁-ATPase dwell times. It has **not** been run on any CFTR recording. This note describes the procedure, what was tested, and its limits.
